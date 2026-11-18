@@ -5,8 +5,11 @@ dependencies:
   config:
     - field.field.node.owner.description
     - field.field.node.owner.field_acronym
+    - field.field.node.owner.field_ai_proposal
     - field.field.node.owner.field_country_origin
     - field.field.node.owner.field_organization_type
+    - field.field.node.owner.field_parent_organization
+    - field.field.node.owner.field_quality_assessment
     - field.field.node.owner.field_state
     - field.field.node.owner.owner_type
     - field.field.node.owner.related_content
@@ -66,6 +69,16 @@ content:
       size: 60
       placeholder: ''
     third_party_settings: {  }
+  field_parent_organization:
+    type: entity_reference_autocomplete
+    weight: 32
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_state:
     type: state_machine_buttons
     weight: 1
@@ -112,6 +125,8 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_ai_proposal: true
+  field_quality_assessment: true
   langcode: true
   path: true
   promote: true

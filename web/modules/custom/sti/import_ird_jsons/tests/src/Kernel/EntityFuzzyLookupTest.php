@@ -5,7 +5,10 @@ declare(strict_types=1);
 namespace Drupal\Tests\import_ird_jsons\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\migrate\Event\MigrateEvents;
+use Drupal\migrate\Event\MigrateRollbackEvent;
 use Drupal\migrate\MigrateExecutableInterface;
+use Drupal\migrate\Plugin\MigrationInterface;
 use Drupal\migrate\Row;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
@@ -13,14 +16,18 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
+use Drupal\import_ird_jsons\Plugin\migrate\process\EntityFuzzyLookup;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * The failures here are silent: content linked to the wrong organisation, a re-import that links differently,
  * a duplicate organisation created next to an existing one.
- *
- * @coversDefaultClass \Drupal\import_ird_jsons\Plugin\migrate\process\EntityFuzzyLookup
- * @group import_ird_jsons
  */
+#[CoversClass(EntityFuzzyLookup::class)]
+#[Group('import_ird_jsons')]
+#[RunTestsInSeparateProcesses]
 final class EntityFuzzyLookupTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'node', 'field', 'filter', 'text', 'migrate', 'migrate_plus', 'import_ird_jsons'];
@@ -40,11 +47,11 @@ final class EntityFuzzyLookupTest extends KernelTestBase {
     return (string) $node->id();
   }
 
-  private function resolve(string $input, array $config = []): ?string {
+  private function resolve(string $input, array $config = [], ?MigrationInterface $migration = NULL): ?string {
     $plugin = $this->container->get('plugin.manager.migrate.process')->createInstance('entity_fuzzy_lookup', $config + [
       'entity_type' => 'node',
       'bundle' => 'org',
-    ]);
+    ], $migration);
     return $plugin->transform($input, $this->createMock(MigrateExecutableInterface::class), new Row(), 'owner');
   }
 
@@ -78,6 +85,47 @@ final class EntityFuzzyLookupTest extends KernelTestBase {
     $this->assertSame(2, $this->orgCount());
     $this->assertSame($new, $this->resolve('Brand New Seed Cooperative', $generate));
     $this->assertSame(2, $this->orgCount());
+  }
+
+  /**
+   * A deleted stub was rejected: it is not generated again. A deleted match is resolved again.
+   */
+  public function testDeletedStubIsNotRegenerated(): void {
+    $generate = ['on_miss' => 'generate'];
+    $junk = $this->resolve('Industry investors', $generate);
+    Node::load($junk)->delete();
+    $this->assertNull($this->resolve('Industry investors', $generate));
+    $this->assertSame(0, $this->orgCount());
+
+    $old = $this->org('International Potato Center');
+    $this->assertSame($old, $this->resolve('Intenational Potato Centre', $generate));
+    Node::load($old)->delete();
+    $new = $this->org('International Potato Center');
+    $this->assertSame($new, $this->resolve('Intenational Potato Centre', $generate));
+    $this->assertSame(1, $this->orgCount());
+  }
+
+  /**
+   * Rolling back the migration that generated a stub forgets it, so a deleted stub can be generated again.
+   * Another migration's rollback does not.
+   */
+  public function testRollbackForgetsGeneratedStubs(): void {
+    $generate = ['on_miss' => 'generate'];
+    $migration = $this->createMock(MigrationInterface::class);
+    $migration->method('id')->willReturn('test003');
+    $other = $this->createMock(MigrationInterface::class);
+    $other->method('id')->willReturn('other');
+
+    Node::load($this->resolve('Soil Doctors', $generate, $migration))->delete();
+    $this->assertNull($this->resolve('Soil Doctors', $generate, $migration));
+
+    $dispatcher = $this->container->get('event_dispatcher');
+    $dispatcher->dispatch(new MigrateRollbackEvent($other), MigrateEvents::POST_ROLLBACK);
+    $this->assertNull($this->resolve('Soil Doctors', $generate, $migration));
+
+    $dispatcher->dispatch(new MigrateRollbackEvent($migration), MigrateEvents::POST_ROLLBACK);
+    $this->assertNotNull($this->resolve('Soil Doctors', $generate, $migration));
+    $this->assertSame(1, $this->orgCount());
   }
 
   /**
@@ -126,11 +174,27 @@ final class EntityFuzzyLookupTest extends KernelTestBase {
   }
 
   /**
-   * @param string[] $answers
-   *   The model's JSON answers, in order.
+   * A failed call is not an answer: nothing is remembered, and the next run asks again.
+   */
+  public function testFailedLlmCallIsNotRemembered(): void {
+    $this->org('Department of Agriculture (Thailand)');
+    $philippines = $this->org('Department of Agriculture (Philippines)');
+    $llm = ['llm_model' => 'test', 'llm_url' => 'http://llm'];
+
+    $this->mockLlm([new Response(500)]);
+    $this->assertNull($this->resolve('Department of Agriculture', $llm));
+
+    $this->mockLlm(['{"names":[]}', '{"id":"' . $philippines . '"}']);
+    $this->assertSame($philippines, $this->resolve('Department of Agriculture', $llm));
+  }
+
+  /**
+   * @param array<string|\Psr\Http\Message\ResponseInterface> $answers
+   *   The model's JSON answers, in order, or ready-made responses (e.g. a server error).
    */
   private function mockLlm(array $answers): void {
-    $responses = array_map(fn($a) => new Response(200, [], json_encode(['message' => ['content' => $a]])), $answers);
+    $responses = array_map(fn($a) => $a instanceof Response ? $a
+      : new Response(200, [], json_encode(['message' => ['content' => $a]])), $answers);
     $this->container->set('http_client', new Client(['handler' => HandlerStack::create(new MockHandler($responses))]));
   }
 

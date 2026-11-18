@@ -1,0 +1,13 @@
+name: 'STI Owner Review'
+type: module
+description: 'Curators accept or reject AI-proposed values for owners, field by field, before the owner is published.'
+package: 'ATIO KB'
+core_version_requirement: ^11.2
+dependencies:
+  - drupal:link
+  - drupal:taxonomy
+  - entity_reference_revisions:entity_reference_revisions
+  - paragraphs:paragraphs
+  - drupal:node
+  - drupal:text
+  - import_ird_jsons:import_ird_jsons
