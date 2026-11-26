@@ -1,9 +1,11 @@
 sti_dedupe.collections:
-  title: 'Duplicates'
+  title: 'Import review'
   route_name: sti_dedupe.collections
-  base_route: sti_dedupe.collections
-# sti_dedupe.conflicts:
-#   title: 'Claim conflicts'
-#   route_name: sti_dedupe.conflicts
-#   base_route: sti_dedupe.collections
-#   weight: 10
+  base_route: system.admin_content
+  weight: 20
+
+sti_dedupe.review:
+  title: 'Import review'
+  route_name: sti_dedupe.review
+  parent_id: joinup.moderate_content
+  weight: 30
