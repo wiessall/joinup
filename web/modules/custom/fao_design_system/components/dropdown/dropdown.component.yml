@@ -1,0 +1,216 @@
+name: Dropdown
+group: Bootstrap Components
+description: "A button that opens a menu of links or actions."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/dropdowns/"
+variants:
+  dropdown:
+    title: "Dropdown (Default)"
+  dropdown_center:
+    title: "Centered dropdown"
+  dropup:
+    title: Dropup
+  dropup_center:
+    title: "Centered dropup"
+  dropend:
+    title: Dropend
+  dropstart:
+    title: Dropstart
+slots:
+  title:
+    title: Title
+    description: "The button label."
+    examples:
+      - 'Dropdown'
+props:
+  type: object
+  properties:
+    variant:
+      title: Variant
+      type: string
+      enum:
+        - dropdown
+        - dropdown_center
+        - dropup
+        - dropup_center
+        - dropend
+        - dropstart
+      "meta:enum":
+        dropdown: Dropdown (Default)
+        dropdown_center: Centered dropdown
+        dropup: Dropup
+        dropup_center: Centered dropup
+        dropend: Dropend
+        dropstart: Dropstart
+      default: dropdown
+      examples:
+        - dropdown
+    button_variant:
+      title: "Button variant"
+      type: string
+      enum:
+        - default
+        - primary
+        - secondary
+        - success
+        - danger
+        - warning
+        - info
+        - light
+        - dark
+        - link
+        - outline_primary
+        - outline_secondary
+        - outline_success
+        - outline_danger
+        - outline_warning
+        - outline_info
+        - outline_light
+        - outline_dark
+      "meta:enum":
+        default: Default
+        primary: "Primary (default)"
+        secondary: Secondary
+        success: Success
+        danger: Danger
+        warning: Warning
+        info: Info
+        light: Light
+        dark: Dark
+        link: Link
+        outline_primary: "Outline Primary"
+        outline_secondary: "Outline Secondary"
+        outline_success: "Outline Success"
+        outline_danger: "Outline Danger"
+        outline_warning: "Outline Warning"
+        outline_info: "Outline Info"
+        outline_light: "Outline Light"
+        outline_dark: "Outline Dark"
+      examples:
+        - primary
+      default: primary
+    content:
+      title: Content
+      description: "Menu items: links, plus headers, text and dividers."
+      type: array
+      items:
+        type: object
+        properties:
+          url:
+            type: string
+            format: uri-reference
+          title:
+            type: string
+      examples:
+        - [{url: '/actions', title: 'Action'}, {url: '/more', title: 'Another action'}]
+    button_url:
+      title: "Button URL"
+      description: "Where the main button links. Only works on split buttons."
+      type: string
+      format: uri-reference
+      x-canvas-group: advanced
+    color_scheme:
+      title: "Color scheme"
+      description: "Dark puts this on a dark background with light text."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - light
+        - dark
+      "meta:enum":
+        light: "Light"
+        dark: "Dark"
+      default: light
+    button_size:
+      title: "Button size"
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - default
+        - sm
+        - lg
+      "meta:enum":
+        default: Default
+        sm: Small
+        lg: Large
+      default: default
+    dropdown_menu_start:
+      title: "Menu alignment: start"
+      description: "Align the menu to the start from this screen size up."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - start
+        - sm-start
+        - md-start
+        - lg-start
+        - xl-start
+        - xxl-start
+      "meta:enum":
+        start: all
+        sm-start: "from small"
+        md-start: "from medium"
+        lg-start: "from large"
+        xl-start: "from extra large"
+        xxl-start: "from extra extra large"
+    dropdown_menu_end:
+      title: "Menu alignment: end"
+      description: "Align the menu to the end from this screen size up."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - end
+        - sm-end
+        - md-end
+        - lg-end
+        - xl-end
+        - xxl-end
+      "meta:enum":
+        end: all
+        sm-end: "from small"
+        md-end: "from medium"
+        lg-end: "from large"
+        xl-end: "from extra large"
+        xxl-end: "from extra extra large"
+    button_split:
+      title: Split
+      description: "Separate the button label from the menu caret."
+      type: boolean
+      x-canvas-group: advanced
+      examples:
+        - false
+    auto_close:
+      title: "Auto close"
+      description: "Which clicks close the menu."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - "true"
+        - inside
+        - outside
+        - "false"
+      "meta:enum":
+        "true": Default
+        inside: "When click inside"
+        outside: "When click outside"
+        "false": "Manual close"
+      examples:
+        - 'true'
+    dropdown_navbar:
+      title: "Use in navbar?"
+      description: "Turn on when this sits in the site's main menu bar."
+      type: boolean
+      x-canvas-group: advanced
+      examples:
+        - false
+    dropdown_id:
+      title: ID
+      description: "Optional. Leave empty unless you need to link to it."
+      type: string
+      x-canvas-group: advanced
+    button_attributes:
+      title: "Button attributes"
+      description: "Developer-only settings for the button."
+      type: Drupal\Core\Template\Attribute
+libraryOverrides:
+  css: {}

@@ -1,0 +1,55 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Hero Banner
+status: stable
+description: 'FAO Design System hero banner with an image background or a background video with poster fallback.'
+
+props:
+  type: object
+  properties:
+    image_url:
+      type: string
+      title: Background image URL
+      description: 'Trusted image URL used as the static background or video poster fallback.'
+    video_url:
+      type: string
+      title: Background video URL
+      description: 'Optional trusted video URL. When set, the video takes precedence over the image background.'
+    video_type:
+      type: string
+      title: Video MIME type
+      default: video/mp4
+    autoplay:
+      type: boolean
+      title: Autoplay video
+      default: true
+    loop:
+      type: boolean
+      title: Loop video
+      default: true
+    muted:
+      type: boolean
+      title: Mute video
+      default: true
+    link_url:
+      type: string
+      title: Title link URL
+      description: 'Optional URL used by the title link.'
+    heading_level:
+      type: integer
+      title: Heading level
+      enum: [2, 3, 4, 5, 6]
+      default: 2
+
+slots:
+  contextual:
+    title: Contextual links
+    description: 'Drupal title_prefix/title_suffix or contextual links.'
+  category:
+    title: Category
+    description: 'Short category or eyebrow displayed above the title.'
+  title:
+    title: Title
+    description: 'Hero heading, optionally containing a link.'
+  summary:
+    title: Summary
+    description: 'Supporting hero copy.'

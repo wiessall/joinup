@@ -1,0 +1,68 @@
+{% set dialog_attributes = create_attribute().addClass('modal-dialog') %}
+{% if variant and variant != 'default' %}
+  {% set dialog_attributes = dialog_attributes.addClass('modal-' ~ variant) %}
+{% endif %}
+
+{% set modal_id = modal_id|default("modal-" ~ random()) %}
+{% set heading_level = heading_level|default(2) %}
+
+{# Initialize modal root attributes from incoming prop (if any) before adding required classes/attributes. #}
+{% set attributes = create_attribute(attributes|default({})) %}
+{% set attributes = attributes
+  .addClass('modal')
+  .setAttribute('tabindex', '-1')
+  .setAttribute('id', modal_id)
+%}
+
+{% set attributes = static ? attributes.setAttribute('data-bs-backdrop', 'static').setAttribute('data-bs-keyboard', 'false') : attributes %}
+{% if title %}
+  {% set attributes = attributes.setAttribute('aria-labelledby', 'label_' ~ modal_id) %}
+{% elseif not attributes.hasAttribute('aria-label') %}
+  {% set attributes = attributes.setAttribute('aria-label', trigger_label|default('Dialog'|t)) %}
+{% endif %}
+{# Canvas previews render the modal inline so its slots can be edited; inline modals skip fade and .show, which Bootstrap treats as the open modal. #}
+{% set attributes = canvas_is_preview ? attributes.addClass(['d-block', 'position-static']) : attributes %}
+{% set attributes = attributes.hasClass('d-block') ? attributes : attributes.addClass('fade').setAttribute('aria-hidden', 'true') %}
+
+{% set dialog_attributes = centered ? dialog_attributes.addClass('modal-dialog-centered') : dialog_attributes %}
+{% set dialog_attributes = scrollable ? dialog_attributes.addClass('modal-dialog-scrollable') : dialog_attributes %}
+{% set dialog_attributes = fullscreen ? dialog_attributes.addClass(fullscreen) : dialog_attributes %}
+
+{% set attributes = color_scheme == 'dark' ? attributes.setAttribute('data-bs-theme', 'dark') : attributes %}
+
+{# In the Canvas editor the modal already shows inline, so its trigger stays inert. #}
+{% if trigger_label %}
+  {{ include('fao_design_system:button', {
+    label: trigger_label,
+    variant: trigger_variant|default('primary'),
+    icon_name: trigger_icon|default(''),
+    attributes: create_attribute(canvas_is_preview ? {} : {'data-bs-toggle': 'modal', 'data-bs-target': '#' ~ modal_id}),
+  }, with_context = false) }}
+{% endif %}
+
+<div{{ attributes }}>
+  <div{{ dialog_attributes }}>
+    <div class="modal-content">
+      <div class="modal-header">
+        {% if title %}
+          <h{{ heading_level }} class="modal-title" id="label_{{ modal_id }}">{{ title }}</h{{ heading_level }}>
+        {% endif %}
+        {{ include('fao_design_system:close_button', {
+          attributes: create_attribute({'data-bs-dismiss': 'modal'}),
+        }, with_context = false) }}
+      </div>
+
+    {% if body %}
+      <div class="modal-body">
+        {{ body }}
+      </div>
+    {% endif %}
+
+    {% if footer %}
+      <div class="modal-footer">
+        {{ footer }}
+      </div>
+    {% endif %}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,127 @@
+name: Button
+group: Bootstrap Components
+description: "A button or button-styled link, in several colors and sizes."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/buttons/"
+props:
+  type: object
+  required:
+    - label
+  properties:
+    variant:
+      title: Variant
+      description: "Button color style."
+      type: string
+      enum:
+        - default
+        - primary
+        - secondary
+        - success
+        - danger
+        - warning
+        - info
+        - light
+        - dark
+        - link
+        - outline_primary
+        - outline_secondary
+        - outline_success
+        - outline_danger
+        - outline_warning
+        - outline_info
+        - outline_light
+        - outline_dark
+      "meta:enum":
+        default: Default
+        primary: Primary
+        secondary: Secondary
+        success: Success
+        danger: Danger
+        warning: Warning
+        info: Info
+        light: Light
+        dark: Dark
+        link: Link
+        outline_primary: "Outline Primary"
+        outline_secondary: "Outline Secondary"
+        outline_success: "Outline Success"
+        outline_danger: "Outline Danger"
+        outline_warning: "Outline Warning"
+        outline_info: "Outline Info"
+        outline_light: "Outline Light"
+        outline_dark: "Outline Dark"
+      default: default
+      examples:
+        - primary
+    label:
+      title: Label
+      description: "The button text."
+      type: string
+      examples:
+        - 'Click Me'
+    icon_name:
+      title: Icon
+      description: "Optional icon shown with the label."
+      type: string
+      x-canvas-icon: true
+    url:
+      title: URL
+      description: "Link the button to this URL."
+      type: string
+      format: uri-reference
+      examples:
+        - '/'
+    size:
+      title: Size
+      description: "Button size."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - default
+        - sm
+        - lg
+      "meta:enum":
+        default: Default
+        sm: Small
+        lg: Large
+      default: default
+      examples:
+        - default
+    icon_position:
+      title: "Icon position"
+      description: "Place the icon before or after the label."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - before
+        - after
+      "meta:enum":
+        before: "Before label"
+        after: "After label"
+      default: before
+      examples:
+        - before
+    dismiss:
+      title: "Dismisses"
+      description: "Close the dialog, alert or panel this button sits in."
+      type: string
+      enum:
+        - modal
+        - alert
+        - offcanvas
+        - toast
+      "meta:enum":
+        modal: Modal
+        alert: Alert
+        offcanvas: Offcanvas
+        toast: Toast
+      x-canvas-group: advanced
+    label_visually_hidden:
+      title: "Hide button label?"
+      description: "Hide the label visually but keep it for screen readers."
+      type: boolean
+      x-canvas-group: advanced
+      examples:
+        - false
+libraryOverrides:
+  css: {}

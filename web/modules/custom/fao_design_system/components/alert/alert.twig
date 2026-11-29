@@ -1,0 +1,28 @@
+{% if variant and variant != 'default' %}
+  {% set attributes = attributes.addClass('alert-' ~ variant) %}
+{% endif %}
+
+{% if dismissible %}
+  {% set attributes = attributes.addClass(['alert-dismissible', 'fade', 'show']) %}
+{% endif %}
+
+<div{{ attributes.addClass('alert').setAttribute('role', 'alert') }}>
+  {# Icon first and text wrapped, so themes can lay them out as columns like Bootstrap's alert-with-icon. #}
+  {% if icon_name and ':' in icon_name %}
+    {% set icon_parts = icon_name|split(':', 2) %}
+    <span class="alert-icon" aria-hidden="true" data-cb-motion-target="icon">{{ {'#type': 'icon', '#pack_id': icon_parts[0], '#icon_id': icon_parts[1]} }}</span>
+  {% endif %}
+  <div class="alert-content" data-cb-motion-target="body">
+    {% if heading %}
+      {% set heading_level = heading_level|default(4) %}
+      <h{{ heading_level }} class="alert-heading">{{ heading }}</h{{ heading_level }}>
+    {% endif %}
+    {{ message }}
+  </div>
+  {% if dismissible %}
+    {{ include('fao_design_system:close_button', {
+      attributes: create_attribute({'data-bs-dismiss': 'alert'}),
+      aria_label: 'Close'|t,
+    }, with_context = false) }}
+  {% endif %}
+</div>

@@ -1,0 +1,48 @@
+name: Accordion
+group: Bootstrap Components
+description: "Render content in a box that expands and collapses vertically."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/accordion/"
+variants:
+  default:
+    title: Default
+  flush:
+    title: Flush
+    description: "Edge-to-edge items without the background, outer borders or rounded corners."
+slots:
+  content:
+    title: "Accordion Items"
+    description: "The collapsible sections."
+props:
+  type: object
+  properties:
+    variant:
+      title: Variant
+      type: string
+      enum:
+        - default
+        - flush
+      "meta:enum":
+        default: Default
+        flush: Flush
+      default: default
+      examples:
+        - default
+    keep_open:
+      title: "Keep open?"
+      description: "Make accordion items stay open when another item is opened."
+      type: boolean
+      default: false
+      examples:
+        - false
+    accordion_id:
+      title: ID
+      description: "Optional. Leave empty unless you need to link to it."
+      type: string
+      x-canvas-group: advanced
+libraryOverrides:
+  js:
+    js/accordion.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

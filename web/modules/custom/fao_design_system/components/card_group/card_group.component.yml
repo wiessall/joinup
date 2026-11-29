@@ -1,0 +1,14 @@
+name: "Card group"
+group: Bootstrap Components
+description: "Cards joined into one row of equal width and height."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/card/#card-groups"
+slots:
+  cards:
+    title: Cards
+    description: "The cards in the group."
+props:
+  type: object
+  properties: {}
+libraryOverrides:
+  css: {}
