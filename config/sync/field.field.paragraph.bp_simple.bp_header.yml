@@ -1,0 +1,21 @@
+uuid: 7cb81f7d-1d64-4e9e-89de-66623ae5ce75
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.bp_header
+    - paragraphs.paragraphs_type.bp_simple
+_core:
+  default_config_hash: vAJ3FxiA7QAXhRXq5kJHJTuVCgdQYqU4N_Yful76iEw
+id: paragraph.bp_simple.bp_header
+field_name: bp_header
+entity_type: paragraph
+bundle: bp_simple
+label: Header
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
