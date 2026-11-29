@@ -1,0 +1,66 @@
+uuid: 6053d461-a39d-4a17-8e41-6f32ad2b02eb
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_hero_banner
+id: block_content.fao_hero_banner.default
+targetEntityType: block_content
+bundle: fao_hero_banner
+mode: default
+content:
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_fao_hero_image:
+    type: image_image
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_hero_video:
+    type: media_library_widget
+    weight: 1
+    region: content
+    settings:
+      media_types:
+        local_video: local_video
+    third_party_settings: {  }
+  field_fao_hero_link:
+    type: link_default
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_hero_category:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_hero_title:
+    type: string_textfield
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_hero_summary:
+    type: text_textarea
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_hero_heading_level:
+    type: options_select
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  langcode: true
+  uuid: true

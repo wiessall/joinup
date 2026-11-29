@@ -1,0 +1,35 @@
+uuid: efa2d01b-b371-4a1c-a8a5-8c3251e719c5
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_fao_hero_heading_level
+field_name: field_fao_hero_heading_level
+entity_type: block_content
+type: list_integer
+settings:
+  allowed_values:
+    -
+      value: 2
+      label: '2'
+    -
+      value: 3
+      label: '3'
+    -
+      value: 4
+      label: '4'
+    -
+      value: 5
+      label: '5'
+    -
+      value: 6
+      label: '6'
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

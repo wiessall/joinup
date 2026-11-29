@@ -1,0 +1,30 @@
+uuid: 81584579-1eaf-47fe-9d6d-4d1432a78af0
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_fao_card_variant
+field_name: field_fao_card_variant
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: default
+      label: Default
+    -
+      value: no-border
+      label: 'No border'
+    -
+      value: background
+      label: Background
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

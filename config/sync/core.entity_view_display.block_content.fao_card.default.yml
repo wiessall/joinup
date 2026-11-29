@@ -1,0 +1,23 @@
+uuid: 51d066ce-7626-4ff4-ac55-227c361dc2f9
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_card
+id: block_content.fao_card.default
+targetEntityType: block_content
+bundle: fao_card
+mode: default
+content: {  }
+hidden:
+  field_fao_card_category: true
+  field_fao_card_heading_level: true
+  field_fao_card_media: true
+  field_fao_card_meta: true
+  field_fao_card_text: true
+  field_fao_card_title: true
+  field_fao_card_url: true
+  field_fao_card_variant: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true

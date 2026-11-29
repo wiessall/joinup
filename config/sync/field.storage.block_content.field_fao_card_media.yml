@@ -1,0 +1,20 @@
+uuid: 7c1e4a92-6b0d-4f58-9c31-2a8e5d0b71f4
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - media
+id: block_content.field_fao_card_media
+field_name: field_fao_card_media
+entity_type: block_content
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

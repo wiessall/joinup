@@ -1,0 +1,20 @@
+uuid: 32ec2e5f-29ad-4efd-9387-db9691681caf
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_accordion
+id: block_content.fao_accordion.default
+targetEntityType: block_content
+bundle: fao_accordion
+mode: default
+content: {  }
+hidden:
+  field_fao_accordion_bodies: true
+  field_fao_accordion_id: true
+  field_fao_accordion_keep_open: true
+  field_fao_accordion_titles: true
+  field_fao_accordion_variant: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true
