@@ -1,0 +1,69 @@
+/* Pause toggle for autoplaying carousels (WCAG 2.2.2); a transparent ::before gives it a 44px target.
+   Themes can restyle it through the --theme-* custom properties. */
+.carousel-control-pause {
+  position: absolute;
+  z-index: 3;
+  top: var(--theme-spacer-3, 1rem);
+  right: var(--theme-spacer-3, 1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  transition: background-color var(--theme-duration, 0.15s) var(--theme-ease, ease-in-out);
+  opacity: 1;
+  color: var(--theme-color-primary-ink, #fff);
+  border: 0;
+  border-radius: var(--theme-radius, var(--bs-border-radius));
+  background: var(--theme-color-primary, var(--bs-primary));
+}
+
+.carousel-control-pause::before {
+  position: absolute;
+  inset: -8px;
+  content: "";
+}
+
+.carousel-control-pause:hover,
+.carousel-control-pause:focus-visible {
+  background: color-mix(in srgb, var(--theme-color-primary, var(--bs-primary)) 82%, #000);
+}
+
+.carousel-control-pause:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-control-pause {
+    transition: none;
+  }
+}
+
+.carousel-control-pause-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3' y='2' width='3' height='12'/%3E%3Crect x='10' y='2' width='3' height='12'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.carousel-control-pause.is-paused .carousel-control-pause-icon {
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 2l10 6-10 6V2z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* The slide's own color scheme sets its caption, even inside a dark carousel. */
+.carousel .carousel-item .carousel-caption:not(.carousel-caption-light) {
+  color: #fff;
+}
+
+/* Light caption: a pale scrim with dark text. */
+.carousel-caption.carousel-caption-light {
+  color: var(--theme-carousel-caption-color-light, var(--bs-dark, #212529));
+  background: var(--theme-carousel-caption-scrim-light, linear-gradient(to top, rgb(255, 255, 255, 0.9), rgb(255, 255, 255, 0.65)));
+}
+
+/* Show the first slide before carousel.js marks one active. */
+.carousel-inner:not(:has(> .carousel-item.active)) > .carousel-item:first-child {
+  display: block;
+}

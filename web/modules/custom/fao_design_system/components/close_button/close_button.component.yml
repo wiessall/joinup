@@ -1,0 +1,17 @@
+name: "Close button"
+group: Bootstrap Components
+noUi: true
+description: "Close button used inside alerts, dialogs and side panels."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/close-button"
+props:
+  type: object
+  properties:
+    aria_label:
+      title: "Aria label"
+      description: "Name of the button for screen readers."
+      type: string
+      examples:
+        - 'Close'
+libraryOverrides:
+  css: {}

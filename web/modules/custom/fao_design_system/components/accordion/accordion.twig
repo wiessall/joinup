@@ -1,0 +1,18 @@
+{% if variant and variant != 'default' %}
+  {% set attributes = attributes.addClass('accordion-' ~ variant) %}
+{% endif %}
+{% set accordion_id = accordion_id|default("accordion-" ~ random()) %}
+{% set keep_open = keep_open ? 'true' : 'false' %}
+
+{% if canvas_is_preview and not content %}
+  {# Placeholder so Canvas's empty-slot hover preview isn't a blank box. #}
+  {% set content = include('fao_design_system:accordion_item', {
+    title: 'Accordion Item #1'|t,
+    content: {'#markup': '<p>' ~ 'This is the content of the first accordion item.'|t ~ '</p>'},
+    opened: true,
+  }, with_context = false) %}
+{% endif %}
+
+<div{{ attributes.addClass('accordion').setAttribute('id', accordion_id).setAttribute('data-usb-keep-open', keep_open) }}>
+  {{ content }}
+</div>

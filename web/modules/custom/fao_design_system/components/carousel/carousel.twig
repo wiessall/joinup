@@ -1,0 +1,65 @@
+{% if variant and variant != 'default' %}
+  {% set attributes = attributes.addClass('carousel-' ~ variant) %}
+{% endif %}
+
+{% set color_scheme = color_scheme|default('light') %}
+{% if color_scheme == 'dark' %}
+  {% set attributes = attributes.setAttribute('data-bs-theme', 'dark') %}
+{% endif %}
+
+{% if not with_touch %}
+  {% set attributes = attributes.setAttribute('data-bs-touch', 'false') %}
+{% endif %}
+
+{% set interval = interval|default(5000) %}
+{% set autoplay_mode = autoplay_mode|default('carousel') %}
+{% if interval == 0 or canvas_is_preview %}
+  {# No autoplay in the Canvas editor: each slide change collapses the outgoing slide's editor wrapper to zero height. #}
+  {% set interval = 'false' %}
+  {% set autoplay_mode = false %}
+{% endif %}
+{% set attributes = attributes.setAttribute('data-bs-interval', interval) %}
+{% set attributes = attributes.setAttribute('data-bs-ride', autoplay_mode) %}
+{% set carousel_id = carousel_id|default("carousel-" ~ random()) %}
+{% set attributes = attributes.setAttribute('role', 'region').setAttribute('aria-roledescription', 'carousel'|t) %}
+{% set attributes = attributes.hasAttribute('aria-label') ? attributes : attributes.setAttribute('aria-label', 'Carousel'|t) %}
+
+{% if slides or canvas_is_preview %}
+  <div{{ attributes.addClass('carousel').addClass('slide').setAttribute('id', carousel_id) }}>
+
+    {% if with_indicators %}
+      {# carousel.js adds one indicator per rendered slide. #}
+      <div class="carousel-indicators"></div>
+    {% endif %}
+
+    <div class="carousel-inner">
+      {% if slides %}
+        {{ slides }}
+      {% else %}
+        {# Placeholder so Canvas's empty-slot hover preview isn't a blank box. #}
+        {% include 'fao_design_system:carousel_item' with {
+          title: 'First slide label'|t,
+          body: 'Some representative placeholder content for the first slide.'|t,
+        } only %}
+      {% endif %}
+    </div>
+
+    {% if with_controls %}
+    <button class="carousel-control-prev" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">{{ 'Previous'|t }}</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#{{ carousel_id }}" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">{{ 'Next'|t }}</span>
+    </button>
+    {% endif %}
+
+    {% if interval != 'false' and show_pause is not same as(false) %}
+    <button type="button" class="carousel-control-pause" data-bs-target="#{{ carousel_id }}" aria-label="{{ 'Pause automatic slide rotation'|t }}" aria-pressed="false">
+      <span class="carousel-control-pause-icon" aria-hidden="true"></span>
+    </button>
+    {% endif %}
+
+  </div>
+{% endif %}

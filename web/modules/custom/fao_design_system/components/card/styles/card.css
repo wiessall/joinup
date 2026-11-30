@@ -1,0 +1,33 @@
+/* Neutral stand-in for a missing image in the Canvas editor and stories.
+   Kept to one class so themes and modules can restyle it with a more specific selector. */
+.card-img-placeholder {
+  aspect-ratio: 16 / 9;
+  background-color: var(--bs-secondary-bg);
+}
+
+/* The image_ratio prop; 16:9 when unset. */
+.card-ratio-4x3 {
+  --bc-card-img-ratio: 4 / 3;
+}
+
+.card-ratio-1x1 {
+  --bc-card-img-ratio: 1;
+}
+
+.card-ratio-3x4 {
+  --bc-card-img-ratio: 3 / 4;
+}
+
+/* One frame for every stacked card image, so portrait photos don't stretch the card. */
+.card > .card-img-top,
+.card > .card-img-bottom {
+  aspect-ratio: var(--bc-card-img-ratio, 16 / 9);
+  object-fit: cover;
+}
+
+/* The overlay image keeps its ratio as a minimum and fills a card its row stretches. */
+.card > .card-img {
+  flex-grow: 1;
+  aspect-ratio: var(--bc-card-img-ratio, 16 / 9);
+  object-fit: cover;
+}

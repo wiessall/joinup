@@ -1,0 +1,34 @@
+{% if variant and variant != 'default' %}
+  {% set attributes = attributes.addClass('pagination-' ~ variant) %}
+{% endif %}
+
+{% set attributes = alignment in ['center', 'end'] ? attributes.addClass('justify-content-' ~ alignment) : attributes %}
+
+{% if items %}
+<nav aria-label="{{ 'Pagination'|t }}">
+  <ul{{ attributes.addClass('pagination') }}>
+  {% for item in items %}
+    {% if item.disabled %}
+    <li class="page-item disabled">
+      <span class="page-link">{{ item.title }}</span>
+    </li>
+    {% elseif item.url %}
+    <li class="page-item">
+      {% set item_attributes = create_attribute(item.attributes|default({})) %}
+      <a{{ item_attributes.addClass('page-link').setAttribute('href', item.url) }}>
+        {% if item_attributes.hasAttribute('aria-label') %}
+          <span aria-hidden="true">{{ item.title }}</span>
+        {% else %}
+          {{ item.title }}
+        {% endif %}
+      </a>
+    </li>
+    {% else %}
+    <li class="page-item active">
+      <span class="page-link" aria-current="page">{{ item.title|default('Current page'|t) }}</span>
+    </li>
+    {% endif %}
+  {% endfor %}
+  </ul>
+</nav>
+{% endif %}

@@ -1,0 +1,62 @@
+name: Pagination
+group: Bootstrap Components
+description: "Indicate a series of related content exists across multiple pages."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/pagination/"
+variants:
+  sm:
+    title: Smaller
+  default:
+    title: Default
+  lg:
+    title: Larger
+props:
+  type: object
+  properties:
+    variant:
+      title: Variant
+      type: string
+      enum:
+        - default
+        - sm
+        - lg
+      "meta:enum":
+        default: Default
+        sm: Smaller
+        lg: Larger
+      default: default
+      examples:
+        - default
+    items:
+      title: "Pagination items"
+      description: "Page links; leave the link empty for the current page."
+      type: array
+      items:
+        type: object
+        properties:
+          url:
+            type: string
+            format: uri-reference
+          title:
+            type: string
+          disabled:
+            type: boolean
+          attributes:
+            type: object
+      examples:
+        - [{title: '1'}, {url: '/page/2', title: '2'}, {url: '/page/3', title: '3'}]
+    alignment:
+      title: "Alignment"
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - start
+        - center
+        - end
+      "meta:enum":
+        start: "Start"
+        center: "Center"
+        end: "End"
+      default: start
+libraryOverrides:
+  css: {}

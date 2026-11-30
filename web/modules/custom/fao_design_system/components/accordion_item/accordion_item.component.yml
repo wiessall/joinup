@@ -1,0 +1,54 @@
+name: "Accordion Item"
+group: Bootstrap Components
+description: "One collapsible item inside an Accordion."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/accordion"
+props:
+  type: object
+  properties:
+    title:
+      title: Title
+      description: "The accordion item heading."
+      type: string
+      examples:
+        - 'Accordion Item #1'
+    content:
+      title: Content
+      description: "The collapsible body content."
+      type: string
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples:
+        - '<p>This is the content of the first accordion item.</p>'
+    heading_level:
+      title: "Heading level"
+      type: integer
+      x-canvas-group: advanced
+      enum:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      "meta:enum":
+        2: "h2 (Default)"
+        3: h3
+        4: h4
+        5: h5
+        6: h6
+      examples:
+        - 2
+    opened:
+      title: Opened
+      description: "Show this item expanded when the page loads."
+      type: boolean
+      x-canvas-group: advanced
+      examples:
+        - false
+    item_id:
+      title: ID
+      description: "Optional. Leave empty unless you need to link to it."
+      type: string
+      x-canvas-group: advanced
+libraryOverrides:
+  css: {}

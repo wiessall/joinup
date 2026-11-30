@@ -1,0 +1,5 @@
+name: 'FAO Design System'
+type: module
+description: 'SDC component collection for the FAO design system. Markup is still the Bootstrap 5 set, pending manual conversion.'
+core_version_requirement: ^10.3 || ^11 || ^12
+package: 'User Interface'

@@ -1,0 +1,18 @@
+{# content/footer are the 1.0.x slots, kept for backwards compatibility; the props win. #}
+{% set quote_markup %}{% if quote %}<p data-cb-motion-target="body">{{ quote }}</p>{% else %}{{ content }}{% endif %}{% endset %}
+{# In the Canvas editor an empty footer slot holds only a placeholder, which isn't content. #}
+{% set has_footer = footer is not empty and 'canvas--slot-empty-placeholder' not in ('' ~ footer|render) %}
+{% if attribution or cite or has_footer %}
+  <figure{{ attributes }}>
+    <blockquote class="blockquote">
+      {{ quote_markup }}
+    </blockquote>
+    <figcaption class="blockquote-footer" data-cb-motion-target="caption">
+      {% if attribution or cite %}{{ attribution }}{% if cite %} <cite title="{{ cite }}">{{ cite }}</cite>{% endif %}{% else %}{{ footer }}{% endif %}
+    </figcaption>
+  </figure>
+{% else %}
+  <blockquote{{ attributes.addClass('blockquote') }}>
+    {{ quote_markup }}
+  </blockquote>
+{% endif %}

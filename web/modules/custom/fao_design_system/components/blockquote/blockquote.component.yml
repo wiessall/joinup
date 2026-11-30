@@ -1,0 +1,35 @@
+name: Blockquote
+group: Bootstrap Components
+description: "A quotation from another source, with optional attribution."
+links:
+  - "https://getbootstrap.com/docs/5.3/content/typography/#blockquotes"
+slots:
+  content:
+    title: "Content (deprecated)"
+    description: "Deprecated: use the Quote field instead."
+  footer:
+    title: "Footer (deprecated)"
+    description: "Deprecated: use the Attribution and Cite fields instead."
+props:
+  type: object
+  properties:
+    quote:
+      title: Quote
+      description: "The quote text."
+      type: string
+      examples:
+        - "The greatest glory in living lies not in never falling, but in rising every time we fall."
+    attribution:
+      title: Attribution
+      description: "Who said it."
+      type: string
+      examples:
+        - "Someone famous"
+    cite:
+      title: Source
+      description: "Title of the source work."
+      type: string
+      examples:
+        - "Source Title"
+libraryOverrides:
+  css: {}

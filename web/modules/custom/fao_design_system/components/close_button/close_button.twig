@@ -1,0 +1,3 @@
+{% set attributes = attributes.addClass('btn-close').setAttribute('aria-label', aria_label|default('Close'|t)) %}
+
+<button{{ attributes.setAttribute('type', 'button') }}></button>

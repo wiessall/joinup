@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * @file
+ * Hooks for FAO Design System.
+ */
+
+use Drupal\fao_design_system\Render\ComponentVariant;
+
+/**
+ * Implements hook_element_info_alter().
+ */
+function fao_design_system_element_info_alter(array &$info): void {
+  if (isset($info['component']['#pre_render'])) {
+    array_unshift($info['component']['#pre_render'], [ComponentVariant::class, 'preRender']);
+  }
+}
