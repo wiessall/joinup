@@ -34,11 +34,22 @@ class EntityReferenceTagPillsFormatter extends EntityReferenceLabelFormatter {
     // wrap each value in its own div, and tag that item as a tags-list so
     // the FAO DS pill styles apply without an extra wrapper element.
     $pills = [];
-    foreach ($elements as $delta => $element) {
-      if (isset($element['#type']) && $element['#type'] === 'link') {
-        $element['#attributes']['class'][] = 'badge bg-secondary';
+    foreach ($elements as $element) {
+      // Label formatter emits a link only when "Link label to the referenced
+      // entity" is on. With it off, the value is #plain_text and the pill
+      // class never landed, so FAO .tags-list .badge styles did not apply.
+      if (($element['#type'] ?? '') === 'link') {
+        $element['#attributes']['class'][] = 'badge fw-bold';
+        $element['#attributes']['class'][] = 'bg-secondary';
+        $pills[] = $element;
+        continue;
       }
-      $pills[] = $element;
+      $pills[] = [
+        '#type' => 'html_tag',
+        '#tag' => 'span',
+        '#value' => $element['#plain_text'] ?? $element['#markup'] ?? '',
+        '#attributes' => ['class' => ['badge', 'bg-secondary', 'fw-bold']],
+      ];
     }
 
     // Mark the first (and only) item's wrapper as the tags-list container.

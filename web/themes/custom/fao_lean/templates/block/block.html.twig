@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Block template. Copies core so the title tag can follow the Layout Builder
+ * title class. Core hardcodes h2; preprocess sets title_heading_tag.
+ */
+#}
+<div{{ attributes }}>
+  {{ title_prefix }}
+  {% if label %}
+    {% set heading_tag = title_heading_tag|default('h2') %}
+    <{{ heading_tag }}{{ title_attributes }}>{{ label }}</{{ heading_tag }}>
+  {% endif %}
+  {{ title_suffix }}
+  {% block content %}
+    {{ content }}
+  {% endblock %}
+</div>
