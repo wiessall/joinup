@@ -15,6 +15,7 @@ declare(strict_types=1);
 
 use Drupal\Core\Render\Element;
 use Drupal\Core\Template\Attribute;
+use Drupal\Core\Url;
 use Drupal\node\NodeInterface;
 
 /**
@@ -79,6 +80,36 @@ function fao_lean_preprocess_page(array &$variables): void {
 }
 
 /**
+ * Renders the organizations facet reset link with the button component.
+ */
+function fao_lean_preprocess_facets_summary_item_list(array &$variables): void {
+  if (($variables['facet_summary_id'] ?? '') !== 'organizations_summary') {
+    return;
+  }
+  if ($variables['attributes'] instanceof Attribute) {
+    $variables['attributes']->addClass('list-unstyled');
+  }
+  foreach ($variables['items'] as &$item) {
+    $attributes = $item['attributes'] ?? NULL;
+    if (!$attributes instanceof Attribute || !$attributes->hasClass('facet-summary-item--clear')) {
+      continue;
+    }
+    $link = $item['value'];
+    $url = $link['#url'] ?? NULL;
+    $item['value'] = [
+      '#type' => 'component',
+      '#component' => 'fao_design_system:button',
+      '#props' => [
+        'label' => (string) ($link['#title'] ?? 'Reset'),
+        'url' => $url instanceof Url ? $url->toString() : (string) $url,
+        'variant' => 'outline_secondary',
+        'size' => 'sm',
+      ],
+    ];
+  }
+}
+
+/**
  * Implements hook_preprocess_HOOK() for node templates.
  *
  * Prepares the data the card component needs for listing view modes.
@@ -102,7 +133,7 @@ function fao_lean_preprocess_node(array &$variables): void {
     'category' => (string) ($node->type->entity?->label() ?? ''),
     'meta' => (string) \Drupal::service('date.formatter')->format($node->getChangedTime(), 'custom', 'j M Y'),
     'media' => _fao_lean_first_rendered($content, ['logo', 'field_image', 'field_logo', 'field_media']),
-    'text' => _fao_lean_first_rendered($content, ['abstract', 'description', 'field_description', 'body']),
+    'text' => _fao_lean_first_rendered($content, ['atio_shorter_description', 'abstract', 'description', 'field_description', 'body']),
   ];
 }
 
@@ -184,6 +215,27 @@ function fao_lean_preprocess_form_element_label(array &$variables): void {
   // Checkbox and radio labels come after the input ('after' display).
   $after = ($variables['element']['#title_display'] ?? '') === 'after';
   $variables['attributes']['class'][] = $after ? 'form-check-label' : 'form-label';
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for block.html.twig.
+ */
+function fao_lean_preprocess_block(array &$variables): void {
+  if (!function_exists('fao_content_blocks_block_title_heading_tag')) {
+    return;
+  }
+  $title_attributes = $variables['title_attributes'] ?? NULL;
+  $classes = [];
+  if ($title_attributes instanceof Attribute) {
+    $classes = $title_attributes->getClass()->value();
+  }
+  elseif (is_array($title_attributes)) {
+    $classes = (array) ($title_attributes['class'] ?? []);
+  }
+  $tag = fao_content_blocks_block_title_heading_tag($classes);
+  if ($tag !== NULL) {
+    $variables['title_heading_tag'] = $tag;
+  }
 }
 
 /**

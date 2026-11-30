@@ -18,7 +18,9 @@
 ] %}
 
 <div{{ attributes.addClass(classes) }}>
-  <div class="card-image ratio ratio-3x2">{{ media }}</div>
+  {% if media %}
+    <div class="card-image ratio ratio-3x2">{{ media }}</div>
+  {% endif %}
   <div class="card-body">
     <h6 class="title-category">{{ category }}</h6>
     <{{ heading }} class="card-title">
@@ -33,6 +35,9 @@
     {% endif %}
     {% if text %}
       <div class="card-text">{{ text }}</div>
+    {% endif %}
+    {% if card_extra %}
+      <div class="card-extra">{{ card_extra }}</div>
     {% endif %}
     {% block card_extra %}{% endblock %}
     {% if url %}
