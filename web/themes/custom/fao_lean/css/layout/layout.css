@@ -49,6 +49,26 @@
   margin-bottom: 1.5rem;
 }
 
+.fao-card-grid > * {
+  display: flex;
+  min-width: 0;
+}
+
+.fao-card-grid .fao-card {
+  width: 100%;
+}
+
+/* Keep cards in the three-column Layout Builder section equal in height. */
+.layout--threecol-section > .layout__region:has(.fao-card) > * {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.layout--threecol-section .fao-card {
+  width: 100%;
+}
+
 /* Sidebar layout used by page.html.twig when the Sidebar region has blocks. */
 @media (min-width: 992px) {
   .fao-page--with-sidebar {

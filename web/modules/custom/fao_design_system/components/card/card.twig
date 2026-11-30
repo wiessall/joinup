@@ -1,87 +1,42 @@
-{% macro image(image, src, alt, class, motion, sizes) %}
-  {%- if image.src is defined and fao_design_system_has_canvas() -%}
-    {% include 'canvas:image' with image|merge({class: class}|merge(sizes ? {sizes: sizes} : {})) only %}
-  {%- elseif image.src is defined -%}
-    <img src="{{ image.src }}" alt="{{ image.alt|default('') }}"{% if image.width %} width="{{ image.width }}"{% endif %}{% if image.height %} height="{{ image.height }}"{% endif %} class="{{ class }}"{{ motion ? ' data-cb-motion-target="media"' }}>
-  {%- elseif src is not empty -%}
-    <img src="{{ src }}" alt="{{ alt|default('') }}" class="{{ class }}"{{ motion ? ' data-cb-motion-target="media"' }}>
-  {%- else -%}
-    <div class="{{ class }} card-img-placeholder" aria-hidden="true"></div>
-  {%- endif -%}
-{% endmacro %}
-{% import _self as m %}
-{% set heading_level = heading_level|default(5) %}
-{% set subtitle_level = min(heading_level + 1, 6) %}
-{% set image_width = image_width|default('4') %}
-{% set image_ratio = image_ratio in ['16x9', '4x3', '1x1', '3x4'] ? image_ratio : '16x9' %}
-{% set attributes = attributes.addClass('card-ratio-' ~ image_ratio) %}
-{% set attributes = color_scheme == 'dark' ? attributes.setAttribute('data-bs-theme', 'dark') : attributes %}
+{#
+/**
+ * @file
+ * FAO Design System card (SDC: fao_lean:card).
+ *
+ * Markup follows the FAO DS card (.card, .card-image, .title-category,
+ * .card-title, .card-text), so vendor/fao-ds styles it; card.css only adds
+ * what the DS lacks. A link, when present, is pinned to the bottom of the card.
+ */
+#}
+{% set heading = 'h' ~ (heading_level|default(5)) %}
+{% set classes = [
+  'card',
+  'h-100',
+  'fao-card',
+  variant == 'no-border' ? 'border-0',
+  variant == 'background' ? 'bg-gray-light',
+] %}
 
-{# Body fields shared by every variant. #}
-{% set body_inner %}
-  {%- if eyebrow -%}
-    <p class="card-eyebrow small fw-semibold mb-1" data-cb-motion-target="eyebrow">{{ eyebrow }}</p>
-  {%- endif -%}
-  {%- if title -%}
-    <h{{ heading_level }} class="card-title" data-cb-motion-target="title">{{ title }}</h{{ heading_level }}>
-  {%- endif -%}
-  {%- if subtitle -%}
-    <h{{ subtitle_level }} class="card-subtitle mb-2 text-body-secondary" data-cb-motion-target="subtitle">{{ subtitle }}</h{{ subtitle_level }}>
-  {%- endif -%}
-  {{- body -}}
-  {%- if link_url -%}
-    <div class="card-links" data-cb-motion-target="cta">
-      <a class="card-link" href="{{ link_url }}">{{ link_text|default('Learn more'|t) }}</a>
-    </div>
-  {%- endif -%}
-{% endset %}
-{% set has_body = body_inner|trim is not empty %}
-{# image_src and image_alt stay undeclared so Canvas only offers the picker; Twig callers can still pass them. #}
-{% set has_image = image.src is defined or image_src is not empty %}
-{# A missing image shows a placeholder in the Canvas editor, or where a story sets image_placeholder. #}
-{% set has_image = has_image or (canvas_is_preview or image_placeholder) %}
-{# Overlay and horizontal need an image; without one, use the default layout. #}
-{% set variant = variant in ['overlay', 'horizontal'] and not has_image ? 'default' : variant %}
-
-{% if variant == 'overlay' %}
-  <div{{ attributes.addClass('card') }}>
-    {% if has_image %}
-      {{ m.image(image, image_src, image_alt, 'card-img', true) }}
+<div{{ attributes.addClass(classes) }}>
+  <div class="card-image ratio ratio-3x2">{{ media }}</div>
+  <div class="card-body">
+    <h6 class="title-category">{{ category }}</h6>
+    <{{ heading }} class="card-title">
+      {% if url %}
+        <a href="{{ url }}">{{ title }}</a>
+      {% else %}
+        {{ title }}
+      {% endif %}
+    </{{ heading }}>
+    {% if meta %}
+      <p class="date-location card-date-location mb-2">{{ meta }}</p>
     {% endif %}
-    <div class="card-img-overlay">
-      {{ body_inner }}
-    </div>
-  </div>
-{% elseif variant == 'horizontal' %}
-  <div{{ attributes.addClass('card') }}>
-    <div class="row g-0">
-      <div class="col-lg-{{ image_width }}">
-        {% if has_image %}
-          {# Fills its column; sizes assumes the card spans the row, as horizontal cards do. #}
-          {{ m.image(image, image_src, image_alt, 'img-fluid rounded-start w-100 h-100 object-fit-cover', true, '(min-width: 992px) ' ~ (image_width * 100 / 12)|round ~ 'vw, 100vw') }}
-        {% endif %}
-      </div>
-      <div class="col-lg-{{ 12 - image_width }}">
-        {% if has_body %}
-          <div class="card-body">
-            {{ body_inner }}
-          </div>
-        {% endif %}
-      </div>
-    </div>
-  </div>
-{% else %}
-  <div{{ attributes.addClass('card') }}>
-    {% if has_image and image_position != 'bottom' %}
-      {{ m.image(image, image_src, image_alt, 'card-img-top', false) }}
+    {% if text %}
+      <div class="card-text">{{ text }}</div>
     {% endif %}
-    {% if has_body %}
-      <div class="card-body">
-        {{ body_inner }}
-      </div>
-    {% endif %}
-    {% if has_image and image_position == 'bottom' %}
-      {{ m.image(image, image_src, image_alt, 'card-img-bottom', false) }}
+    {% block card_extra %}{% endblock %}
+    {% if url %}
+      <a class="card-link link-icon mt-auto" href="{{ url }}">{{ link_title|default('Read more') }}<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
     {% endif %}
   </div>
-{% endif %}
+</div>

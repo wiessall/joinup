@@ -1,0 +1,31 @@
+uuid: b4e8c1d7-2f6a-4a90-8e15-9c3d7b0a46e2
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_card
+    - field.storage.block_content.field_fao_card_media
+    - media.type.image
+  module:
+    - media
+id: block_content.fao_card.field_fao_card_media
+field_name: field_fao_card_media
+entity_type: block_content
+bundle: fao_card
+label: Image
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: image
+field_type: entity_reference

@@ -1,0 +1,84 @@
+uuid: 30dc5226-558f-4f16-870f-c477fe9d2b5f
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_card
+    - field.field.block_content.fao_card.field_fao_card_category
+    - field.field.block_content.fao_card.field_fao_card_heading_level
+    - field.field.block_content.fao_card.field_fao_card_media
+    - field.field.block_content.fao_card.field_fao_card_meta
+    - field.field.block_content.fao_card.field_fao_card_text
+    - field.field.block_content.fao_card.field_fao_card_title
+    - field.field.block_content.fao_card.field_fao_card_url
+    - field.field.block_content.fao_card.field_fao_card_variant
+  module:
+    - link
+    - media_library
+    - text
+id: block_content.fao_card.default
+targetEntityType: block_content
+bundle: fao_card
+mode: default
+content:
+  field_fao_card_category:
+    type: string_textfield
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_card_heading_level:
+    type: options_select
+    weight: 7
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_card_media:
+    type: media_library_widget
+    weight: 0
+    region: content
+    settings:
+      media_types:
+        image: image
+    third_party_settings: {  }
+  field_fao_card_meta:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_card_text:
+    type: text_textarea
+    weight: 5
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_card_title:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_card_url:
+    type: link_default
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_card_variant:
+    type: options_select
+    weight: 6
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  langcode: true
+  uuid: true

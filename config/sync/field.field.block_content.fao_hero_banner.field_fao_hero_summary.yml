@@ -1,0 +1,20 @@
+uuid: 62365ef2-fd4f-45de-ac29-3aea812f7dc5
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_hero_banner
+    - field.storage.block_content.field_fao_hero_summary
+id: block_content.fao_hero_banner.field_fao_hero_summary
+field_name: field_fao_hero_summary
+entity_type: block_content
+bundle: fao_hero_banner
+label: Summary
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

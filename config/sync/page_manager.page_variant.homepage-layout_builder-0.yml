@@ -3,6 +3,8 @@ langcode: en
 status: true
 dependencies:
   config:
+    - block_content.type.fao_card
+    - block_content.type.fao_hero_banner
     - page_manager.page.homepage
     - views.view.homepage_topics
     - views.view.in_the_spotlight
@@ -12,6 +14,7 @@ dependencies:
     - custom_markup_block
     - joinup_front_page
     - joinup_layout
+    - layout_builder
     - layout_discovery
     - user
     - views
@@ -42,6 +45,83 @@ variant_settings:
             context_mapping: {  }
             views_label: 'Main topics'
             items_per_page: null
+          weight: 0
+          additional: {  }
+        cccdfc7a-c013-4f41-a2de-0b3ded45e076:
+          uuid: cccdfc7a-c013-4f41-a2de-0b3ded45e076
+          region: content
+          configuration:
+            id: 'inline_block:fao_hero_banner'
+            label: 'hero banner'
+            label_display: visible
+            provider: layout_builder
+            context_mapping: {  }
+            view_mode: full
+            block_id: 2
+            block_revision_id: 2
+            block_serialized: null
+          weight: 1
+          additional: {  }
+      third_party_settings: {  }
+    -
+      layout_id: layout_threecol_section
+      layout_settings:
+        label: ''
+        context_mapping: {  }
+        column_widths: 33-34-33
+        custom_id: null
+        custom_classes: ''
+        custom_class_choose: null
+        custom_styles: null
+        custom_data_attributes: null
+        regions:
+          first:
+            region_id: null
+            region_class_choose: null
+            region_classes: ''
+            region_styles: null
+            region_data: null
+          second:
+            region_id: null
+            region_class_choose: null
+            region_classes: ''
+            region_styles: null
+            region_data: null
+          third:
+            region_id: null
+            region_class_choose: null
+            region_classes: ''
+            region_styles: null
+            region_data: null
+      components:
+        72658916-3d2f-4ef4-9f1b-4933a79f35c8:
+          uuid: 72658916-3d2f-4ef4-9f1b-4933a79f35c8
+          region: first
+          configuration:
+            id: 'inline_block:fao_card'
+            label: dasda
+            label_display: '0'
+            provider: layout_builder
+            context_mapping: {  }
+            view_mode: full
+            block_id: 12
+            block_revision_id: 12
+            block_serialized: null
+          weight: 0
+          additional: {  }
+        62ecfdcd-5f37-4701-998b-b8dacd30fcc5:
+          uuid: 62ecfdcd-5f37-4701-998b-b8dacd30fcc5
+          region: second
+          configuration:
+            id: 'inline_block:fao_card'
+            label: dasdsada
+            label_display: '0'
+            provider: layout_builder
+            context_mapping: {  }
+            view_mode: full
+            block_id: 13
+            block_revision_id: 13
+            block_serialized: null
           weight: 0
           additional: {  }
       third_party_settings: {  }

@@ -1,0 +1,21 @@
+uuid: c8c4e9ce-edaf-478f-b2c2-a2d0bd31f080
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_accordion
+    - field.storage.block_content.field_fao_accordion_keep_open
+id: block_content.fao_accordion.field_fao_accordion_keep_open
+field_name: field_fao_accordion_keep_open
+entity_type: block_content
+bundle: fao_accordion
+label: 'Keep open'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

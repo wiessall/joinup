@@ -1,0 +1,14 @@
+uuid: 57fb869f-016e-4300-88f5-e552b5e70707
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_hero_banner
+id: block_content.fao_hero_banner.default
+targetEntityType: block_content
+bundle: fao_hero_banner
+mode: default
+content: {  }
+hidden:
+  langcode: true
+  uuid: true

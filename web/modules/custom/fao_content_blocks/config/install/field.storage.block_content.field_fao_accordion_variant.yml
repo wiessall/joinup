@@ -1,0 +1,26 @@
+uuid: 389ca16f-f532-4adc-bad7-3cf57e7323d7
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_fao_accordion_variant
+field_name: field_fao_accordion_variant
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: default
+      label: Default
+    -
+      value: flush
+      label: Flush
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

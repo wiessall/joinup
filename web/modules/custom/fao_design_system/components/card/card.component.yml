@@ -1,158 +1,59 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Card
-group: Bootstrap Components
-description: "A flexible content container with an optional image."
-links:
-  - "https://getbootstrap.com/docs/5.3/components/card/"
-variants:
-  default:
-    title: Default
-  horizontal:
-    title: Horizontal
-  overlay:
-    title: "Image overlay"
+status: stable
+description: 'FAO Design System card markup (.card, .title-category, .card-title). Whole card clickable via Bootstrap .stretched-link.'
+
+# Props = plain data (strings, booleans, enums). Validated against this schema
+# when PHP assertions are on (ddev: they are), so wrong types fail loudly in dev.
 props:
   type: object
   properties:
-    image:
-      $ref: json-schema-definitions://canvas.module/image
-      type: [object, string, 'null']
-      title: Image
-      description: "The card image."
-    eyebrow:
-      title: Eyebrow
-      description: "Small label shown above the title."
+    url:
       type: string
-    title:
-      title: Title
-      description: "Card title."
+      title: URL
+      description: 'Link target. When set, a link is rendered at the bottom of the card.'
+    link_title:
       type: string
-      examples:
-        - "Card title"
-    subtitle:
-      title: Subtitle
-      description: "Card subtitle."
+      title: Link title
+      description: 'Visible link text. Falls back to "Read more".'
+    category:
       type: string
-      examples:
-        - "Card subtitle"
-    body:
-      title: Body
-      description: "Rich content after the text, such as a paragraph or a button."
+      title: Category
+      description: 'Small uppercase line above the title (e.g. content type).'
+    meta:
       type: string
-      contentMediaType: text/html
-      x-formatting-context: block
-      examples:
-        - '<p>Some supporting content for the card.</p>'
-    link_url:
-      title: "Link URL"
-      description: "Where the card's link goes."
-      type: string
-      format: uri-reference
-    link_text:
-      title: "Link text"
-      description: "Text for the card's link."
-      type: string
-    color_scheme:
-      title: "Color scheme"
-      description: "Dark puts this on a dark background with light text."
-      type: string
-      x-canvas-group: advanced
-      enum:
-        - light
-        - dark
-      "meta:enum":
-        light: "Light"
-        dark: "Dark"
-      default: light
-    variant:
-      title: Variant
-      type: string
-      x-canvas-group: advanced
-      enum:
-        - default
-        - horizontal
-        - overlay
-      "meta:enum":
-        default: Default
-        horizontal: Horizontal
-        overlay: Image overlay
-      default: default
-      examples:
-        - default
-    image_position:
-      title: "Image position"
-      description: "Show the image above or below the content (default layout only)."
-      type: string
-      default: top
-      x-canvas-group: advanced
-      enum:
-        - top
-        - bottom
-      "meta:enum":
-        top: "Top (Default)"
-        bottom: Bottom
-      examples:
-        - top
-      x-canvas-visible-when:
-        variant:
-          - default
-    image_ratio:
-      title: "Image aspect ratio"
-      description: "The image's shape in the default and overlay layouts."
-      type: string
-      x-canvas-group: advanced
-      enum:
-        - '16x9'
-        - '4x3'
-        - '1x1'
-        - '3x4'
-      "meta:enum":
-        '16x9': "16:9 (Default)"
-        '4x3': "4:3"
-        '1x1': "1:1 (Square)"
-        '3x4': "3:4 (Portrait)"
-      default: '16x9'
-      x-canvas-visible-when:
-        variant:
-          - default
-          - overlay
-    image_width:
-      title: "Image width"
-      description: "How wide the image column is in the horizontal layout."
-      type: string
-      x-canvas-group: advanced
-      enum:
-        - '4'
-        - '3'
-        - '6'
-      "meta:enum":
-        '4': "One third"
-        '3': "One quarter"
-        '6': "One half"
-      default: '4'
-      x-canvas-visible-when:
-        variant:
-          - horizontal
+      title: Meta line
+      description: 'Date, location or owner, shown under the title.'
     heading_level:
-      title: "Heading level"
-      description: "Heading level for the card title; the subtitle uses the next level down."
       type: integer
-      x-canvas-group: advanced
-      enum:
-        - 2
-        - 3
-        - 4
-        - 5
-        - 6
-      "meta:enum":
-        2: h2
-        3: h3
-        4: h4
-        5: "h5 (Default)"
-        6: h6
+      title: Heading level
+      enum: [2, 3, 4, 5, 6]
       default: 5
-      examples:
-        - 5
-libraryOverrides:
-  css:
-    component:
-      styles/card.css: {}
+    variant:
+      type: string
+      title: Variant
+      enum: [default, no-border, background]
+      default: default
+
+# Slots = anything already rendered by Drupal (images, formatted fields,
+# badge lists, flags). Never pass markup through a string prop with |raw.
+slots:
+  contextual:
+    title: Contextual links
+    description: 'Drupal title_prefix/title_suffix (contextual links, admin UI). Must sit inside the article.'
+  title:
+    title: Title
+    description: 'Required. A slot, not a string prop, so a rendered title field (already escaped by Drupal) can be passed as-is.'
+  media:
+    title: Media
+    description: 'Image or video. Cropped to 3:2.'
+  text:
+    title: Text
+  badges:
+    title: Badges
+  footer:
+    title: Footer
+    description: 'Stats, flags, actions. Rendered above the stretched link so its own links stay clickable.'
+  card_extra:
+    title: Card extra content
+    description: 'Optional content rendered at the end of the card body.'

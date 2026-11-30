@@ -17,7 +17,6 @@ module:
   block: 0
   block_content: 0
   block_field: 0
-  bootstrap_paragraphs: 0
   breakpoint: 0
   cached_computed_field: 0
   calendar_view: 0
@@ -75,6 +74,7 @@ module:
   facets_exposed_filters: 0
   facets_searchbox_widget: 0
   facets_summary: 0
+  fao_content_blocks: 0
   fao_design_system: 0
   field: 0
   field_delimiter: 0

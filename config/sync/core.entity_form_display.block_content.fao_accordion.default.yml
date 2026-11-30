@@ -1,0 +1,52 @@
+uuid: da62d0df-2ecf-4433-a70f-bf86fd5e8e2b
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_accordion
+id: block_content.fao_accordion.default
+targetEntityType: block_content
+bundle: fao_accordion
+mode: default
+content:
+  field_fao_accordion_bodies:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_accordion_id:
+    type: string_textfield
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_accordion_keep_open:
+    type: boolean_checkbox
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_accordion_titles:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_fao_accordion_variant:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  info:
+    type: string_textfield
+    weight: -5
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  langcode: true
+  uuid: true

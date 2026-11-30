@@ -1,0 +1,19 @@
+uuid: 7dd962f9-5c32-41d4-aedd-21de9fccc90d
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_card
+    - field.storage.block_content.field_fao_card_variant
+id: block_content.fao_card.field_fao_card_variant
+field_name: field_fao_card_variant
+entity_type: block_content
+bundle: fao_card
+label: Variant
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

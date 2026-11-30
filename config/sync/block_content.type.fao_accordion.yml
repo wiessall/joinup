@@ -1,0 +1,8 @@
+uuid: 9b89a077-75da-4f30-a451-7d7f2fb9aa48
+langcode: en
+status: true
+dependencies: {  }
+id: fao_accordion
+label: 'FAO Accordion'
+revision: true
+description: 'Content block rendered with the FAO Design System.'

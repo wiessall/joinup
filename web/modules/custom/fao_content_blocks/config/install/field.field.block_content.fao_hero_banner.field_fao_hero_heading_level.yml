@@ -1,0 +1,19 @@
+uuid: 94b42bfc-32b8-487a-8f18-93d37da20665
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_hero_banner
+    - field.storage.block_content.field_fao_hero_heading_level
+id: block_content.fao_hero_banner.field_fao_hero_heading_level
+field_name: field_fao_hero_heading_level
+entity_type: block_content
+bundle: fao_hero_banner
+label: 'Heading level'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_integer

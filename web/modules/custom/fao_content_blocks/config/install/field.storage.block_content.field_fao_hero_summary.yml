@@ -1,0 +1,19 @@
+uuid: faa3fe23-04b5-4c14-8cb8-de4497b4bda8
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - text
+id: block_content.field_fao_hero_summary
+field_name: field_fao_hero_summary
+entity_type: block_content
+type: text_long
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

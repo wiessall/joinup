@@ -1,0 +1,8 @@
+uuid: 56179cb7-e530-4ad9-bd4a-071265126fd7
+langcode: en
+status: true
+dependencies: {  }
+id: fao_card
+label: 'FAO Card'
+revision: true
+description: 'Content block rendered with the FAO Design System.'
