@@ -5,7 +5,12 @@ dependencies:
   config:
     - field.storage.node.email
     - node.type.contact_information
+  module:
+    - rdf_sync
+    - tmgmt_content
 third_party_settings:
+  tmgmt_content:
+    excluded: false
   rdf_sync:
     value:
       predicate: 'http://www.w3.org/2006/vcard/ns#hasEmail'
@@ -16,7 +21,7 @@ entity_type: node
 bundle: contact_information
 label: 'E-mail address'
 description: ''
-required: true
+required: false
 translatable: false
 default_value: {  }
 default_value_callback: ''

@@ -55,7 +55,11 @@ final class OwnerReviewHooks {
   }
 
   #[Hook('entity_bundle_field_info_alter')]
-  public function bundleFieldInfoAlter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
+  public function bundleFieldInfoAlter(array &$fields, EntityTypeInterface $entity_type, ?string $bundle): void {
+    // Sometimes Core/Extension/ModuleHandler passes NULL instead of string. Handle this gracefully
+    if ($bundle === NULL || $entity_type->id() !== 'node' || $bundle !== 'owner') {
+      return;
+    }
     if ($entity_type->id() === 'node' && isset($fields[ProposalApplier::PARENT_FIELD])) {
       $fields[ProposalApplier::PARENT_FIELD]->addConstraint('StiNoParentCycle');
     }

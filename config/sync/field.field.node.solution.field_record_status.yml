@@ -1,22 +1,22 @@
-uuid: aa1c0912-48b1-40f4-a958-0ac7a91dec70
+uuid: 5bdfb40c-efd7-4ab0-8078-6168bb121629
 langcode: en
 status: true
 dependencies:
   config:
-    - field.storage.node.atio_country_origin
+    - field.storage.node.field_record_status
     - node.type.solution
-    - taxonomy.vocabulary.fao_spatial
+    - taxonomy.vocabulary.sti_record_status
   module:
     - tmgmt_content
 third_party_settings:
   tmgmt_content:
     excluded: false
-id: node.solution.atio_country_origin
-field_name: atio_country_origin
+id: node.solution.field_record_status
+field_name: field_record_status
 entity_type: node
 bundle: solution
-label: 'Country (origin)'
-description: 'The country where the innovation was designed / created'
+label: 'Record status'
+description: 'What happened to the content: AI-enriched, approved, rejected, manually curated. Set automatically by the owner review.'
 required: false
 translatable: false
 default_value: {  }
@@ -25,10 +25,10 @@ settings:
   handler: 'default:taxonomy_term'
   handler_settings:
     target_bundles:
-      fao_spatial: fao_spatial
+      sti_record_status: sti_record_status
     sort:
       field: name
       direction: ASC
     auto_create: false
-    auto_create_bundle: countries
+    auto_create_bundle: ''
 field_type: entity_reference
