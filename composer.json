@@ -142,6 +142,7 @@
         "drupal/views_bulk_operations": "^4.4",
         "drupal/views_data_export": "^1.0",
         "drupal/views_multiple_permissions": "^2.0",
+        "drupal/viewsreference": "^2.0@beta",
         "drupal/webform": "^6.3",
         "drupal/webform_views": "^5.4",
         "drupal/webprofiler": "^11.1",
