@@ -69,3 +69,5 @@
 .ddev/config.local.yaml
 # personal content
 TRISTAN_additions
+
+.DS_Store
