@@ -4,12 +4,13 @@ status: true
 dependencies:
   config:
     - core.entity_form_mode.node.inline
-    - field.field.node.solution.atio_country_origin
     - field.field.node.solution.contact
     - field.field.node.solution.description
     - field.field.node.solution.domain
     - field.field.node.solution.field_claims
+    - field.field.node.solution.field_country_origin
     - field.field.node.solution.field_original_internal_id
+    - field.field.node.solution.field_record_status
     - field.field.node.solution.field_state
     - field.field.node.solution.keywords
     - field.field.node.solution.language
@@ -176,16 +177,6 @@ targetEntityType: node
 bundle: solution
 mode: default
 content:
-  atio_country_origin:
-    type: entity_reference_autocomplete_tags
-    weight: 1
-    region: content
-    settings:
-      match_operator: CONTAINS
-      match_limit: 10
-      size: 60
-      placeholder: 'start typing and select'
-    third_party_settings: {  }
   contact:
     type: inline_entity_form_complex
     weight: 13
@@ -253,12 +244,32 @@ content:
         collapse_edit_all: collapse_edit_all
         duplicate: duplicate
     third_party_settings: {  }
+  field_country_origin:
+    type: entity_reference_autocomplete
+    weight: 31
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
   field_is_description:
     type: text_textarea
     weight: 3
     region: content
     settings:
       rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_record_status:
+    type: entity_reference_autocomplete
+    weight: 44
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
       placeholder: ''
     third_party_settings: {  }
   field_state:
