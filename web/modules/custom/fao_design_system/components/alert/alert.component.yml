@@ -1,0 +1,100 @@
+name: Alert
+group: Bootstrap Components
+description: "A feedback message, such as a success notice or a warning."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/alerts/"
+variants:
+  primary:
+    title: Primary
+  secondary:
+    title: Secondary
+  success:
+    title: Success
+  danger:
+    title: Danger
+  warning:
+    title: Warning
+  info:
+    title: Info
+  light:
+    title: Light
+  dark:
+    title: Dark
+props:
+  type: object
+  properties:
+    variant:
+      title: Variant
+      description: "The kind of alert, which sets its colors."
+      type: string
+      enum:
+        - default
+        - primary
+        - secondary
+        - success
+        - danger
+        - warning
+        - info
+        - light
+        - dark
+      "meta:enum":
+        default: "Default (no variant class)"
+        primary: Primary
+        secondary: Secondary
+        success: Success
+        danger: Danger
+        warning: Warning
+        info: Info
+        light: Light
+        dark: Dark
+      default: default
+      examples:
+        - default
+    icon_name:
+      title: Icon
+      description: "Optional icon shown before the message."
+      type: string
+      x-canvas-icon: true
+    heading:
+      title: Heading
+      description: "Optional heading above the message."
+      type: string
+      examples:
+        - 'Important Notice'
+    message:
+      title: Message
+      description: "The alert message."
+      type: string
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples:
+        - 'This is an alert message. Please review the information below.'
+    dismissible:
+      title: "Dismissible?"
+      description: "Let visitors close the alert."
+      type: boolean
+      x-canvas-group: advanced
+      examples:
+        - false
+    heading_level:
+      title: "Heading level"
+      type: integer
+      x-canvas-group: advanced
+      enum:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      meta:enum:
+        2: h2
+        3: h3
+        4: "h4 (Default)"
+        5: h5
+        6: h6
+      examples:
+        - 4
+libraryOverrides:
+  css:
+    component:
+      styles/alert.css: {}

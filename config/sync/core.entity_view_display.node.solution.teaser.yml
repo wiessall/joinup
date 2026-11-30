@@ -4,12 +4,13 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.teaser
-    - field.field.node.solution.atio_country_origin
     - field.field.node.solution.contact
     - field.field.node.solution.description
     - field.field.node.solution.domain
     - field.field.node.solution.field_claims
+    - field.field.node.solution.field_country_origin
     - field.field.node.solution.field_original_internal_id
+    - field.field.node.solution.field_record_status
     - field.field.node.solution.field_state
     - field.field.node.solution.keywords
     - field.field.node.solution.language
@@ -87,7 +88,6 @@ content:
     weight: 1
     region: content
 hidden:
-  atio_country_origin: true
   collections: true
   contact: true
   description: true
@@ -96,7 +96,9 @@ hidden:
   eif_perspective: true
   featured: true
   field_claims: true
+  field_country_origin: true
   field_original_internal_id: true
+  field_record_status: true
   field_shared_in: true
   field_state: true
   keywords: true

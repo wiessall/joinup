@@ -1,0 +1,138 @@
+name: Navbar
+noUi: true
+group: Bootstrap Components
+description: "A responsive site header with branding and navigation."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/navbar/"
+variants:
+  default:
+    title: Default
+  expand_sm:
+    title: "Expand small"
+  expand_md:
+    title: "Expand medium"
+  expand_lg:
+    title: "Expand large"
+  expand_xl:
+    title: "Expand extra large"
+  expand_xxl:
+    title: "Expand extra extra large"
+slots:
+  brand:
+    title: Brand
+    examples:
+      - '<a class="navbar-brand" href="#">Brand</a>'
+  navigation:
+    title: Navigation
+    description: "Items that stay visible on small screens, such as the brand."
+    examples:
+      - '<span class="navbar-text">Navigation text</span>'
+  navigation_collapsible:
+    title: "Navigation collapsible"
+    description: "Items hidden behind the toggle on small screens."
+    examples:
+      - '<ul class="navbar-nav"><li class="nav-item"><a class="nav-link active" href="#">Home</a></li><li class="nav-item"><a class="nav-link" href="#">Link</a></li></ul>'
+  offcanvas_label:
+    title: "Offcanvas label"
+    description: "Title of the side drawer."
+    examples:
+      - 'Navigation Menu'
+props:
+  type: object
+  properties:
+    color_scheme:
+      title: "Color scheme"
+      description: "Dark puts this on a dark background with light text."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - light
+        - dark
+      "meta:enum":
+        light: "Light"
+        dark: "Dark"
+      default: light
+    container_type:
+      title: "Container"
+      description: "How wide the menu bar's content can grow."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - container-fluid
+        - container
+        - container-sm
+        - container-md
+        - container-lg
+        - container-xl
+        - container-xxl
+      "meta:enum":
+        container-fluid: "Full width (default)"
+        container: "Fixed"
+        container-sm: "Fixed from sm"
+        container-md: "Fixed from md"
+        container-lg: "Fixed from lg"
+        container-xl: "Fixed from xl"
+        container-xxl: "Fixed from xxl"
+      default: container-fluid
+    navbar_id:
+      title: ID
+      description: "Optional. Leave empty unless you need to link to it."
+      type: string
+    toggler_position:
+      title: "Toggler position"
+      description: "Where the menu toggle button sits."
+      type: string
+      enum:
+        - start
+        - end
+        - none
+      "meta:enum":
+        start: Start
+        end: End
+        none: None
+      examples:
+        - start
+    toggle_action:
+      title: "Toggle action"
+      description: "Open the menu as a collapsing panel or a side drawer."
+      type: string
+      enum:
+        - collapse
+        - offcanvas
+      "meta:enum":
+        collapse: "Collapse (default)"
+        offcanvas: Offcanvas
+      examples:
+        - collapse
+    offcanvas_position:
+      title: "Offcanvas position"
+      type: string
+      enum:
+        - start
+        - end
+      "meta:enum":
+        start: Start
+        end: "End (default)"
+      examples:
+        - end
+    placement:
+      title: "Placement"
+      description: "Fix or stick the menu bar to the top or bottom of the page."
+      type: string
+      default: default
+      enum:
+        - default
+        - fixed-top
+        - fixed-bottom
+        - sticky-top
+        - sticky-bottom
+      "meta:enum":
+        default: "Default"
+        fixed-top: "Fixed top"
+        fixed-bottom: "Fixed bottom"
+        sticky-top: "Sticky top"
+        sticky-bottom: "Sticky bottom"
+      examples:
+        - default
+libraryOverrides:
+  css: {}

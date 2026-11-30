@@ -1,0 +1,181 @@
+name: Modal
+group: Bootstrap Components
+description: "A dialog for lightboxes, notices or custom content."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/modal/"
+variants:
+  sm:
+    title: Small
+  default:
+    title: Default
+  lg:
+    title: Large
+  xl:
+    title: "Extra large"
+slots:
+  title:
+    title: Title
+    description: "Dialog title."
+    examples:
+      - 'Modal Title'
+  body:
+    title: Body
+    description: "Main dialog content."
+    examples:
+      - '<p>This is the modal body content. You can place any HTML here.</p>'
+  footer:
+    title: Footer
+    description: "Footer actions, such as Save and Close."
+    examples:
+      - '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button><button type="button" class="btn btn-primary">Save changes</button>'
+props:
+  type: object
+  properties:
+    variant:
+      title: Variant
+      type: string
+      enum:
+        - default
+        - sm
+        - lg
+        - xl
+      "meta:enum":
+        default: Default
+        sm: Small
+        lg: Large
+        xl: Extra large
+      default: default
+      examples:
+        - default
+    trigger_icon:
+      title: "Trigger icon"
+      description: "Optional icon on the trigger button."
+      type: string
+      x-canvas-icon: true
+    trigger_label:
+      title: "Trigger button text"
+      description: "Text for a button that opens the dialog; leave empty to use your own trigger."
+      type: string
+      examples:
+        - 'Open modal'
+    trigger_variant:
+      title: "Trigger button variant"
+      type: string
+      enum:
+        - default
+        - primary
+        - secondary
+        - success
+        - danger
+        - warning
+        - info
+        - light
+        - dark
+        - link
+        - outline_primary
+        - outline_secondary
+        - outline_success
+        - outline_danger
+        - outline_warning
+        - outline_info
+        - outline_light
+        - outline_dark
+      "meta:enum":
+        default: "Default"
+        primary: "Primary"
+        secondary: "Secondary"
+        success: "Success"
+        danger: "Danger"
+        warning: "Warning"
+        info: "Info"
+        light: "Light"
+        dark: "Dark"
+        link: "Link"
+        outline_primary: "Outline Primary"
+        outline_secondary: "Outline Secondary"
+        outline_success: "Outline Success"
+        outline_danger: "Outline Danger"
+        outline_warning: "Outline Warning"
+        outline_info: "Outline Info"
+        outline_light: "Outline Light"
+        outline_dark: "Outline Dark"
+      default: primary
+      examples:
+        - primary
+    color_scheme:
+      title: "Color scheme"
+      description: "Dark puts this on a dark background with light text."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - light
+        - dark
+      "meta:enum":
+        light: "Light"
+        dark: "Dark"
+      default: light
+    heading_level:
+      title: "Heading level"
+      description: "Heading level for the title; h2 suits most pages."
+      type: integer
+      x-canvas-group: advanced
+      enum:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      "meta:enum":
+        2: "h2 (Default)"
+        3: h3
+        4: h4
+        5: h5
+        6: h6
+      default: 2
+    fullscreen:
+      title: Fullscreen
+      description: "Cover the whole screen, or only on smaller screens."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - modal-fullscreen
+        - modal-fullscreen-sm-down
+        - modal-fullscreen-md-down
+        - modal-fullscreen-lg-down
+        - modal-fullscreen-xl-down
+        - modal-fullscreen-xxl-down
+      "meta:enum":
+        modal-fullscreen: Always
+        modal-fullscreen-sm-down: "Below small"
+        modal-fullscreen-md-down: "Below medium"
+        modal-fullscreen-lg-down: "Below large"
+        modal-fullscreen-xl-down: "Below extra large"
+        modal-fullscreen-xxl-down: "Below extra extra large"
+    centered:
+      title: "Vertically centered"
+      description: "Vertically center the modal."
+      type: boolean
+      x-canvas-group: advanced
+      examples:
+        - false
+    scrollable:
+      title: Scrollable
+      description: "Scroll the body inside the dialog instead of the page."
+      type: boolean
+      x-canvas-group: advanced
+      examples:
+        - false
+    static:
+      title: "Static backdrop"
+      description: "Keep the dialog open when clicking outside it."
+      type: boolean
+      x-canvas-group: advanced
+      examples:
+        - false
+    modal_id:
+      title: ID
+      description: "Optional. Set it to open this dialog from your own buttons."
+      type: string
+      x-canvas-group: advanced
+libraryOverrides:
+  css: {}

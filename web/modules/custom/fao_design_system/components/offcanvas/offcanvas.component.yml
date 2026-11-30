@@ -1,0 +1,89 @@
+name: Offcanvas
+noUi: true
+group: Bootstrap Components
+description: "A hidden side panel for navigation, carts and more."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/offcanvas/"
+variants:
+  start:
+    title: Start
+  end:
+    title: End
+  top:
+    title: Top
+  bottom:
+    title: Bottom
+slots:
+  title:
+    title: Title
+    description: "Panel title."
+    examples:
+      - 'Offcanvas Menu'
+  body:
+    title: Body
+    description: "Main panel content."
+    examples:
+      - '<p>Some offcanvas content. You can place any HTML here.</p>'
+props:
+  type: object
+  properties:
+    responsive:
+      title: Responsive
+      description: "Screen size above which the content shows normally instead of in a panel."
+      type: string
+      enum:
+        - offcanvas-sm
+        - offcanvas-md
+        - offcanvas-lg
+        - offcanvas-xl
+        - offcanvas-xxl
+      "meta:enum":
+        offcanvas-sm: "Hide below small"
+        offcanvas-md: "Hide below medium"
+        offcanvas-lg: "Hide below large"
+        offcanvas-xl: "Hide below extra large"
+        offcanvas-xxl: "Hide below extra extra large"
+      examples:
+        - offcanvas-lg
+    backdrop:
+      title: Backdrop
+      description: "Static keeps the panel open when clicking outside it."
+      type: string
+      enum:
+        - "false"
+        - static
+      "meta:enum":
+        "false": "No backdrop"
+        static: Static
+      examples:
+        - 'false'
+    scroll:
+      title: "Body scrolling"
+      description: "Let the page scroll while the panel is open."
+      type: boolean
+      examples:
+        - false
+    heading_level:
+      title: "Heading level"
+      description: "Heading level of the panel title."
+      type: integer
+      enum:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      "meta:enum":
+        2: h2
+        3: h3
+        4: h4
+        5: "h5 (Default)"
+        6: h6
+      examples:
+        - 5
+    offcanvas_id:
+      title: ID
+      description: "Optional. Set it to open this panel from your own buttons."
+      type: string
+libraryOverrides:
+  css: {}

@@ -1,0 +1,34 @@
+{% set color_scheme = color_scheme|default('dark') %}
+{% set attributes = interval ? attributes.setAttribute('data-bs-interval', interval) : attributes %}
+{% set attributes = attributes.addClass('carousel-item') %}
+{% set has_image = image_object.src is defined or image_url %}
+
+<div{{ attributes }}>
+
+  {# Only the media sits in the ratio box, so the caption isn't absolutely positioned. #}
+  <div class="ratio ratio-{{ ratio|default('16x9') }}" data-cb-motion-target="media">
+    {% if image_object.src is defined and fao_design_system_has_canvas() %}
+      {% include 'canvas:image' with image_object|merge({
+        class: 'object-fit-cover',
+      }) only %}
+    {% elseif image_object.src is defined %}
+      <img src="{{ image_object.src }}" alt="{{ image_object.alt|default('') }}"{% if image_object.width %} width="{{ image_object.width }}"{% endif %}{% if image_object.height %} height="{{ image_object.height }}"{% endif %} class="object-fit-cover">
+    {% elseif image_url %}
+      <img src="{{ image_url }}" alt="{{ image_alt|default('') }}" class="object-fit-cover">
+    {% else %}
+      <div class="carousel-item-placeholder" role="img" aria-label="{{ 'Slide image placeholder'|t }}"></div>
+    {% endif %}
+  </div>
+
+  {% if title or body %}
+    <div class="carousel-caption{{ color_scheme == 'light' ? ' carousel-caption-light' }}">
+      {% if title %}
+        <h{{ heading_level|default(5) }} data-cb-motion-target="title">{{ title }}</h{{ heading_level|default(5) }}>
+      {% endif %}
+      {% if body %}
+        <div data-cb-motion-target="body">{{ body }}</div>
+      {% endif %}
+    </div>
+  {% endif %}
+
+</div>

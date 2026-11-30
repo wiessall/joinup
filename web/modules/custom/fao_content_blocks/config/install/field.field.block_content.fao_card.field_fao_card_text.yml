@@ -1,0 +1,19 @@
+uuid: 8ee2a70b-179e-435a-9e75-08827733d66b
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_card
+    - field.storage.block_content.field_fao_card_text
+id: block_content.fao_card.field_fao_card_text
+field_name: field_fao_card_text
+entity_type: block_content
+bundle: fao_card
+label: 'Text'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

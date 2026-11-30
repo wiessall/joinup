@@ -3,12 +3,13 @@ langcode: en
 status: true
 dependencies:
   config:
-    - field.field.node.solution.atio_country_origin
     - field.field.node.solution.contact
     - field.field.node.solution.description
     - field.field.node.solution.domain
     - field.field.node.solution.field_claims
+    - field.field.node.solution.field_country_origin
     - field.field.node.solution.field_original_internal_id
+    - field.field.node.solution.field_record_status
     - field.field.node.solution.field_state
     - field.field.node.solution.keywords
     - field.field.node.solution.language
@@ -729,11 +730,27 @@ third_party_settings:
                 third_party_settings: {  }
             weight: 49
             additional: {  }
-          06592e4d-ac87-47fc-ba00-a2eb99f46282:
-            uuid: 06592e4d-ac87-47fc-ba00-a2eb99f46282
+          8fe1aa4e-814e-483f-b67c-69867c0c37a7:
+            uuid: 8fe1aa4e-814e-483f-b67c-69867c0c37a7
+            region: content
+            configuration:
+              id: 'field_block:node:solution:field_country_origin'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings: {  }
+            weight: 50
+            additional: {  }
+          655b0eec-65ae-4459-8550-3e38e280ad9f:
+            uuid: 655b0eec-65ae-4459-8550-3e38e280ad9f
             region: main
             configuration:
-              id: 'field_block:node:solution:atio_country_origin'
+              id: 'field_block:node:solution:field_record_status'
               label_display: '0'
               context_mapping:
                 entity: layout_builder.entity
@@ -1204,14 +1221,6 @@ targetEntityType: node
 bundle: solution
 mode: default
 content:
-  atio_country_origin:
-    type: entity_reference_label
-    label: above
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 102
-    region: main
   distributions:
     type: entity_reference_entity_view
     label: hidden
@@ -1229,6 +1238,22 @@ content:
       link: ''
     third_party_settings: {  }
     weight: 101
+    region: main
+  field_country_origin:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 13
+    region: content
+  field_record_status:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 102
     region: main
   flag_interoperability:
     settings: {  }

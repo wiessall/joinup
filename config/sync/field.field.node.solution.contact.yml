@@ -7,12 +7,10 @@ dependencies:
     - node.type.contact_information
     - node.type.solution
   module:
-    - rdf_sync
+    - tmgmt_content
 third_party_settings:
-  rdf_sync:
-    target_id:
-      predicate: 'http://www.w3.org/ns/dcat#contactPoint'
-      type: resource
+  tmgmt_content:
+    excluded: false
 id: node.solution.contact
 field_name: contact
 entity_type: node
@@ -20,7 +18,7 @@ bundle: solution
 label: 'Contact information'
 description: ''
 required: true
-translatable: true
+translatable: false
 default_value: {  }
 default_value_callback: ''
 settings:

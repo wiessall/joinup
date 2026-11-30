@@ -67,12 +67,15 @@ module:
   eu_oss_translation: 0
   eu_oss_vitality_index: 0
   eupl: 0
+  expand_collapse_formatter: 0
   facets: 0
   facets_block: 0
   facets_date_range: 0
   facets_exposed_filters: 0
   facets_searchbox_widget: 0
   facets_summary: 0
+  fao_content_blocks: 0
+  fao_design_system: 0
   field: 0
   field_delimiter: 0
   field_fallback_formatter: 0
@@ -273,6 +276,7 @@ module:
   subpathauto: 0
   svg_image: 0
   svg_image_responsive: 0
+  swiper_formatter: 0
   symfony_mailer_lite: 0
   system: 0
   tagify: 0
@@ -302,6 +306,7 @@ module:
   views_bulk_operations: 0
   views_data_export: 0
   views_multiple_permissions: 0
+  viewsreference: 0
   webform: 0
   webform_attachment: 0
   webform_entity_print: 0

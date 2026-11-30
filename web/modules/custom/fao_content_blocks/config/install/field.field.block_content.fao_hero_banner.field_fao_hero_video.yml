@@ -1,0 +1,31 @@
+uuid: a9f71ae0-0b4b-4ebf-989e-ecf644e40355
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_hero_banner
+    - field.storage.block_content.field_fao_hero_video
+    - media.type.local_video
+  module:
+    - media
+id: block_content.fao_hero_banner.field_fao_hero_video
+field_name: field_fao_hero_video
+entity_type: block_content
+bundle: fao_hero_banner
+label: 'Video'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      local_video: local_video
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

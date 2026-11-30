@@ -1,0 +1,19 @@
+uuid: a35497ab-0965-42bb-8d18-a02e471a03a8
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_card
+    - field.storage.block_content.field_fao_card_title
+id: block_content.fao_card.field_fao_card_title
+field_name: field_fao_card_title
+entity_type: block_content
+bundle: fao_card
+label: Title
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

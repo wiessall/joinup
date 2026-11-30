@@ -1,0 +1,103 @@
+name: "Carousel Item"
+description: "One slide inside a Carousel."
+group: Bootstrap Components
+links:
+  - "https://getbootstrap.com/docs/5.3/components/carousel/"
+props:
+  type: object
+  anyOf:
+    - not:
+        required:
+          - image_url
+    - properties:
+        image_url:
+          maxLength: 0
+    - required:
+        - image_alt
+  properties:
+    title:
+      title: Title
+      description: "Caption heading."
+      type: string
+      examples:
+        - "First slide label"
+    body:
+      title: Body
+      description: "Caption text below the heading."
+      type: string
+      contentMediaType: text/html
+      x-formatting-context: block
+      examples:
+        - 'Some representative placeholder content for the first slide.'
+    image_object:
+      $ref: json-schema-definitions://canvas.module/image
+      type: [object, string, 'null']
+      title: "Image"
+      description: "The slide image."
+    color_scheme:
+      title: "Color scheme"
+      description: "Caption colors for this slide, independent of the carousel."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - light
+        - dark
+      "meta:enum":
+        light: Light
+        dark: Dark
+      default: dark
+    ratio:
+      title: "Aspect ratio"
+      description: "Shape of the slide media."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - 16x9
+        - 21x9
+        - 4x3
+        - 1x1
+      "meta:enum":
+        16x9: "16:9"
+        21x9: "21:9"
+        4x3: "4:3"
+        1x1: "1:1"
+      default: 16x9
+    heading_level:
+      title: "Heading level"
+      description: "Heading level of the slide title."
+      type: integer
+      x-canvas-group: advanced
+      enum:
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+      "meta:enum":
+        2: "h2"
+        3: "h3"
+        4: "h4"
+        5: "h5 (Default)"
+        6: "h6"
+      default: 5
+    interval:
+      title: Interval
+      description: "How long this slide shows, in milliseconds (5000 = 5 seconds)."
+      type: number
+      x-canvas-group: advanced
+    image_url:
+      title: "Image URL"
+      description: "Image URL, used when no image is chosen."
+      type: string
+      x-canvas-group: advanced
+      format: uri-reference
+    image_alt:
+      title: "Image alt text"
+      description: "Describe the image for screen readers; required when an image URL is set."
+      type: string
+      x-canvas-group: advanced
+      minLength: 1
+libraryOverrides:
+  css:
+    component:
+      styles/carousel_item.css: {}

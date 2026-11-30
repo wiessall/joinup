@@ -1,0 +1,197 @@
+<?php
+
+use Drupal\block_content\BlockContentInterface;
+use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Block\BlockPluginInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\media\MediaInterface;
+
+/**
+ * Implements hook_module_implements_alter().
+ */
+function fao_content_blocks_module_implements_alter(array &$implementations, string $hook): void {
+  if ($hook === 'entity_view_alter' && isset($implementations['fao_content_blocks'])) {
+    $implementation = $implementations['fao_content_blocks'];
+    unset($implementations['fao_content_blocks']);
+    $implementations['fao_content_blocks'] = $implementation;
+  }
+}
+
+/**
+ * Implements hook_entity_view_alter().
+ */
+function fao_content_blocks_entity_view_alter(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display): void {
+  if (!$entity instanceof BlockContentInterface) {
+    return;
+  }
+
+  $builders = [
+    'fao_hero_banner' => 'fao_content_blocks_build_hero_banner',
+    'fao_card' => 'fao_content_blocks_build_card',
+    'fao_accordion' => 'fao_content_blocks_build_accordion',
+  ];
+  $bundle = $entity->bundle();
+  if (isset($builders[$bundle])) {
+    $build = fao_content_blocks_prepare_component_build($builders[$bundle]($entity));
+  }
+}
+
+/**
+ * Implements hook_block_view_alter().
+ */
+function fao_content_blocks_block_view_alter(array &$build, BlockPluginInterface $block): void {
+  $plugin_id = $block->getPluginId();
+  if (str_starts_with($plugin_id, 'inline_block:fao_') || str_starts_with($plugin_id, 'block_content:fao_')) {
+    $build = fao_content_blocks_prepare_component_build($build);
+  }
+}
+
+/**
+ * Implements hook_preprocess_block().
+ */
+function fao_content_blocks_preprocess_block(array &$variables): void {
+  $base_plugin_id = $variables['base_plugin_id'] ?? '';
+  if (!in_array($base_plugin_id, ['inline_block', 'block_content'], TRUE)) {
+    return;
+  }
+  if (str_contains($variables['plugin_id'] ?? '', ':fao_')) {
+    $variables['content'] = fao_content_blocks_prepare_component_build($variables['elements']['content']);
+  }
+  if (str_contains($variables['plugin_id'] ?? '', ':fao_card')) {
+    $variables['attributes']['class'][] = 'h-100';
+  }
+}
+
+/**
+ * Removes entity-field metadata that would otherwise empty an SDC build.
+ */
+function fao_content_blocks_prepare_component_build(array $build): array {
+  unset($build['#pre_render'], $build['#fieldgroups'], $build['#group_children']);
+  return $build;
+}
+
+function fao_content_blocks_build_hero_banner(BlockContentInterface $entity): array {
+  $image_url = '';
+  if (!$entity->get('field_fao_hero_image')->isEmpty()) {
+    $file = $entity->get('field_fao_hero_image')->entity;
+    $image_url = \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri());
+  }
+  $video = $entity->hasField('field_fao_hero_video') ? $entity->get('field_fao_hero_video')->entity : NULL;
+  [$video_url, $video_type] = fao_content_blocks_video_values($video);
+  return [
+    '#type' => 'component',
+    '#component' => 'fao_design_system:hero-banner',
+    '#props' => [
+      'image_url' => $image_url,
+      'video_url' => $video_url,
+      'video_type' => $video_type,
+      'link_url' => $entity->get('field_fao_hero_link')->isEmpty() ? '' : $entity->get('field_fao_hero_link')->first()->getUrl()->toString(),
+      'heading_level' => (int) ($entity->get('field_fao_hero_heading_level')->value ?: 2),
+    ],
+    '#slots' => [
+      'category' => ['#plain_text' => (string) $entity->get('field_fao_hero_category')->value],
+      'title' => ['#plain_text' => (string) $entity->get('field_fao_hero_title')->value],
+      'summary' => $entity->get('field_fao_hero_summary')->view(['label' => 'hidden']),
+    ],
+  ];
+}
+
+/**
+ * Returns the direct video URL and MIME type from a local-video media item.
+ */
+function fao_content_blocks_video_values(?MediaInterface $media): array {
+  if (!$media || !$media->hasField('file') || $media->get('file')->isEmpty()) {
+    return ['', 'video/mp4'];
+  }
+  $file = $media->get('file')->entity;
+  return [
+    \Drupal::service('file_url_generator')->generateAbsoluteString($file->getFileUri()),
+    (string) ($file->getMimeType() ?: 'video/mp4'),
+  ];
+}
+
+function fao_content_blocks_build_card(BlockContentInterface $entity): array {
+  $link = $entity->get('field_fao_card_url');
+  return [
+    '#type' => 'component',
+    '#component' => 'fao_design_system:card',
+    '#props' => [
+      'url' => $link->isEmpty() ? '' : $link->first()->getUrl()->toString(),
+      'link_title' => $link->isEmpty() ? '' : (string) $link->title,
+      'category' => (string) $entity->get('field_fao_card_category')->value,
+      'meta' => (string) $entity->get('field_fao_card_meta')->value,
+      'variant' => (string) ($entity->get('field_fao_card_variant')->value ?: 'default'),
+      'heading_level' => (int) ($entity->get('field_fao_card_heading_level')->value ?: 5),
+    ],
+    '#slots' => [
+      'media' => $entity->get('field_fao_card_media')->view([
+        'label' => 'hidden',
+        'type' => 'entity_reference_entity_view',
+        'settings' => ['view_mode' => 'default'],
+      ]),
+      'title' => ['#plain_text' => (string) $entity->get('field_fao_card_title')->value],
+      'text' => $entity->get('field_fao_card_text')->view(['label' => 'hidden']),
+    ],
+  ];
+}
+
+function fao_content_blocks_build_accordion(BlockContentInterface $entity): array {
+  $titles = array_column($entity->get('field_fao_accordion_titles')->getValue(), 'value');
+  $bodies = array_column($entity->get('field_fao_accordion_bodies')->getValue(), 'value');
+  $items = [];
+  foreach (fao_content_blocks_pair_accordion_items($titles, $bodies) as $delta => $item) {
+    $items[] = [
+      '#type' => 'component',
+      '#component' => 'fao_design_system:accordion_item',
+      '#props' => [
+        'title' => $item['title'],
+        'content' => $entity->get('field_fao_accordion_bodies')->view(['label' => 'hidden', 'delta' => $delta]),
+      ],
+    ];
+  }
+  return [
+    '#type' => 'component',
+    '#component' => 'fao_design_system:accordion',
+    '#props' => [
+      'variant' => (string) ($entity->get('field_fao_accordion_variant')->value ?: 'default'),
+      'keep_open' => (bool) $entity->get('field_fao_accordion_keep_open')->value,
+      'accordion_id' => (string) $entity->get('field_fao_accordion_id')->value,
+    ],
+    '#slots' => ['content' => $items],
+  ];
+}
+
+/**
+ * Pairs the two deliberately parallel accordion fields by delta.
+ */
+function fao_content_blocks_pair_accordion_items(array $titles, array $bodies): array {
+  $items = [];
+  foreach (array_keys($titles) as $delta) {
+    $items[$delta] = [
+      'title' => $titles[$delta],
+      'body' => $bodies[$delta] ?? '',
+    ];
+  }
+  return $items;
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter().
+ */
+function fao_content_blocks_form_block_content_form_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state, string $form_id): void {
+  $form['#validate'][] = 'fao_content_blocks_validate_accordion_items';
+}
+
+function fao_content_blocks_validate_accordion_items(array &$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $values = $form_state->getValues();
+  $entity = $form_state->getFormObject()->getEntity();
+  if (!$entity instanceof BlockContentInterface || $entity->bundle() !== 'fao_accordion') {
+    return;
+  }
+  $titles = array_filter($values['field_fao_accordion_titles'] ?? [], static fn(array $item): bool => trim((string) ($item['value'] ?? '')) !== '');
+  $bodies = array_filter($values['field_fao_accordion_bodies'] ?? [], static fn(array $item): bool => trim((string) ($item['value'] ?? '')) !== '');
+  if (count($titles) !== count($bodies)) {
+    $form_state->setErrorByName('field_fao_accordion_bodies', t('Accordion titles and bodies must contain the same number of items.'));
+  }
+}

@@ -1,0 +1,40 @@
+{# FAO Design System hero banner, matching the prior non-homepage markup. #}
+{% set image_url = image_url|default('') %}
+{% set video_url = video_url|default('') %}
+{% set video_type = video_type|default('video/mp4') %}
+{% set autoplay = autoplay ?? true %}
+{% set loop = loop ?? true %}
+{% set muted = muted ?? true %}
+{% set link_url = link_url|default('') %}
+{% set has_video = video_url|trim is not empty %}
+
+{% set category_content %}{% block category %}{{ category|default('') }}{% endblock %}{% endset %}
+{% set title_content %}{% block title %}{{ title|default('') }}{% endblock %}{% endset %}
+{% set summary_content %}{% block summary %}{{ summary|default('') }}{% endblock %}{% endset %}
+{% set classes = ['hero-banner', has_video ? 'has-video'] %}
+
+<div{{ attributes.addClass(classes) }}{% if not has_video and image_url|trim is not empty %} style="background-image: url('{{ image_url }}');"{% endif %}>
+  {% block contextual %}{{ contextual|default('') }}{% endblock %}
+
+  {% if has_video %}
+    <video class="hero-banner-video" loop autoplay muted playsinline preload="auto" fetchpriority="high"{% if image_url|trim is not empty %} poster="{{ image_url }}"{% endif %}>
+      <source src="{{ video_url }}" type="{{ video_type }}">
+    </video>
+  {% endif %}
+
+  {% if category_content|trim is not empty or title_content|trim is not empty or summary_content|trim is not empty %}
+    <div class="hero-caption">
+      <div class="hero-text">
+        {% if category_content|trim is not empty %}
+          <h6 class="title-category">{{ category_content }}</h6>
+        {% endif %}
+        {% if title_content|trim is not empty %}
+          <h5 class="title-link">{% if link_url|trim is not empty %}<a href="{{ link_url }}">{% endif %}{{ title_content }}{% if link_url|trim is not empty %}</a>{% endif %}</h5>
+        {% endif %}
+        {% if summary_content|trim is not empty %}
+          <p>{{ summary_content }}</p>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d3199e7686452507dbd61e30bdebfd8b",
+    "content-hash": "345d76375591429e2dd050f6ddbf61ff",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -4940,6 +4940,50 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/error_page",
                 "issues": "https://www.drupal.org/project/issues/error_page"
+            }
+        },
+        {
+            "name": "drupal/expand_collapse_formatter",
+            "version": "2.0.3",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/expand_collapse_formatter.git",
+                "reference": "2.0.3"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/expand_collapse_formatter-2.0.3.zip",
+                "reference": "2.0.3",
+                "shasum": "6f63b8278dc004f2e7de0372c19b81c83b2da429"
+            },
+            "require": {
+                "drupal/core": "^8.8 || ^9 || ^10 || ^11"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.0.3",
+                    "datestamp": "1723586209",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "andileco",
+                    "homepage": "https://www.drupal.org/user/2054544"
+                }
+            ],
+            "description": "A formatter to expand and collapse text area fields.",
+            "homepage": "https://www.drupal.org/project/expand_collapse_formatter",
+            "support": {
+                "source": "https://git.drupalcode.org/project/expand_collapse_formatter"
             }
         },
         {
@@ -10711,6 +10755,58 @@
             }
         },
         {
+            "name": "drupal/swiper_formatter",
+            "version": "2.1.2",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/swiper_formatter.git",
+                "reference": "2.1.2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/swiper_formatter-2.1.2.zip",
+                "reference": "2.1.2",
+                "shasum": "c3d3367c8daa58bdb73d7150c4abe20d3c9fe2cc"
+            },
+            "require": {
+                "drupal/core": "^10.3 || ^11",
+                "drupal/token": "*",
+                "php": ">=8.1"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.1.2",
+                    "datestamp": "1792604453",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "nk_",
+                    "homepage": "https://www.drupal.org/u/nk_",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "nk_",
+                    "homepage": "https://www.drupal.org/user/137658"
+                }
+            ],
+            "description": "Integration of Swiper as a configuration entity, with a couple of field formatters and views style.",
+            "homepage": "https://www.drupal.org/project/swiper_formatter",
+            "support": {
+                "source": "https://git.drupalcode.org/project/swiper_formatter",
+                "issues": "https://www.drupal.org/project/issues/swiper_formatter"
+            }
+        },
+        {
             "name": "drupal/symfony_mailer_lite",
             "version": "2.0.4",
             "source": {
@@ -11910,6 +12006,74 @@
                 "source": "https://git.drupalcode.org/project/views_multiple_permissions",
                 "issues": "https://www.drupal.org/project/issues/views_multiple_permissions"
             }
+        },
+        {
+            "name": "drupal/viewsreference",
+            "version": "2.0.0-beta14",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/viewsreference.git",
+                "reference": "8.x-2.0-beta14"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/viewsreference-8.x-2.0-beta14.zip",
+                "reference": "8.x-2.0-beta14",
+                "shasum": "88e536cd96d2b76f1612d668e5b4e8aba7b0bfa3"
+            },
+            "require": {
+                "drupal/core": "^10 || ^11 || ^12"
+            },
+            "conflict": {
+                "drupal/viewsreferennce": "*"
+            },
+            "require-dev": {
+                "drupal/views_ajax_history": "1.x-dev"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "8.x-2.0-beta14",
+                    "datestamp": "1787221867",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Beta releases are not covered by Drupal security advisories."
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "joekers",
+                    "homepage": "https://www.drupal.org/user/2229066"
+                },
+                {
+                    "name": "NewZeal",
+                    "homepage": "https://www.drupal.org/user/93571"
+                },
+                {
+                    "name": "scott_euser",
+                    "homepage": "https://www.drupal.org/user/3267594"
+                },
+                {
+                    "name": "seanb",
+                    "homepage": "https://www.drupal.org/user/545912"
+                }
+            ],
+            "description": "Views reference",
+            "homepage": "http://drupal.org/project/viewsreference",
+            "keywords": [
+                "Content display",
+                "Drupal"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/viewsreference",
+                "issues": "https://www.drupal.org/project/issues/viewsreference"
+            },
+            "published-time": "2026-08-20T10:29:50+00:00"
         },
         {
             "name": "drupal/webform",
@@ -29395,6 +29559,7 @@
         "drupal/poll": 15,
         "drupal/private_message": 15,
         "drupal/private_message_flood": 15,
+        "drupal/viewsreference": 10,
         "weitzman/drupal-test-traits": 20
     },
     "prefer-stable": true,
@@ -29416,5 +29581,5 @@
     "platform-overrides": {
         "php": "8.3"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }

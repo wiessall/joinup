@@ -1,0 +1,6 @@
+services:
+  fao_design_system.twig.attributes_tool:
+    class: Drupal\fao_design_system\Twig\AttributesToolTwigExtension
+    arguments: ['@module_handler']
+    tags:
+      - { name: twig.extension }

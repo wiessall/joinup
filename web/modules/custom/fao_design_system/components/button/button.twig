@@ -1,0 +1,40 @@
+{% set label = label|default('') %}
+{% set has_label = label is not empty %}
+{% set variant = variant|default('default') %}
+{% set size = size|default('default') %}
+{% set icon_position = icon_position|default('before') %}
+{% set attributes = attributes.addClass('btn') %}
+{# Bootstrap's dismiss attribute; without it a modal footer "Close" button does nothing. #}
+{% if dismiss %}
+  {% set attributes = attributes.setAttribute('data-bs-dismiss', dismiss) %}
+{% endif %}
+{% if variant and variant != 'default' %}
+  {% set attributes = attributes.addClass('btn-' ~ variant|replace({'_': '-'})) %}
+{% endif %}
+{% if size and size != 'default' %}
+  {% set attributes = attributes.addClass('btn-' ~ size) %}
+{% endif %}
+
+{% if label_visually_hidden %}
+  {% set label %}
+    <span class="visually-hidden">
+      {{ label }}
+    </span>
+  {% endset %}
+{% endif %}
+
+{% set icon_markup = '' %}
+{% if icon_name and ':' in icon_name %}
+  {% set icon_parts = icon_name|split(':', 2) %}
+  {% set icon_spacing = has_label and not label_visually_hidden ? (icon_position == 'after' ? 'ms-1' : 'me-1') : '' %}
+  {% set icon_markup %}<span class="btn-icon {{ icon_spacing }}" aria-hidden="true">{{ {'#type': 'icon', '#pack_id': icon_parts[0], '#icon_id': icon_parts[1]} }}</span>{% endset %}
+{% endif %}
+{% set content %}{% if icon_position == 'after' %}{{ label }}{{ icon_markup }}{% else %}{{ icon_markup }}{{ label }}{% endif %}{% endset %}
+
+{% if url or attributes.href %}
+  {% set url = url|default(attributes.href) %}
+  {% set attributes = attributes.setAttribute('href', url) %}
+  <a{{ attributes }}>{{ content }}</a>
+{% else %}
+  <button{{ attributes.setAttribute('type', 'button') }}>{{ content }}</button>
+{% endif %}

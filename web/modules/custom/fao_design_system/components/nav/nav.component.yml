@@ -1,0 +1,107 @@
+name: Nav
+group: Bootstrap Components
+description: "A list of navigation links, shown as plain links, tabs or pills."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/navs-tabs/"
+variants:
+  default:
+    title: Default
+  tabs:
+    title: Tabs
+  tabs__fill:
+    title: "Tabs filled"
+  tabs__justified:
+    title: "Tabs filled with same width"
+  pills:
+    title: Pills
+  pills__fill:
+    title: "Pills filled"
+  pills__justified:
+    title: "Pills filled with same width"
+  underline:
+    title: Underline
+slots:
+  tab_content:
+    title: "Tab content"
+    description: "The content for each tab, in the same order as the tabs."
+props:
+  type: object
+  properties:
+    variant:
+      title: Variant
+      type: string
+      enum:
+        - default
+        - tabs
+        - tabs__fill
+        - tabs__justified
+        - pills
+        - pills__fill
+        - pills__justified
+        - underline
+      "meta:enum":
+        default: Default
+        tabs: Tabs
+        tabs__fill: Tabs filled
+        tabs__justified: Tabs filled with same width
+        pills: Pills
+        pills__fill: Pills filled
+        pills__justified: Pills filled with same width
+        underline: Underline
+      default: default
+      examples:
+        - default
+    items:
+      title: "Nav items"
+      description: "The links in the menu."
+      type: array
+      items:
+        type: object
+        properties:
+          url:
+            type: string
+            format: uri-reference
+          title:
+            type: string
+          active:
+            type: boolean
+          attributes:
+            type: object
+          link_attributes:
+            type: object
+          below:
+            type: array
+      examples:
+        - [{url: '/home', title: 'Active', active: true}, {url: '/link', title: 'Link'}, {url: '/another', title: 'Another Link'}]
+    vertical:
+      title: Vertical
+      description: "Stack the items in a column."
+      type: boolean
+      default: false
+      x-canvas-group: advanced
+    nav_type:
+      title: "List type"
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - ul
+        - nav
+      "meta:enum":
+        ul: "ul (Default)"
+        nav: nav
+      examples:
+        - ul
+    card_header:
+      title: "Card header"
+      description: "Adjust tabs or pills for use in a card header."
+      type: boolean
+      x-canvas-group: advanced
+      examples:
+        - false
+    nav_id:
+      title: "Nav ID"
+      description: "Optional. Leave empty unless you need to link to it."
+      type: string
+      x-canvas-group: advanced
+libraryOverrides:
+  css: {}

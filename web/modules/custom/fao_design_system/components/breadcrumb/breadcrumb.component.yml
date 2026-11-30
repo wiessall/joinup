@@ -1,0 +1,27 @@
+name: Breadcrumb
+group: Bootstrap Components
+description: "Shows where the current page sits in the site hierarchy."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/breadcrumb/"
+noUi: true
+props:
+  type: object
+  properties:
+    items:
+      title: Items
+      description: "The trail of links; the last one is the current page."
+      type: array
+      items:
+        type: object
+        required:
+          - title
+        properties:
+          url:
+            type: string
+            format: uri-reference
+          title:
+            type: string
+      examples:
+        - [{url: '/', title: 'Home'}, {url: '/about', title: 'About'}, {title: 'Current Page'}]
+libraryOverrides:
+  css: {}

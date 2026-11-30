@@ -1,0 +1,98 @@
+name: Carousel
+description: "A slideshow that cycles through slides."
+group: Bootstrap Components
+links:
+  - "https://getbootstrap.com/docs/5.3/components/carousel/"
+variants:
+  default:
+    title: Default
+  fade:
+    title: Crossfade
+    description: "Animate slides with a fade transition instead of a slide."
+slots:
+  slides:
+    title: Slides
+    description: "The slides."
+props:
+  type: object
+  properties:
+    variant:
+      title: Variant
+      type: string
+      enum:
+        - default
+        - fade
+      "meta:enum":
+        default: Default
+        fade: Crossfade
+      default: default
+      examples:
+        - default
+    color_scheme:
+      title: "Color scheme"
+      description: "Dark makes the controls, indicators and pause button dark."
+      type: string
+      x-canvas-group: advanced
+      enum:
+        - light
+        - dark
+      "meta:enum":
+        light: Light
+        dark: Dark
+      default: light
+    with_controls:
+      title: "With controls?"
+      description: "Show previous and next buttons."
+      type: boolean
+      x-canvas-group: advanced
+    with_indicators:
+      title: "With indicators?"
+      description: "Show slide indicators."
+      type: boolean
+      x-canvas-group: advanced
+    show_pause:
+      title: "Show pause control?"
+      description: "Show a pause button; keep it on for any carousel that plays automatically."
+      type: boolean
+      x-canvas-group: advanced
+      default: true
+      examples:
+        - true
+    with_touch:
+      title: "With touch swiping?"
+      description: "Allow swiping between slides on touchscreens."
+      type: boolean
+      x-canvas-group: advanced
+      default: true
+    interval:
+      title: Interval
+      description: "Time between slides in milliseconds (5000 = 5 seconds); 0 turns autoplay off."
+      type: number
+      x-canvas-group: advanced
+      default: 5000
+    autoplay_mode:
+      title: "Autoplaying mode"
+      description: "When autoplay starts; ignored when the interval is 0."
+      type: string
+      default: carousel
+      x-canvas-group: advanced
+      enum:
+        - "true"
+        - carousel
+      "meta:enum":
+        "true": "After the first interaction"
+        carousel: "On page load"
+    carousel_id:
+      title: ID
+      description: "Optional. Leave empty unless you need to link to it."
+      type: string
+      x-canvas-group: advanced
+libraryOverrides:
+  css:
+    component:
+      styles/carousel.css: {}
+  js:
+    js/carousel.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

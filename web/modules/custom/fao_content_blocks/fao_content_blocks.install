@@ -1,0 +1,88 @@
+<?php
+
+/**
+ * Install the card media reference for existing sites.
+ */
+function fao_content_blocks_update_10001(): void {
+  $entity_type_manager = \Drupal::entityTypeManager();
+  $field_storage = $entity_type_manager->getStorage('field_storage_config');
+  $field = $entity_type_manager->getStorage('field_config');
+
+  if (!$field_storage->load('block_content.field_fao_card_media')) {
+    $field_storage->create([
+      'field_name' => 'field_fao_card_media',
+      'entity_type' => 'block_content',
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'media'],
+      'cardinality' => 1,
+    ])->save();
+  }
+
+  if (!$field->load('block_content.fao_card.field_fao_card_media')) {
+    $field->create([
+      'field_name' => 'field_fao_card_media',
+      'entity_type' => 'block_content',
+      'bundle' => 'fao_card',
+      'label' => 'Image',
+      'settings' => [
+        'handler' => 'default:media',
+        'handler_settings' => [
+          'target_bundles' => ['image' => 'image'],
+          'sort' => ['field' => '_none', 'direction' => 'ASC'],
+          'auto_create' => false,
+          'auto_create_bundle' => 'image',
+        ],
+      ],
+    ])->save();
+  }
+
+  $display = $entity_type_manager
+    ->getStorage('entity_form_display')
+    ->load('block_content.fao_card.default');
+  if ($display) {
+    $display->setComponent('field_fao_card_media', [
+      'type' => 'media_library_widget',
+      'weight' => 0,
+      'region' => 'content',
+      'settings' => ['media_types' => ['image' => 'image']],
+      'third_party_settings' => [],
+    ])->save();
+  }
+}
+
+/**
+ * Allow card editors to select media they have just uploaded.
+ */
+function fao_content_blocks_update_10002(): void {
+  $roles = \Drupal::entityTypeManager()->getStorage('user_role');
+  foreach (['authenticated', 'content_curator'] as $role_id) {
+    $role = $roles->load($role_id);
+    if ($role) {
+      $role->grantPermission('use media library');
+      $role->grantPermission('view own unpublished media');
+      $role->save();
+    }
+  }
+}
+
+/**
+ * Stop the Media Library widget from filtering out images with alt text.
+ */
+function fao_content_blocks_update_10003(): void {
+  $view = \Drupal::configFactory()
+    ->getEditable('views.view.media_library');
+  $filters = $view->get('display.widget.display_options.filters') ?: [];
+  unset($filters['thumbnail__alt']);
+  $view->set('display.widget.display_options.filters', $filters)->save();
+}
+
+/**
+ * Let card fields use global Image media outside a group context.
+ */
+function fao_content_blocks_update_10004(): void {
+  $view = \Drupal::configFactory()
+    ->getEditable('views.view.media_library');
+  $arguments = $view->get('display.widget.display_options.arguments') ?: [];
+  unset($arguments['og_audience_target_id']);
+  $view->set('display.widget.display_options.arguments', $arguments)->save();
+}

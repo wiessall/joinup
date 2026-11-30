@@ -1,0 +1,49 @@
+name: "Navbar Nav"
+group: Bootstrap Components
+description: "The links in a site menu bar."
+links:
+  - "https://getbootstrap.com/docs/5.3/components/navbar/"
+variants:
+  default:
+    title: Default
+  scroll:
+    title: Scroll
+props:
+  type: object
+  properties:
+    variant:
+      title: Variant
+      type: string
+      enum:
+        - default
+        - scroll
+      "meta:enum":
+        default: Default
+        scroll: Scroll
+      default: default
+      examples:
+        - default
+    items:
+      title: "Menu items"
+      description: "Menu items, with optional dropdowns."
+      type: array
+      items:
+        type: object
+        properties:
+          url:
+            type: string
+            format: uri-reference
+          title:
+            type: string
+          active:
+            type: boolean
+          attributes:
+            type: object
+          link_attributes:
+            type: object
+          below:
+            type: array
+      examples:
+        - [{url: '/home', title: 'Home', active: true}, {url: '/features', title: 'Features'}, {url: '/pricing', title: 'Pricing'}]
+libraryOverrides:
+  css: {}

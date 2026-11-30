@@ -1,0 +1,21 @@
+uuid: edea8032-a36f-43d8-937d-4e94fb562a7d
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_card
+    - field.storage.block_content.field_fao_card_url
+id: block_content.fao_card.field_fao_card_url
+field_name: field_fao_card_url
+entity_type: block_content
+bundle: fao_card
+label: URL
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 1
+  link_type: 17
+field_type: link

@@ -1,0 +1,6 @@
+/* Alert messages are rich text, so authors can't add .alert-link; this reproduces it.
+   Button-styled links keep their own colors. */
+.alert a:not(.btn) {
+  color: var(--bs-alert-link-color);
+  font-weight: 700;
+}

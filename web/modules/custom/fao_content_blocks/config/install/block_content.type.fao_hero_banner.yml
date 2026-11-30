@@ -1,0 +1,8 @@
+uuid: f65bdfe0-ee0e-42b7-aef7-e9c30edca3ef
+langcode: en
+status: true
+dependencies: {  }
+id: fao_hero_banner
+label: 'FAO Hero banner'
+revision: true
+description: 'Content block rendered with the FAO Design System.'
