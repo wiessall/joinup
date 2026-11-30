@@ -1,0 +1,20 @@
+uuid: 2942fabf-87b7-4e10-9d00-f6a60e10b9f9
+langcode: en
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - fao_lean
+id: fao_lean_breadcrumbs
+theme: fao_lean
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: Breadcrumbs
+  label_display: '0'
+  provider: system
+visibility: {  }

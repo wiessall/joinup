@@ -1,0 +1,20 @@
+uuid: 451bf50d-82d7-40db-af19-ca15a053a3fa
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_content
+    - field.storage.block_content.field_fao_content_body
+id: block_content.fao_content.field_fao_content_body
+field_name: field_fao_content_body
+entity_type: block_content
+bundle: fao_content
+label: 'Body'
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+field_type: text_long

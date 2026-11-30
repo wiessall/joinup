@@ -1,0 +1,8 @@
+uuid: 7278c61a-926a-4a15-bffa-e8419db302cb
+langcode: en
+status: true
+dependencies: {  }
+id: fao_content
+label: 'FAO Content'
+revision: true
+description: 'A styled title with a full rich-text body, rendered with the FAO Design System.'

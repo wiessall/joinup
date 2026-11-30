@@ -1,0 +1,39 @@
+{#
+/**
+ * @file
+ * Two-column 67/33 with full-width footer layout, with the FAO
+ * design-system gutter (same as threecol-section).
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('joinup-layout', 'joinup-layout--twocolfooter-onecol-67-33', 'row', 'g-3') }}>
+    <div class="inline-column-left col-md-8">
+      <div class="row g-3">
+        {% if content.first %}
+          <div {{ region_attributes.first.addClass('layout__region', 'layout__region--first', 'col-md-6', 'd-flex', 'flex-column') }}>
+            {{ content.first }}
+          </div>
+        {% endif %}
+        {% if content.second %}
+          <div {{ region_attributes.second.addClass('layout__region', 'layout__region--second', 'col-md-6', 'd-flex', 'flex-column') }}>
+            {{ content.second }}
+          </div>
+        {% endif %}
+        {% if content.two_col_footer %}
+          <div {{ region_attributes.two_col_footer.addClass('layout__region', 'layout__region--two_col_footer', 'col-12') }}>
+            {{ content.two_col_footer }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+    <div class="inline-column-right col-md-4">
+      <div class="row g-3">
+        {% if content.third %}
+          <div {{ region_attributes.third.addClass('layout__region', 'layout__region--third', 'col-12') }}>
+            {{ content.third }}
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+{% endif %}

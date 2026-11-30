@@ -30,6 +30,7 @@ function fao_content_blocks_entity_view_alter(array &$build, EntityInterface $en
     'fao_hero_banner' => 'fao_content_blocks_build_hero_banner',
     'fao_card' => 'fao_content_blocks_build_card',
     'fao_accordion' => 'fao_content_blocks_build_accordion',
+    'fao_content' => 'fao_content_blocks_build_content',
   ];
   $bundle = $entity->bundle();
   if (isset($builders[$bundle])) {
@@ -159,6 +160,36 @@ function fao_content_blocks_build_accordion(BlockContentInterface $entity): arra
       'accordion_id' => (string) $entity->get('field_fao_accordion_id')->value,
     ],
     '#slots' => ['content' => $items],
+  ];
+}
+
+function fao_content_blocks_build_content(BlockContentInterface $entity): array {
+  $background_classes = [
+    'default' => '',
+    'no-border' => 'border-0',
+    'background' => 'bg-gray-light',
+    'primary-light' => 'bg-primary-light',
+  ];
+  $variant = (string) ($entity->get('field_fao_content_variant')->value ?: 'default');
+  return [
+    '#type' => 'component',
+    '#component' => 'fao_design_system:content',
+    '#props' => [
+      'background_class' => $background_classes[$variant] ?? '',
+    ],
+    '#slots' => [
+      'slot_content' => array_merge(
+        (string) $entity->get('field_fao_content_title')->value === '' ? [] : [[
+          '#type' => 'component',
+          '#component' => 'fao_design_system:block-title',
+          '#props' => [
+            'variant' => (string) ($entity->get('field_fao_content_title_style')->value ?: 'default'),
+            'title' => (string) $entity->get('field_fao_content_title')->value,
+          ],
+        ]],
+        [$entity->get('field_fao_content_body')->view(['label' => 'hidden'])]
+      ),
+    ],
   ];
 }
 

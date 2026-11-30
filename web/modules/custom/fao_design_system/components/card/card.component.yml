@@ -32,7 +32,7 @@ props:
     variant:
       type: string
       title: Variant
-      enum: [default, no-border, background]
+      enum: [default, no-border, background, primary-light]
       default: default
 
 # Slots = anything already rendered by Drupal (images, formatted fields,

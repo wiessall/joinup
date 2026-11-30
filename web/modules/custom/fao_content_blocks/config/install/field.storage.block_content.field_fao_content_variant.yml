@@ -1,0 +1,32 @@
+uuid: 8e1ae9d7-a72d-4c59-a41b-81c19a8850df
+langcode: en
+status: true
+dependencies:
+  module:
+    - block_content
+    - options
+id: block_content.field_fao_content_variant
+field_name: field_fao_content_variant
+entity_type: block_content
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: default
+      label: Default
+    -
+      value: no-border
+      label: 'No border'
+    -
+      value: background
+      label: Background
+    -
+      value: primary-light
+      label: 'Primary light'
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

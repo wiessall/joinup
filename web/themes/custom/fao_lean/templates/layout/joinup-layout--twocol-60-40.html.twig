@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Two-column 60/40 layout with the FAO design-system gutter
+ * (same as threecol-section). Bootstrap grid nearest match: 58/42.
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('joinup-layout', 'joinup-layout--twocol-60-40', 'row', 'g-3') }}>
+    {% if content.top %}
+      <div {{ region_attributes.top.addClass('layout__region', 'layout__region--top', 'col-12') }}>
+        {{ content.top }}
+      </div>
+    {% endif %}
+
+    {% if content.first %}
+      <div {{ region_attributes.first.addClass('layout__region', 'layout__region--first', 'col-md-7', 'd-flex', 'flex-column') }}>
+        {{ content.first }}
+      </div>
+    {% endif %}
+
+    {% if content.second %}
+      <div {{ region_attributes.second.addClass('layout__region', 'layout__region--second', 'col-md-5', 'd-flex', 'flex-column') }}>
+        {{ content.second }}
+      </div>
+    {% endif %}
+
+    {% if content.bottom %}
+      <div {{ region_attributes.bottom.addClass('layout__region', 'layout__region--bottom', 'col-12') }}>
+        {{ content.bottom }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}
