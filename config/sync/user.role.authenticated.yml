@@ -23,12 +23,10 @@ dependencies:
     - node.type.news
     - node.type.owner
     - oauth_client.type.assessments
-    - rest.resource.assessment_report
     - search_api_autocomplete.search.search
     - search_api_autocomplete.search.search_oss_catalogue
     - taxonomy.vocabulary.tags
   module:
-    - assessments
     - collection
     - comment
     - contextual
@@ -47,7 +45,6 @@ dependencies:
     - paragraphs_type_permissions
     - poll
     - private_message
-    - rest
     - search_api_autocomplete
     - sitewide_alert
     - sparql_endpoint
@@ -69,7 +66,6 @@ permissions:
   - 'access user profiles'
   - 'cancel account'
   - 'cancel own vote'
-  - 'create assessment report'
   - 'create collection content'
   - 'create contact_information content'
   - 'create content for any_user option'
@@ -104,7 +100,6 @@ permissions:
   - 'create remote_video media'
   - 'create terms in tags'
   - 'delete own comments'
-  - 'delete own draft assessment report'
   - 'delete paragraph content accordion'
   - 'delete paragraph content accordion_item'
   - 'delete paragraph content call_to_action'
@@ -167,7 +162,6 @@ permissions:
   - 'post comments'
   - 'propose collection content'
   - 'request assessments oauth2 client'
-  - 'restful get assessment_report'
   - 'revert all revisions'
   - 'skip comment approval'
   - 'sparql endpoint query'
@@ -210,7 +204,6 @@ permissions:
   - 'view eif_perspective meta-entity'
   - 'view interoperability'
   - 'view media'
-  - 'view own unpublished assessment report'
   - 'view own unpublished content'
   - 'view own unpublished media'
   - 'view paragraph content accordion'
