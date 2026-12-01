@@ -23,7 +23,6 @@ dependencies:
     - taxonomy.vocabulary.legal_type
     - taxonomy.vocabulary.tags
   module:
-    - assessments
     - collection
     - comment
     - contact_form
@@ -161,7 +160,6 @@ permissions:
   - 'delete any private message'
   - 'delete any release content'
   - 'delete any solution_logo media'
-  - 'delete assessment report'
   - 'delete paragraph content block'
   - 'delete paragraph content call_to_action'
   - 'delete paragraph content carousel'
@@ -314,10 +312,8 @@ permissions:
   - 'vbo joinup change group action'
   - 'vbo joinup unarchive action'
   - 'view all sitewide alert revisions'
-  - 'view any unpublished assessment report'
   - 'view any unpublished content'
   - 'view any webform submission'
-  - 'view assessment listing'
   - 'view blocked_reason'
   - 'view licence overview page'
   - 'view own blocked_reason'

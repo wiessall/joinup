@@ -4,12 +4,9 @@ status: true
 dependencies:
   config:
     - core.entity_form_mode.node.assessment
-    - field.field.paragraph.binding_requirement.affects
     - field.field.paragraph.binding_requirement.asset
     - field.field.paragraph.binding_requirement.description
     - field.field.paragraph.binding_requirement.documented_in
-    - field.field.paragraph.binding_requirement.expression
-    - field.field.paragraph.binding_requirement.has_participation
     - field.field.paragraph.binding_requirement.requirement_documents
     - paragraphs.paragraphs_type.binding_requirement
   module:
@@ -144,19 +141,6 @@ targetEntityType: paragraph
 bundle: binding_requirement
 mode: default
 content:
-  affects:
-    type: inline_entity_form_simple
-    weight: 4
-    region: content
-    settings:
-      form_mode: default
-      override_labels: true
-      label_singular: 'Affected service'
-      label_plural: 'Affected services'
-      collapsible: false
-      collapsed: false
-      revision: false
-    third_party_settings: {  }
   asset:
     type: inline_entity_form_complex
     weight: 3
@@ -209,32 +193,6 @@ content:
         rewrite_label: 0
         new_description: ''
         rewrite_description: 0
-  expression:
-    type: inline_entity_form_simple
-    weight: 6
-    region: content
-    settings:
-      form_mode: default
-      override_labels: true
-      label_singular: Expression
-      label_plural: Expressions
-      collapsible: false
-      collapsed: false
-      revision: false
-    third_party_settings: {  }
-  has_participation:
-    type: inline_entity_form_simple
-    weight: 5
-    region: content
-    settings:
-      form_mode: default
-      override_labels: true
-      label_singular: 'Has participation'
-      label_plural: 'Has participations'
-      collapsible: false
-      collapsed: false
-      revision: false
-    third_party_settings: {  }
   layout_paragraphs_fields:
     weight: 0
     region: content
