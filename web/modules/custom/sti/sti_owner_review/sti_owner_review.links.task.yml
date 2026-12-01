@@ -3,3 +3,8 @@ sti_owner_review.ai_review:
   route_name: sti_owner_review.ai_review
   base_route: entity.node.canonical
   weight: 5
+sti_owner_review.collection:
+  title: 'Owner review'
+  route_name: view.owner_review.page_collection
+  parent_id: joinup.moderate_content
+  weight: 35
