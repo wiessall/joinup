@@ -51,15 +51,14 @@ variant_settings:
           uuid: cccdfc7a-c013-4f41-a2de-0b3ded45e076
           region: content
           configuration:
-            id: 'inline_block:fao_hero_banner'
-            label: 'hero banner'
-            label_display: visible
-            provider: layout_builder
+            id: 'block_content:c19da00a-4d90-4930-862f-739a630255b1'
+            label: 'Hero Banner'
+            label_display: '0'
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 2
-            block_revision_id: 2
-            block_serialized: null
           weight: 1
           additional: {  }
       third_party_settings: {  }
@@ -98,30 +97,28 @@ variant_settings:
           uuid: 72658916-3d2f-4ef4-9f1b-4933a79f35c8
           region: first
           configuration:
-            id: 'inline_block:fao_card'
-            label: dasda
+            id: 'block_content:af82249f-dfa0-404c-b804-f4b1cb6d57c1'
+            label: 'ATIO KB'
             label_display: '0'
-            provider: layout_builder
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 12
-            block_revision_id: 12
-            block_serialized: null
           weight: 0
           additional: {  }
         62ecfdcd-5f37-4701-998b-b8dacd30fcc5:
           uuid: 62ecfdcd-5f37-4701-998b-b8dacd30fcc5
           region: second
           configuration:
-            id: 'inline_block:fao_card'
-            label: dasdsada
+            id: 'block_content:fd8d98e4-6d09-4dec-b4c2-ffe63f21abf3'
+            label: 'Info & Learning Resources'
             label_display: '0'
-            provider: layout_builder
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 13
-            block_revision_id: 13
-            block_serialized: null
           weight: 0
           additional: {  }
       third_party_settings: {  }
