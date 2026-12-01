@@ -50,15 +50,14 @@ variant_settings:
           uuid: cccdfc7a-c013-4f41-a2de-0b3ded45e076
           region: content
           configuration:
-            id: 'inline_block:fao_hero_banner'
-            label: ' nmn mm'
-            label_display: visible
-            provider: layout_builder
+            id: 'block_content:c19da00a-4d90-4930-862f-739a630255b1'
+            label: 'Hero Banner'
+            label_display: '0'
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 3
-            block_revision_id: 3
-            block_serialized: null
           weight: 1
           additional: {  }
       third_party_settings: {  }
@@ -153,45 +152,42 @@ variant_settings:
           uuid: 04a8fe80-4b0d-4df4-b097-1c87a6d4dd6f
           region: first
           configuration:
-            id: 'inline_block:fao_card'
-            label: dasdsadas
+            id: 'block_content:af82249f-dfa0-404c-b804-f4b1cb6d57c1'
+            label: 'ATIO KB'
             label_display: '0'
-            provider: layout_builder
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 8
-            block_revision_id: 8
-            block_serialized: null
           weight: 0
           additional: {  }
         7943382c-a81d-48d6-b5be-e7b216750ab0:
           uuid: 7943382c-a81d-48d6-b5be-e7b216750ab0
           region: second
           configuration:
-            id: 'inline_block:fao_card'
-            label: dasdasaasd
+            id: 'block_content:fd8d98e4-6d09-4dec-b4c2-ffe63f21abf3'
+            label: 'Info & Learning Resources'
             label_display: '0'
-            provider: layout_builder
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 9
-            block_revision_id: 9
-            block_serialized: null
           weight: 0
           additional: {  }
         6a390a4e-e06d-47a8-b98e-d386ab31abff:
           uuid: 6a390a4e-e06d-47a8-b98e-d386ab31abff
           region: third
           configuration:
-            id: 'inline_block:fao_card'
+            id: 'block_content:a7f1246a-617e-46e7-9b97-b9ac60126541'
             label: Network
             label_display: '0'
-            provider: layout_builder
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 10
-            block_revision_id: 10
-            block_serialized: null
           weight: 0
           additional: {  }
       third_party_settings: {  }
