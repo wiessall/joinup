@@ -110,16 +110,7 @@ display:
           entity_field: changed
           plugin_id: date
           order: DESC
-      arguments:
-        og_audience_target_id:
-          id: og_audience_target_id
-          table: node__og_audience
-          field: og_audience_target_id
-          relationship: reverse__node__owner
-          plugin_id: numeric
-          default_action: ignore
-          title_enable: false
-          specify_validation: false
+      arguments: {  }
       filters:
         type:
           id: type
@@ -213,7 +204,80 @@ display:
       query:
         type: views_query
         options:
+          disable_sql_rewrite: true
           distinct: true
+      relationships:
+        field_record_status:
+          id: field_record_status
+          table: node__field_record_status
+          field: field_record_status
+          admin_label: 'Record status term'
+          plugin_id: standard
+          required: false
+      display_extenders: {  }
+    cache_metadata:
+      max-age: 0
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_record_status'
+  page_1:
+    id: page_1
+    display_title: Page
+    display_plugin: page
+    position: 1
+    display_options:
+      display_description: "All owners to review, site-wide. Per collection: the Owner review tab under the collection's Moderate content."
+      display_extenders: {  }
+      path: admin/content/owner-review
+      menu:
+        type: tab
+        title: 'Owner review'
+        description: 'Owners that need an update, AI proposals among them'
+        weight: 21
+        menu_name: admin
+    cache_metadata:
+      max-age: 0
+      contexts:
+        - 'languages:language_content'
+        - 'languages:language_interface'
+        - url
+        - url.query_args
+        - user.permissions
+      tags:
+        - 'config:field.storage.node.field_record_status'
+  page_collection:
+    id: page_collection
+    display_title: 'Collection tab'
+    display_plugin: page
+    position: 2
+    display_options:
+      arguments:
+        og_audience_target_id:
+          id: og_audience_target_id
+          table: node__og_audience
+          field: og_audience_target_id
+          relationship: reverse__node__owner
+          plugin_id: numeric
+          default_action: 'not found'
+          title_enable: false
+          specify_validation: true
+          validate:
+            type: 'entity:node'
+            fail: 'not found'
+          validate_options:
+            bundles:
+              collection: collection
+            access: false
+            operation: view
+            multiple: 0
+      defaults:
+        relationships: false
+        arguments: false
       relationships:
         field_record_status:
           id: field_record_status
@@ -230,7 +294,9 @@ display:
           entity_type: node
           plugin_id: entity_reverse
           required: false
+      display_description: "Owners used by one collection's source records; tab under the collection's Moderate content."
       display_extenders: {  }
+      path: node/%node/owner-review
     cache_metadata:
       max-age: 0
       contexts:
@@ -238,33 +304,6 @@ display:
         - 'languages:language_interface'
         - url
         - url.query_args
-        - 'user.node_grants:view'
-        - user.permissions
-      tags:
-        - 'config:field.storage.node.field_record_status'
-  page_1:
-    id: page_1
-    display_title: Page
-    display_plugin: page
-    position: 1
-    display_options:
-      display_description: 'All owners in needs_update; add a collection id to the path to see only the owners its source records use.'
-      display_extenders: {  }
-      path: admin/content/owner-review
-      menu:
-        type: tab
-        title: 'Owner review'
-        description: 'Owners that need an update, AI proposals among them'
-        weight: 21
-        menu_name: admin
-    cache_metadata:
-      max-age: 0
-      contexts:
-        - 'languages:language_content'
-        - 'languages:language_interface'
-        - url
-        - url.query_args
-        - 'user.node_grants:view'
         - user.permissions
       tags:
         - 'config:field.storage.node.field_record_status'
