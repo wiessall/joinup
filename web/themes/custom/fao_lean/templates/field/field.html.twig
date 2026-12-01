@@ -1,0 +1,43 @@
+{#
+/**
+ * @file
+ * Core field template, plus a real inline label.
+ *
+ * Core always puts the label in its own div, and wraps multiple values in
+ * another block div. That second div is what pushed "Use cases" above its tags.
+ */
+#}
+{%
+  set title_classes = [
+    label_display == 'visually_hidden' ? 'visually-hidden',
+    label_display == 'inline' ? 'mb-0',
+  ]
+%}
+{% set inline = label_display == 'inline' %}
+
+{% if label_hidden %}
+  {% if multiple %}
+    <div{{ attributes }}>
+      {% for item in items %}
+        <div{{ item.attributes }}>{{ item.content }}</div>
+      {% endfor %}
+    </div>
+  {% else %}
+    {% for item in items %}
+      <div{{ attributes }}>{{ item.content }}</div>
+    {% endfor %}
+  {% endif %}
+{% else %}
+  <div{{ attributes.addClass(inline ? ['d-flex', 'flex-wrap', 'align-items-baseline', 'gx-1']) }}>
+    <div{{ title_attributes.addClass(title_classes) }}>{{ label }}</div>
+    {% if multiple and not inline %}
+      <div>
+    {% endif %}
+    {% for item in items %}
+      <div{{ item.attributes.addClass(inline ? 'd-inline') }}>{{ item.content }}</div>
+    {% endfor %}
+    {% if multiple and not inline %}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

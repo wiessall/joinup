@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * taxonomy_view rows in the FAO card grid. Grid format has no CSS in this theme.
+ */
+#}
+{% if rows %}
+  <div class="fao-card-grid">
+    {% for row in rows %}
+      <div{{ row.attributes }}>{{ row.content }}</div>
+    {% endfor %}
+  </div>
+{% endif %}
