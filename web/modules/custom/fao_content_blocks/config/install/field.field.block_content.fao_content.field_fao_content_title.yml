@@ -1,0 +1,19 @@
+uuid: 2daad708-2ac3-4ceb-a4d6-1c524ceb1c58a
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_content
+    - field.storage.block_content.field_fao_content_title
+id: block_content.fao_content.field_fao_content_title
+field_name: field_fao_content_title
+entity_type: block_content
+bundle: fao_content
+label: 'Title'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

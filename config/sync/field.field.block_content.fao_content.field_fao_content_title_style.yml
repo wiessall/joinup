@@ -1,0 +1,23 @@
+uuid: ef7d976f-1982-4912-9cc5-2c9d05a749e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_content
+    - field.storage.block_content.field_fao_content_title_style
+  module:
+    - options
+id: block_content.fao_content.field_fao_content_title_style
+field_name: field_fao_content_title_style
+entity_type: block_content
+bundle: fao_content
+label: 'Title style'
+description: 'Visual style of the title, matching the Block Title component variants.'
+required: false
+translatable: true
+default_value:
+  -
+    value: default
+default_value_callback: ''
+settings: {  }
+field_type: list_string

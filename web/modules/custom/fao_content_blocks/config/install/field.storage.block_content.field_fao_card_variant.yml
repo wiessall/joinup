@@ -20,6 +20,9 @@ settings:
     -
       value: background
       label: Background
+    -
+      value: primary-light
+      label: 'Primary light'
 module: options
 locked: false
 cardinality: 1

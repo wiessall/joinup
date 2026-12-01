@@ -1,0 +1,23 @@
+uuid: a6e3038d-fdeb-4e18-9700-d24070c98364
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_content
+    - field.field.block_content.fao_content.field_fao_content_body
+    - field.field.block_content.fao_content.field_fao_content_title
+    - field.field.block_content.fao_content.field_fao_content_title_style
+    - field.field.block_content.fao_content.field_fao_content_variant
+id: block_content.fao_content.default
+targetEntityType: block_content
+bundle: fao_content
+mode: default
+content: {  }
+hidden:
+  field_fao_content_body: true
+  field_fao_content_title: true
+  field_fao_content_title_style: true
+  field_fao_content_variant: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true

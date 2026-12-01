@@ -1,0 +1,14 @@
+uuid: a6e3038d-fdeb-4e18-9700-d24070c98364
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_content
+id: block_content.fao_content.default
+targetEntityType: block_content
+bundle: fao_content
+mode: default
+content: {  }
+hidden:
+  langcode: true
+  uuid: true

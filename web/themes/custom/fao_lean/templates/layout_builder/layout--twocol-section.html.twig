@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Two-column Layout Builder section with the FAO design-system gutter.
+ * Width variants map to the Bootstrap grid: 50-50, 33-67, 67-33, 25-75, 75-25.
+ */
+#}
+{% set first_col = 'col-md-6' %}
+{% set second_col = 'col-md-6' %}
+{% if attributes.hasClass('layout--twocol-section--33-67') %}
+  {% set first_col = 'col-md-4' %}
+  {% set second_col = 'col-md-8' %}
+{% elseif attributes.hasClass('layout--twocol-section--67-33') %}
+  {% set first_col = 'col-md-8' %}
+  {% set second_col = 'col-md-4' %}
+{% elseif attributes.hasClass('layout--twocol-section--25-75') %}
+  {% set first_col = 'col-md-3' %}
+  {% set second_col = 'col-md-9' %}
+{% elseif attributes.hasClass('layout--twocol-section--75-25') %}
+  {% set first_col = 'col-md-9' %}
+  {% set second_col = 'col-md-3' %}
+{% endif %}
+
+{% if content %}
+  <div{{ attributes.addClass('row', 'g-3') }}>
+
+    {% if content.first %}
+      <div {{ region_attributes.first.addClass('layout__region', 'layout__region--first', first_col, 'd-flex', 'flex-column') }}>
+        {{ content.first }}
+      </div>
+    {% endif %}
+
+    {% if content.second %}
+      <div {{ region_attributes.second.addClass('layout__region', 'layout__region--second', second_col, 'd-flex', 'flex-column') }}>
+        {{ content.second }}
+      </div>
+    {% endif %}
+
+  </div>
+{% endif %}

@@ -1,0 +1,23 @@
+uuid: c36a8780-66b0-4e64-8e5d-7dab52787522
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_content
+    - field.storage.block_content.field_fao_content_variant
+  module:
+    - options
+id: block_content.fao_content.field_fao_content_variant
+field_name: field_fao_content_variant
+entity_type: block_content
+bundle: fao_content
+label: Variant
+description: 'Card-style wrapper variant (default, no border or grey background).'
+required: true
+translatable: true
+default_value:
+  -
+    value: default
+default_value_callback: ''
+settings: {  }
+field_type: list_string

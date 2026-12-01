@@ -69,6 +69,20 @@
   width: 100%;
 }
 
+/* Bootstrap grid widths must win over the module's flex-basis, otherwise the
+   g-3 gutters land on top of the 60/40 flex sizing. Below 768px the module
+   media query still applies; from 768px the col-md-7/5 classes match. */
+@media screen and (min-width: 768px) {
+  .joinup-layout--twocol-60-40 > .layout__region--first {
+    flex: 0 0 auto;
+    width: 58.333%;
+  }
+  .joinup-layout--twocol-60-40 > .layout__region--second {
+    flex: 0 0 auto;
+    width: 41.667%;
+  }
+}
+
 /* Sidebar layout used by page.html.twig when the Sidebar region has blocks. */
 @media (min-width: 992px) {
   .fao-page--with-sidebar {

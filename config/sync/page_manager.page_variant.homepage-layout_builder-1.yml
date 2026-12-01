@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - block_content.type.fao_card
+    - block_content.type.fao_content
     - block_content.type.fao_hero_banner
     - page_manager.page.homepage
     - views.view.homepage_topics
@@ -59,6 +60,62 @@ variant_settings:
             block_revision_id: 3
             block_serialized: null
           weight: 1
+          additional: {  }
+      third_party_settings: {  }
+    -
+      layout_id: layout_twocol_section
+      layout_settings:
+        label: ''
+        context_mapping: {  }
+        column_widths: 75-25
+        custom_id: null
+        custom_classes: ''
+        custom_class_choose: null
+        custom_styles: null
+        custom_data_attributes: null
+        regions:
+          first:
+            region_id: null
+            region_class_choose: null
+            region_classes: ''
+            region_styles: null
+            region_data: null
+          second:
+            region_id: null
+            region_class_choose: null
+            region_classes: ''
+            region_styles: null
+            region_data: null
+      components:
+        313f8082-2d78-4e5a-bfb5-944a56d80e35:
+          uuid: 313f8082-2d78-4e5a-bfb5-944a56d80e35
+          region: first
+          configuration:
+            id: 'inline_block:fao_content'
+            label: dsdasd
+            label_display: '0'
+            provider: layout_builder
+            context_mapping: {  }
+            view_mode: full
+            block_id: 18
+            block_revision_id: 18
+            block_serialized: null
+          weight: 0
+          additional: {  }
+        7253f339-9c88-432c-91b6-9c69275cdcad:
+          uuid: 7253f339-9c88-432c-91b6-9c69275cdcad
+          region: second
+          configuration:
+            id: 'inline_block:fao_content'
+            label: dasdsada
+            label_display: '0'
+            provider: layout_builder
+            context_mapping: {  }
+            view_mode: full
+            block_id: 19
+            block_revision_id: 19
+            block_serialized: null
+          weight: 0
           additional: {  }
       third_party_settings: {  }
     -

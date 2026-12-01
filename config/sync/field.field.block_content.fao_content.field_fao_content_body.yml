@@ -1,0 +1,22 @@
+uuid: f3f1ca2c-0e4f-48b0-8d31-e8836dcd6877
+langcode: en
+status: true
+dependencies:
+  config:
+    - block_content.type.fao_content
+    - field.storage.block_content.field_fao_content_body
+  module:
+    - text
+id: block_content.fao_content.field_fao_content_body
+field_name: field_fao_content_body
+entity_type: block_content
+bundle: fao_content
+label: Body
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

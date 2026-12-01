@@ -1,5 +1,9 @@
 <?php
 
+use Drupal\Core\Config\FileStorage;
+use Drupal\field\Entity\FieldConfig;
+use Drupal\field\Entity\FieldStorageConfig;
+
 /**
  * Install the card media reference for existing sites.
  */
@@ -85,4 +89,76 @@ function fao_content_blocks_update_10004(): void {
   $arguments = $view->get('display.widget.display_options.arguments') ?: [];
   unset($arguments['og_audience_target_id']);
   $view->set('display.widget.display_options.arguments', $arguments)->save();
+}
+
+/**
+ * Install the FAO Content block type and its fields for existing sites.
+ */
+function fao_content_blocks_update_10005(): void {
+  $names = [
+    'block_content.type.fao_content',
+    'field.storage.block_content.field_fao_content_title',
+    'field.storage.block_content.field_fao_content_title_style',
+    'field.storage.block_content.field_fao_content_variant',
+    'field.storage.block_content.field_fao_content_body',
+    'field.field.block_content.fao_content.field_fao_content_title',
+    'field.field.block_content.fao_content.field_fao_content_title_style',
+    'field.field.block_content.fao_content.field_fao_content_variant',
+    'field.field.block_content.fao_content.field_fao_content_body',
+    'core.entity_form_display.block_content.fao_content.default',
+    'core.entity_view_display.block_content.fao_content.default',
+  ];
+  $source = new FileStorage(__DIR__ . '/config/install');
+  foreach ($names as $name) {
+    $editable = \Drupal::configFactory()->getEditable($name);
+    if (empty($editable->getRawData())) {
+      $editable->setData($source->read($name))->save();
+    }
+  }
+  \Drupal::service('entity_field.manager')->clearCachedFieldDefinitions();
+  \Drupal::entityTypeManager()->clearCachedDefinitions();
+}
+
+/**
+ * Recreate the FAO Content fields via the entity API so tables get installed.
+ */
+function fao_content_blocks_update_10006(): void {
+  $field_storages = [
+    'field_fao_content_title' => 'string',
+    'field_fao_content_title_style' => 'list_string',
+    'field_fao_content_variant' => 'list_string',
+    'field_fao_content_body' => 'text_long',
+  ];
+  $source = new FileStorage(__DIR__ . '/config/install');
+  $fields = \Drupal::entityTypeManager()->getStorage('field_config');
+
+  // Remove the half-installed fields via the config factory: deleting through
+  // the entity API queries purge tables that were never created.
+  foreach (array_keys($field_storages) as $field_name) {
+    foreach ([
+      'field.field.block_content.fao_content.' . $field_name,
+      'field.storage.block_content.' . $field_name,
+    ] as $config_name) {
+      \Drupal::configFactory()->getEditable($config_name)->delete();
+    }
+  }
+  foreach ($field_storages as $field_name => $type) {
+    if ($storage = FieldStorageConfig::loadByName('block_content', $field_name)) {
+      continue;
+    }
+    $data = $source->read('field.storage.block_content.' . $field_name);
+    unset($data['uuid']);
+    if (!empty($data['settings']['allowed_values']) && array_is_list($data['settings']['allowed_values'])) {
+      $data['settings']['allowed_values'] = array_column($data['settings']['allowed_values'], 'label', 'value');
+    }
+    FieldStorageConfig::create($data)->save();
+  }
+  foreach ($fields->loadByProperties(['bundle' => 'fao_content']) as $field) {
+    $field->delete();
+  }
+  foreach (array_keys($field_storages) as $field_name) {
+    $data = $source->read('field.field.block_content.fao_content.' . $field_name);
+    unset($data['uuid']);
+    FieldConfig::create($data)->save();
+  }
 }

@@ -1,0 +1,40 @@
+{#
+/**
+ * @file
+ * Three-column 25/50/25 layout with the FAO design-system gutter
+ * (same as threecol-section).
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('layout', 'layout--threecol-25-50-25', 'row', 'g-3') }}>
+    {% if content.top %}
+      <div {{ region_attributes.top.addClass('layout__region', 'layout__region--top', 'col-12') }}>
+        {{ content.top }}
+      </div>
+    {% endif %}
+
+    {% if content.first %}
+      <div {{ region_attributes.first.addClass('layout__region', 'layout__region--first', 'col-md-3', 'd-flex', 'flex-column') }}>
+        {{ content.first }}
+      </div>
+    {% endif %}
+
+    {% if content.second %}
+      <div {{ region_attributes.second.addClass('layout__region', 'layout__region--second', 'col-md-6', 'd-flex', 'flex-column') }}>
+        {{ content.second }}
+      </div>
+    {% endif %}
+
+    {% if content.third %}
+      <div {{ region_attributes.third.addClass('layout__region', 'layout__region--third', 'col-md-3', 'd-flex', 'flex-column') }}>
+        {{ content.third }}
+      </div>
+    {% endif %}
+
+    {% if content.bottom %}
+      <div {{ region_attributes.bottom.addClass('layout__region', 'layout__region--bottom', 'col-12') }}>
+        {{ content.bottom }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

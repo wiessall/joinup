@@ -20,6 +20,9 @@ settings:
     -
       value: background
       label: Background
+    -
+      value: primary-light
+      label: 'Primary light'
   allowed_values_function: ''
 module: options
 locked: false

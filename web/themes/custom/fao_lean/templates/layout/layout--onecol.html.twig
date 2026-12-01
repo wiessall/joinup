@@ -1,0 +1,13 @@
+{#
+/**
+ * @file
+ * One-column layout with the FAO design-system gutter (same as threecol-section).
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('layout', 'layout--onecol', 'row', 'g-3') }}>
+    <div {{ region_attributes.content.addClass('layout__region', 'layout__region--content', 'col-12') }}>
+      {{ content.content }}
+    </div>
+  </div>
+{% endif %}
