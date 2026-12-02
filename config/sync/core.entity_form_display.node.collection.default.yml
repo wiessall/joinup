@@ -9,6 +9,7 @@ dependencies:
     - field.field.node.collection.contact
     - field.field.node.collection.description
     - field.field.node.collection.field_impact_sdgs
+    - field.field.node.collection.field_licence
     - field.field.node.collection.field_mappings
     - field.field.node.collection.field_state
     - field.field.node.collection.field_topic
@@ -26,6 +27,7 @@ dependencies:
     - media.type.collection_logo
     - node.type.collection
   module:
+    - chosen_field
     - field_group
     - image_library_widget
     - inline_entity_form
@@ -57,6 +59,7 @@ third_party_settings:
         - title
         - short_id
         - description
+        - field_licence
         - field_topic
         - owner
         - contact
@@ -116,7 +119,7 @@ content:
     third_party_settings: {  }
   contact:
     type: inline_entity_form_complex
-    weight: 8
+    weight: 7
     region: content
     settings:
       form_mode: inline
@@ -134,7 +137,7 @@ content:
     third_party_settings: {  }
   current_workflow_state:
     type: current_workflow_state_widget
-    weight: 9
+    weight: 8
     region: content
     settings:
       title: 'Current workflow state'
@@ -143,7 +146,7 @@ content:
     third_party_settings: {  }
   description:
     type: text_textarea
-    weight: 4
+    weight: 3
     region: content
     settings:
       rows: 5
@@ -158,6 +161,15 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_licence:
+    type: chosen_select
+    weight: 4
+    region: content
+    settings:
+      chosen_placeholder: ''
+      no_results_text: ''
+      search_contains: 0
     third_party_settings: {  }
   field_state:
     type: state_machine_buttons
@@ -222,7 +234,7 @@ content:
     third_party_settings: {  }
   owner:
     type: inline_entity_form_complex
-    weight: 7
+    weight: 6
     region: content
     settings:
       form_mode: inline
@@ -274,7 +286,7 @@ content:
       placeholder: ''
     third_party_settings: {  }
   transition_motivation:
-    weight: 10
+    weight: 9
     region: content
     settings: {  }
     third_party_settings: {  }
@@ -288,7 +300,6 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
-  field_licence: true
   field_mappings: true
   langcode: true
   last_content_deletion: true
