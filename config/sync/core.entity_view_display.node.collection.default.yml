@@ -8,7 +8,6 @@ dependencies:
     - field.field.node.collection.contact
     - field.field.node.collection.description
     - field.field.node.collection.field_impact_sdgs
-    - field.field.node.collection.field_licence
     - field.field.node.collection.field_mappings
     - field.field.node.collection.field_state
     - field.field.node.collection.field_topic
@@ -153,24 +152,6 @@ third_party_settings:
               context_mapping:
                 entity: layout_builder.entity
             weight: 5
-            additional: {  }
-          8fc0cbe9-fc0b-46d8-aa43-a047c9ed90c0:
-            uuid: 8fc0cbe9-fc0b-46d8-aa43-a047c9ed90c0
-            region: content
-            configuration:
-              id: 'field_block:node:collection:field_licence'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: hidden
-                settings:
-                  link: true
-                third_party_settings:
-                  template_suggestion:
-                    template_suggestion: fieldset
-            weight: 0
             additional: {  }
           01252688-4849-43e7-9ac3-e7cb4d839370:
             uuid: 01252688-4849-43e7-9ac3-e7cb4d839370
@@ -681,16 +662,6 @@ content:
     third_party_settings: {  }
     weight: 103
     region: main
-  field_licence:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings:
-      template_suggestion:
-        template_suggestion: fieldset
-    weight: 1
-    region: content
   field_use_cases:
     type: entity_reference_label
     label: above

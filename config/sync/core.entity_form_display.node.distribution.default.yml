@@ -4,7 +4,6 @@ status: true
 dependencies:
   config:
     - field.field.node.distribution.description
-    - field.field.node.distribution.field_licence
     - field.field.node.distribution.field_state
     - field.field.node.distribution.file_size
     - field.field.node.distribution.format
@@ -44,12 +43,6 @@ content:
       allowed_formats:
         hide_help: '0'
         hide_guidelines: '1'
-  field_licence:
-    type: options_select
-    weight: 3
-    region: content
-    settings: {  }
-    third_party_settings: {  }
   field_state:
     type: state_machine_buttons
     weight: 8

@@ -9,7 +9,6 @@ dependencies:
     - field.field.node.collection.contact
     - field.field.node.collection.description
     - field.field.node.collection.field_impact_sdgs
-    - field.field.node.collection.field_licence
     - field.field.node.collection.field_mappings
     - field.field.node.collection.field_state
     - field.field.node.collection.field_topic
@@ -39,16 +38,6 @@ targetEntityType: node
 bundle: collection
 mode: compact
 content:
-  field_licence:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings:
-      template_suggestion:
-        template_suggestion: fieldset
-    weight: 2
-    region: content
   logo:
     type: image
     label: hidden

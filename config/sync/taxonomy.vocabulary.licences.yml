@@ -1,0 +1,24 @@
+uuid: fe6e0c73-f4b0-48ad-874e-9c4d28f737ba
+langcode: en
+status: true
+dependencies:
+  module:
+    - rdf_sync
+  enforced:
+    module:
+      - sti_reference
+third_party_settings:
+  rdf_sync:
+    type: 'http://purl.org/dc/terms/LicenseDocument'
+    uri_field_name: term_uri
+    uri_plugin: 'sti_namespace:licence'
+    fields:
+      name:
+        value:
+          predicate: 'http://www.w3.org/2000/01/rdf-schema#label'
+          type: null
+name: Licences
+vid: licences
+description: 'SPDX licences, imported by the licences_terms migration. A term is identified by its SPDX URI.'
+weight: 0
+new_revision: false

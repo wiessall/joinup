@@ -36,7 +36,6 @@ dependencies:
     - field.storage.node.organization
     - field.storage.node.owner
     - field.storage.node.spatial_coverage
-    - field.storage.node.spdx_licence
     - field.storage.node.submission
     - field.storage.paragraph.field_body
     - field.storage.user.field_user_family_name
@@ -732,14 +731,6 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.spatial_coverage
-  spdx_licence:
-    label: 'Corresponding SPDX licence'
-    datasource_id: 'entity:node'
-    property_path: spdx_licence
-    type: integer
-    dependencies:
-      config:
-        - field.storage.node.spdx_licence
   status:
     label: Published
     datasource_id: 'entity:node'

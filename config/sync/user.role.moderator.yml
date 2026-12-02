@@ -16,11 +16,9 @@ dependencies:
     - node.type.discussion
     - node.type.document
     - node.type.glossary
-    - node.type.licence
     - node.type.owner
     - node.type.release
     - node.type.solution
-    - taxonomy.vocabulary.legal_type
     - taxonomy.vocabulary.tags
   module:
     - collection
@@ -39,11 +37,9 @@ dependencies:
     - joinup_group
     - joinup_group_content_management
     - joinup_legal
-    - joinup_licence
     - joinup_log
     - joinup_newsletter
     - joinup_oss_catalogue
-    - joinup_reports
     - joinup_search
     - joinup_security
     - joinup_solution
@@ -71,14 +67,12 @@ label: Moderator
 weight: -6
 is_admin: false
 permissions:
-  - 'access compatibility document overview'
   - 'access contact form messages'
   - 'access content moderation overview'
   - 'access dashboard'
   - 'access files overview'
   - 'access glossary data export'
   - 'access group reports'
-  - 'access joinup reports'
   - 'access media overview'
   - 'access site-wide business log'
   - 'access taxonomy overview'
@@ -122,7 +116,6 @@ permissions:
   - 'create discussion_logo media'
   - 'create eif_perspective meta-entity'
   - 'create event_logo media'
-  - 'create licence content'
   - 'create news_logo media'
   - 'create paragraph content block'
   - 'create paragraph content call_to_action'
@@ -154,7 +147,6 @@ permissions:
   - 'delete any document content'
   - 'delete any event_logo media'
   - 'delete any file'
-  - 'delete any licence content'
   - 'delete any news_logo media'
   - 'delete any owner content'
   - 'delete any private message'
@@ -188,7 +180,6 @@ permissions:
   - 'edit any discussion_logo media'
   - 'edit any event_logo media'
   - 'edit any glossary content'
-  - 'edit any licence content'
   - 'edit any news_logo media'
   - 'edit any owner content'
   - 'edit any solution content'
@@ -199,7 +190,6 @@ permissions:
   - 'edit require_update_reason'
   - 'edit short id after publication'
   - 'edit sitewide alert entities'
-  - 'edit terms in legal_type'
   - 'edit terms in tags'
   - 'feature entity'
   - 'flag interoperability'
@@ -214,8 +204,6 @@ permissions:
   - 'perform announcement workflow reject transition on any entity'
   - 'perform announcement workflow send transition on any entity'
   - 'perform announcement workflow undo transition on any entity'
-  - 'perform assessment_workflow workflow publish_from_draft transition on own entity'
-  - 'perform assessment_workflow workflow update_published transition on any entity'
   - 'perform collection_workflow workflow archive transition on any entity'
   - 'perform collection_workflow workflow draft transition on any entity'
   - 'perform collection_workflow workflow propose transition on any entity'
@@ -315,7 +303,6 @@ permissions:
   - 'view any unpublished content'
   - 'view any webform submission'
   - 'view blocked_reason'
-  - 'view licence overview page'
   - 'view own blocked_reason'
   - 'view require_update_reason'
   - 'view the administration theme'

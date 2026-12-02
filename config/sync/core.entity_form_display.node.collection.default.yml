@@ -9,7 +9,6 @@ dependencies:
     - field.field.node.collection.contact
     - field.field.node.collection.description
     - field.field.node.collection.field_impact_sdgs
-    - field.field.node.collection.field_licence
     - field.field.node.collection.field_mappings
     - field.field.node.collection.field_state
     - field.field.node.collection.field_topic
@@ -159,12 +158,6 @@ content:
       match_limit: 10
       size: 60
       placeholder: ''
-    third_party_settings: {  }
-  field_licence:
-    type: options_select
-    weight: 3
-    region: content
-    settings: {  }
     third_party_settings: {  }
   field_state:
     type: state_machine_buttons

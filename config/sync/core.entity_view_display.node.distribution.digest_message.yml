@@ -5,7 +5,6 @@ dependencies:
   config:
     - core.entity_view_mode.node.digest_message
     - field.field.node.distribution.description
-    - field.field.node.distribution.field_licence
     - field.field.node.distribution.field_state
     - field.field.node.distribution.file_size
     - field.field.node.distribution.format
@@ -80,7 +79,6 @@ content:
     region: content
 hidden:
   download_count: true
-  field_licence: true
   field_state: true
   file_size: true
   format: true

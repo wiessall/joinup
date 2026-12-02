@@ -5,7 +5,6 @@ dependencies:
   config:
     - core.entity_view_mode.node.compact
     - field.field.node.distribution.description
-    - field.field.node.distribution.field_licence
     - field.field.node.distribution.field_state
     - field.field.node.distribution.file_size
     - field.field.node.distribution.format
@@ -20,7 +19,6 @@ dependencies:
     - entity_reference_revisions
     - field_group
     - layout_builder
-    - template_suggestion
     - user
 third_party_settings:
   field_group:
@@ -53,16 +51,6 @@ targetEntityType: node
 bundle: distribution
 mode: compact
 content:
-  field_licence:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings:
-      template_suggestion:
-        template_suggestion: fieldset
-    weight: 2
-    region: content
   file_size:
     type: digital_size
     label: hidden

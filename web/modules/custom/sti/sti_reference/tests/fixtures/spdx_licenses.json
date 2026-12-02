@@ -1,0 +1,8 @@
+{
+  "licenseListVersion": "test",
+  "licenses": [
+    {"licenseId": "CC-BY-4.0", "name": "Creative Commons Attribution 4.0 International", "isDeprecatedLicenseId": false},
+    {"licenseId": "CC-BY-NC-SA-3.0-IGO", "name": "Creative Commons Attribution Non Commercial Share Alike 3.0 IGO", "isDeprecatedLicenseId": false},
+    {"licenseId": "GPL-2.0", "name": "GNU General Public License v2.0 only", "isDeprecatedLicenseId": true}
+  ]
+}
