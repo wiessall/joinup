@@ -158,7 +158,7 @@ class IrdClaims extends ProcessPluginBase implements ContainerFactoryPluginInter
 
     // ---- Idempotency: clear this collection's old claims, keep others. ----
     $kept_refs = [];
-    $node = $this->lookupMigratedNode($source_id);
+    $node = $this->lookupMigratedNode($source_id, $collection_nid);
     if ($node instanceof NodeInterface && $node->hasField('field_claims')) {
       foreach ($node->get('field_claims') as $item) {
         $paragraph = $item->entity;
@@ -275,7 +275,7 @@ class IrdClaims extends ProcessPluginBase implements ContainerFactoryPluginInter
   /**
    * Return the node already migrated for this source id, or NULL on first run.
    */
-  private function lookupMigratedNode(string $source_id): ?NodeInterface {
+  private function lookupMigratedNode(string $source_id, int $collection_nid): ?NodeInterface {
     if ($source_id === '' || !$this->migration) {
       return NULL;
     }
@@ -287,10 +287,13 @@ class IrdClaims extends ProcessPluginBase implements ContainerFactoryPluginInter
     }
     $nid = $dest[0][0] ?? NULL;
     if ($nid === NULL) {
-      // Fallback: match by provenance field (cross-run safety).
+      // Fallback: match by provenance field (cross-run safety), within this collection only: another
+      // collection's record with the same provider id is a different source record, and taking it would
+      // attach that record's claim paragraphs to this one.
       $matches = $this->nodeStorage()->loadByProperties([
         'type'                       => self::SOLUTION_BUNDLE,
         'field_original_internal_id' => $source_id,
+        'og_audience'                => $collection_nid,
       ]);
       return $matches ? reset($matches) : NULL;
     }
