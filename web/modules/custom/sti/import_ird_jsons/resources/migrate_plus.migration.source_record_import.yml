@@ -150,6 +150,18 @@ process:
       ignore_case: true
     - plugin: skip_on_empty
       method: process
+  _language_code_lookup:
+    - plugin: skip_on_empty
+      method: process
+      source: language
+    - plugin: entity_lookup
+      entity_type: taxonomy_term
+      bundle_key: vid
+      bundle: language
+      value_key: iso_639_1
+      ignore_case: true
+    - plugin: skip_on_empty
+      method: process
   _default_language:
     plugin: entity_lookup
     source: constants/DEFAULT_LANGUAGE
@@ -162,6 +174,7 @@ process:
     plugin: null_coalesce
     source:
       - '@_language_lookup'
+      - '@_language_code_lookup'
       - '@_default_language'
   _owner:
     - plugin: skip_on_empty
