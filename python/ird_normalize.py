@@ -118,6 +118,9 @@ class FieldConfig:
     group_as:     str | None  = None   # merge into this claim key
     keep_claim:   bool        = False  # core field whose column also stays a claim (e.g. country)
     pair:         bool        = False  # contacts: the columns' n-th values belong to the same person
+    join_keys:    list[str] | None = None  # JSON: an object becomes one value, these keys joined by a space
+    template:     str | None  = None   # core: '{}' is replaced by the value, e.g. a landing-page URL from an id
+    redact_emails: bool       = False  # claims: replace email addresses inside the text (references, notes)
 
 
 # @dataclass
@@ -141,6 +144,14 @@ class CollectionConfig:
     required:         list[str]                   = field(default_factory=lambda: ["id", "title", "description"])
     core:             dict[str, FieldConfig]      = field(default_factory=dict)
     claims:           dict[str, FieldConfig]      = field(default_factory=dict) #!
+    source:           dict[str, Any]              = field(default_factory=dict)  # JSON: records, unwrap, languages
+    exclude:          list[str]                   = field(default_factory=list)  # columns that become nothing
+    default_categorical: bool | None              = None   # for claims without a flag; None = heuristic
+
+    def columns(self) -> list[str]:
+        """Every column the config names."""
+        return [c for fc in (*self.core.values(), *self.claims.values())
+                for c in (fc.column if isinstance(fc.column, list) else [fc.column])] + self.exclude
 
     def core_source_columns(self) -> set[str]:
         """Columns that leave the claims."""
@@ -175,6 +186,9 @@ def load_config(path: Path) -> CollectionConfig:
         required         = raw.get("required", ["id", "title", "description"]),
         core             = _load_field_configs("core"),
         claims           = _load_field_configs("claims"),
+        source           = raw.get("source") or {},
+        exclude          = raw.get("exclude") or [],
+        default_categorical = raw.get("default_categorical"),
     )
 
 def save_config(cfg: CollectionConfig, path: Path) -> None:
@@ -202,14 +216,80 @@ def save_config(cfg: CollectionConfig, path: Path) -> None:
 # Source loading
 # ---------------------------------------------------------------------------
 
-def load_source(path: Path) -> pd.DataFrame:
+LANG_KEY = re.compile(r"^[a-z]{2,3}(-[A-Za-z]{2,4})?$")
+
+
+def _is_lang_object(v: Any) -> bool:
+    """{'en': 'Terraces', 'fr': 'Terrasses'}: every key a language code, every value text or empty."""
+    return (isinstance(v, dict) and bool(v) and all(LANG_KEY.match(k) for k in v)
+            and all(x is None or isinstance(x, str) for x in v.values()))
+
+
+def _dig(v: Any, path: str) -> Any:
+    """'landuse.value' -> v['landuse']['value']; a list on the way is followed into each of its items."""
+    for key in path.split("."):
+        v = [_dig(item, key) for item in v] if isinstance(v, list) else v.get(key) if isinstance(v, dict) else None
+    return v
+
+
+def _cell(v: Any, languages: list[str], join_keys: list[str] | None = None) -> str | list[str] | None:
+    """A JSON value as a cell: text, a list of texts (JSON arrays stay arrays), or None when empty.
+
+    Language objects give the first listed language present, else any filled one. Other objects are dropped
+    (a dotted path in the config takes the part worth keeping), unless join_keys makes them one value from
+    those keys. Numbers are written as in the source.
+    """
+    if isinstance(v, list):
+        items = [x for item in v for x in [_cell(item, languages, join_keys)] if x is not None]
+        flat = [x for item in items for x in (item if isinstance(item, list) else [item])]
+        return flat or None
+    if _is_lang_object(v):
+        return next((v[lang] for lang in [*languages, *v] if lang and (v.get(lang) or "").strip()), None)
+    if isinstance(v, dict):
+        if join_keys:
+            parts = [_cell(v.get(k), languages) for k in join_keys]
+            return " ".join(p for p in parts if isinstance(p, str)) or None
+        return None
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if v is None or (isinstance(v, str) and not v.strip()):
+        return None
+    return str(v)
+
+
+def _load_json(path: Path, cfg: CollectionConfig) -> pd.DataFrame:
+    """One row per record; top-level keys and every dotted column the config names become columns."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    records_key, unwrap = cfg.source.get("records"), cfg.source.get("unwrap")
+    rows = data[records_key] if records_key else data
+    if not isinstance(rows, list):
+        sys.exit(f"JSON source: expected a list of records{f' under {records_key!r}' if records_key else ''}.")
+    join = {c: fc.join_keys for fc in (*cfg.core.values(), *cfg.claims.values()) if fc.join_keys
+            for c in (fc.column if isinstance(fc.column, list) else [fc.column])}
+    paths = [c for c in cfg.columns() if "." in c]
+    out, dropped = [], set()
+    for r in rows:
+        if unwrap:   # the record's own keys win (its id is stable, the version's is not); paths still reach both
+            r = {**(r.get(unwrap) or {}), **r}
+        langs = [r.get(lang[1:]) if lang.startswith("@") else lang for lang in cfg.source.get("languages", [])]
+        row = {k: _cell(v, langs, join.get(k)) for k, v in r.items() if k != unwrap}
+        dropped |= {k for k, v in r.items() if k != unwrap and v and row[k] is None}
+        row.update({p: _cell(_dig(r, p), langs, join.get(p)) for p in paths})
+        out.append(row)
+    named = {c.split(".")[0] for c in cfg.columns()}
+    if dropped - named:
+        print(f"  Objects dropped (name a dotted path to keep a part): {', '.join(sorted(dropped - named))}")
+    return pd.DataFrame(out, dtype=object)
+
+
+def load_source(path: Path, cfg: CollectionConfig | None = None) -> pd.DataFrame:
     loaders = {
         ".csv":  lambda p: pd.read_csv(p, dtype=str, encoding="utf-8-sig"),
         ".tsv":  lambda p: pd.read_table(p, dtype=str),
         ".txt":  lambda p: pd.read_table(p, dtype=str),
         ".xlsx": lambda p: pd.read_excel(p, dtype=str),
         ".xls":  lambda p: pd.read_excel(p, dtype=str),
-        ".json": lambda p: pd.read_json(p),
+        ".json": lambda p: _load_json(p, cfg or CollectionConfig("", "")),
     }
     loader = loaders.get(path.suffix.lower())
     if not loader:
@@ -266,6 +346,21 @@ def _parse_list(raw: Any, sep: str, strip_prefix: str | None = None) -> list[str
     return [p for p in parts if p]
 
 
+def _values(raw: Any, cfg: FieldConfig) -> list[str]:
+    """A cell as a list of values: a JSON array as it is, text split on the separator if one is set."""
+    if isinstance(raw, list):
+        parts = [re.sub(cfg.strip_prefix, "", v).strip() if cfg.strip_prefix else v for v in raw]
+        return [p for p in parts if p]
+    if cfg.separator:
+        return _parse_list(raw, cfg.separator, cfg.strip_prefix)
+    v = _clean(raw)
+    return [v] if v else []
+
+
+def _redact(text: str) -> str:
+    return validate_intake.EMAIL.sub("[email removed]", text)
+
+
 def _detect_separator(samples: list[str]) -> str | None:
     non_empty = [s for s in samples if s and str(s).strip()]
     if len(non_empty) < 3:
@@ -289,8 +384,10 @@ class ClaimClassifier:
       2. Heuristic: average value length and maximum value length.
     """
 
-    def __init__(self, records: list[dict], field_configs: dict[str, FieldConfig]) -> None:
+    def __init__(self, records: list[dict], field_configs: dict[str, FieldConfig],
+                 default: bool | None = None) -> None:
         self._configs = field_configs
+        self._default = default   # for keys without a flag; None = heuristic
         self._results: dict[str, bool] = {}
         self._analyse(records)
 
@@ -307,6 +404,7 @@ class ClaimClassifier:
 
         for key, values in values_by_key.items():
             explicit = self._configs.get(key, FieldConfig(column=key)).categorical
+            explicit = self._default if explicit is None else explicit
             if explicit is not None:
                 self._results[key] = explicit
             else:
@@ -343,7 +441,7 @@ class RecordMapper:
         """First pass: build raw records (without categorical flags)."""
         records = []
         skipped: dict[str, int] = {}
-        claim_cols = [c for c in df.columns if c not in self.cfg.core_source_columns()]
+        claim_cols = [c for c in df.columns if c not in self.cfg.core_source_columns() | set(self.cfg.exclude)]
 
         for _, row in df.iterrows():
             record = self._map_core(row)
@@ -382,8 +480,7 @@ class RecordMapper:
         record: dict = dict(CORE_DEFAULTS)
         for std_field, cfg in self.cfg.core.items():
             if std_field == "contacts":
-                lists = [_parse_list(row.get(col, ""), cfg.separator, cfg.strip_prefix) if cfg.separator
-                         else [v for v in [_clean(row.get(col, ""))] if v]
+                lists = [_values(row.get(col, ""), cfg)
                          for col in (cfg.column if isinstance(cfg.column, list) else [cfg.column])]
                 filled = [l for l in lists if l]
                 if cfg.pair and len(filled) > 1 and len({len(l) for l in filled}) == 1:
@@ -392,12 +489,16 @@ class RecordMapper:
                 else:
                     self.unpaired += cfg.pair and len(filled) > 1
                     record[std_field] = group_contacts([v for l in lists for v in l])
+                # The same person often appears in several columns (compiler and resource person).
+                record[std_field] = list({json.dumps(c, sort_keys=True): c for c in record[std_field]}.values())
                 continue
             raw = row.get(cfg.column, "")
+            if cfg.template and not isinstance(raw, list) and _clean(raw):
+                raw = cfg.template.format(_clean(raw))
             if cfg.type == "url":
                 record[std_field] = _clean_url(raw)
-            elif cfg.separator:
-                record[std_field] = _parse_list(raw, cfg.separator, cfg.strip_prefix)
+            elif cfg.separator or isinstance(raw, list):
+                record[std_field] = _values(raw, cfg)
             else:
                 record[std_field] = _clean(raw)
         return record
@@ -406,12 +507,13 @@ class RecordMapper:
         raw_claims: dict = {}
         for col in claim_cols:
             raw = row.get(col)
-            v = _clean(raw)
-            if not v:
-                continue
             cfg = self.cfg.claims.get(col, FieldConfig(column=col))
-            value: str | list[str] = _parse_list(v, cfg.separator, cfg.strip_prefix) if cfg.separator else v
-            raw_claims[col] = value
+            value: str | list[str] | None = (_values(raw, cfg) if cfg.separator or isinstance(raw, list)
+                                             else _clean(raw))
+            if value and cfg.redact_emails:
+                value = ([_redact(v) for v in value] if isinstance(value, list) else _redact(value))
+            if value:
+                raw_claims[col] = value
         return raw_claims
 
 
@@ -538,12 +640,16 @@ class Normalizer:
         self._check_columns(df)
         mapper       = RecordMapper(self.cfg)
         records      = mapper.map_all(df)
-        classifier   = ClaimClassifier(records, self.cfg.claims)
+        classifier   = ClaimClassifier(records, self.cfg.claims, self.cfg.default_categorical)
         records      = mapper.apply_classification(records, classifier)
         field_config = self._build_field_config(records, classifier)
-        self._write_innovations(records, field_config, out_path)
+        # Written beside the output and moved into place only once it passes: the migration reads out_path.
+        tmp_path = out_path.with_name(out_path.name + ".tmp")
+        self._write_innovations(records, field_config, tmp_path)
         self._print_summary(records, field_config)
-        self._validate(out_path)
+        self._validate(tmp_path)
+        tmp_path.replace(out_path)
+        print(f"\n✓ {len(records)} records → {out_path}")
 
     def _build_field_config(self, records: list[dict], classifier: ClaimClassifier) -> dict:
         all_keys: set[str] = set()
@@ -587,17 +693,14 @@ class Normalizer:
             "records": clean_records,
         }
         path.write_text(json.dumps(out, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
-        print(f"\n✓ {len(clean_records)} records → {path}")
 
     def _check_columns(self, df: pd.DataFrame) -> None:
         """A configured column the source lacks would silently come out empty: stop instead."""
-        configured = []
-        for section in (self.cfg.core, self.cfg.claims):
-            for name, fc in section.items():
-                configured += [(name, c) for c in (fc.column if isinstance(fc.column, list) else [fc.column])]
-        missing = [f"{name}: '{col}'" for name, col in configured if col not in df.columns]
+        # A dotted path always gets a column (the JSON loader adds it), so a mistyped one shows only as empty.
+        missing = [c for c in self.cfg.columns()
+                   if c not in df.columns or ("." in c and df[c].isna().all())]
         if missing:
-            print("FAIL config names columns the source does not have:\n  " + "\n  ".join(missing))
+            print("FAIL config names columns the source does not have (or dotted paths with no value in any record):\n  " + "\n  ".join(missing))
             sys.exit(1)
 
     def _validate(self, out_path: Path) -> None:
@@ -606,7 +709,7 @@ class Normalizer:
         print()
         validate_intake.summary(data)
         if validate_intake.report(validate_intake.check_content(data, validate_intake.load_schema())):
-            sys.exit(1)
+            sys.exit(f"Not written to the output; the failed file is {out_path}")
 
     def _print_summary(self, records: list[dict], field_config: dict) -> None:
         if not records:
@@ -649,12 +752,12 @@ def main() -> None:
         sys.exit(f"Source not found: {source_path}")
 
     print(f"\nLoading {source_path}…")
-    df = load_source(source_path)
+    cfg = load_config(Path(args.config)) if args.config else None   # a JSON source needs it to load
+    df = load_source(source_path, cfg)
     print(f"  {len(df)} rows × {len(df.columns)} columns")
 
     save_path: Path | None = None
-    if args.config:
-        cfg = load_config(Path(args.config))
+    if cfg:
         print(f"  Config: {args.config}")
     elif args.no_interactive:
         cfg = CollectionConfig(

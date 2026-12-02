@@ -288,6 +288,7 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
+  field_licence: true
   field_mappings: true
   langcode: true
   last_content_deletion: true
