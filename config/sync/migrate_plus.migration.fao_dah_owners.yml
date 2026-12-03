@@ -1,0 +1,108 @@
+id: fao_dah_owners                      # underscore: hyphens break the map table name
+label: 'Digital Agri Hub organisations → owner'
+migration_tags:
+  - IRD
+  - owner
+migration_group: ird_import_group
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+    - ../migration_files/std/fao-dah_owners.json
+  item_selector: records                # wrap the list: {"records": [...]}
+  fields:
+    - { name: id, selector: id }
+    - { name: title, selector: title }
+    - { name: acronym, selector: field_acronym }
+    - { name: description, selector: description }
+    - { name: country_code, selector: field_country_origin }
+    - { name: link, selector: webpage }
+    - { name: org_type, selector: field_organization_type }
+  ids:
+    id:
+      type: string
+process:
+  _existing:
+    plugin: entity_fuzzy_lookup
+    source: title
+    entity_type: node
+    bundle: owner
+    llm_model: 'gemini-2.5-flash'
+    llm_url: 'https://generativelanguage.googleapis.com/v1beta/openai'
+    llm_think: false
+    llm_context: [field_acronym, field_country_origin, webpage, description]
+  _new:
+    -
+      plugin: callback
+      callable: is_null
+      source: '@_existing'
+    -
+      plugin: skip_on_empty
+      method: row
+      message: 'Owner exists already; left unchanged'
+  title: title
+  type:
+    plugin: default_value
+    default_value: owner
+  field_acronym: acronym
+  webpage/uri:
+    plugin: skip_on_empty
+    method: process
+    source: link
+  description/value:
+    plugin: skip_on_empty
+    method: process
+    source: description
+  description/format:
+    plugin: default_value
+    default_value: basic_html           # the descriptions are HTML; plain_text would show the <p> tags
+  field_country_origin:
+    -
+      plugin: skip_on_empty
+      source: country_code
+      method: process
+    -
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      bundle_key: vid
+      bundle: fao_spatial
+      value_key: iso_code               # the file has ISO3 (BFA); iso_code_2 would match nothing
+  field_organization_type:
+    -
+      plugin: skip_on_empty
+      source: org_type
+      method: process
+    -
+      plugin: entity_fuzzy_lookup             # finds only; the hub's types are mostly not owner_type terms yet
+      entity_type: taxonomy_term
+      bundle: owner_type
+  _filled:
+    -
+      plugin: callback
+      callable: array_filter
+      source:
+        - link
+        - description
+        - '@field_country_origin'
+    -
+      plugin: callback
+      callable: count
+  field_state:
+    plugin: static_map
+    source: '@_filled'
+    map:
+      3: published
+    default_value: needs_update
+  status:
+    plugin: static_map
+    source: '@_filled'
+    map:
+      3: 1
+    default_value: 0
+destination:
+  plugin: 'entity:node'
+  default_bundle: owner
+migration_dependencies:
+  required:
+    - fao_spatial_terms

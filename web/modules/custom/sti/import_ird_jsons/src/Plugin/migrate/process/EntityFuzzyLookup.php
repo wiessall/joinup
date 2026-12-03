@@ -49,6 +49,9 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *   llm_url: 'http://ollama:11434'      # or an OpenAI-compatible API, e.g. Gemini:
  *                                       # 'https://generativelanguage.googleapis.com/v1beta/openai'
  *   llm_key_env: GEMINI_API_KEY         # environment variable with that API's key (set it in the web container)
+ *   llm_context: [field_acronym, field_country_origin, description]   # optional: other source properties of the
+ *                         # row the LLM is shown with the name, e.g. so it can tell two departments by their country;
+ *                         # keys name them in the prompt ({country: hq_country}), else the property name without field_
  *   llm_think: false      # optional: false makes thinking models (qwen3, gemini-2.5) answer directly
  *   llm_timeout: 120      # seconds per call
  *   on_miss: null         # or 'generate': create an entity with this name (and default_values)
@@ -92,6 +95,7 @@ final class EntityFuzzyLookup extends ProcessPluginBase implements ContainerFact
       'llm_model' => NULL,
       'llm_url' => 'http://ollama:11434',
       'llm_think' => NULL,
+      'llm_context' => [],
       'llm_key_env' => 'GEMINI_API_KEY',
       'llm_timeout' => 120,
       'on_miss' => NULL,
@@ -177,7 +181,8 @@ final class EntityFuzzyLookup extends ProcessPluginBase implements ContainerFact
       $took = fn() => sprintf('LLM %.1fs', microtime(TRUE) - $started);
       try {
         $scores = $result->candidates;
-        $otherNames = $judge->otherNames($input);
+        $details = $this->details($row);
+        $otherNames = $judge->otherNames($input, $details);
         foreach ($otherNames as $name) {
           $more = $this->index()->resolve($name);
           foreach ($more->id !== NULL ? [$more->id => 1.0] : $more->candidates as $id => $score) {
@@ -186,7 +191,7 @@ final class EntityFuzzyLookup extends ProcessPluginBase implements ContainerFact
         }
         arsort($scores);
         $candidates = array_intersect_key($this->labels, array_slice($scores, 0, 10, TRUE));
-        $choice = $judge->choose($input, $candidates, $otherNames);
+        $choice = $judge->choose($input, $candidates, $otherNames, $details);
         $this->store->set($scope, $input, $choice, 'llm', $choice === NULL ? 0.0 : $scores[$choice], $this->migrationId);
         if ($choice !== NULL) {
           $log(sprintf('matched by LLM to %s "%s" (also known as: %s; candidates: %s; %s)', $choice, $this->labels[$choice],
@@ -203,6 +208,21 @@ final class EntityFuzzyLookup extends ProcessPluginBase implements ContainerFact
       }
     }
     return $this->miss($input, $scope, $log, note: $note, candidates: array_keys($result->candidates));
+  }
+
+  /**
+   * The row's llm_context properties as "acronym: DAES; country_origin: MWI; description: …", each cut short.
+   */
+  private function details(Row $row): string {
+    $parts = [];
+    foreach ($this->configuration['llm_context'] as $label => $property) {
+      $value = $row->get($property);
+      $text = trim(preg_replace('/\s+/', ' ', strip_tags(is_array($value) ? implode('; ', array_filter($value, 'is_scalar')) : (string) $value)));
+      if ($text !== '') {
+        $parts[] = (is_int($label) ? preg_replace('/^field_/', '', $property) : $label) . ': ' . mb_strimwidth($text, 0, 300, '…');
+      }
+    }
+    return implode('; ', $parts);
   }
 
   /**

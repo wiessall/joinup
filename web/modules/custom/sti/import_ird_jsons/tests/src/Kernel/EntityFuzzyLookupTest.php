@@ -55,14 +55,14 @@ final class EntityFuzzyLookupTest extends KernelTestBase {
   }
 
   /**
-   *
+   * Runs the plugin on one value; $source holds the row's other source properties.
    */
-  private function resolve(string $input, array $config = [], ?MigrationInterface $migration = NULL): ?string {
+  private function resolve(string $input, array $config = [], ?MigrationInterface $migration = NULL, array $source = []): ?string {
     $plugin = $this->container->get('plugin.manager.migrate.process')->createInstance('entity_fuzzy_lookup', $config + [
       'entity_type' => 'node',
       'bundle' => 'org',
     ], $migration);
-    return $plugin->transform($input, $this->createMock(MigrateExecutableInterface::class), new Row(), 'owner');
+    return $plugin->transform($input, $this->createMock(MigrateExecutableInterface::class), new Row($source), 'owner');
   }
 
   /**
@@ -203,6 +203,24 @@ final class EntityFuzzyLookupTest extends KernelTestBase {
       ['llm_model' => 'test', 'llm_url' => 'https://llm/v1beta/openai', 'llm_key_env' => 'TEST_LLM_KEY']));
     $this->assertSame('https://llm/v1beta/openai/chat/completions', (string) $history[0]['request']->getUri());
     $this->assertSame('Bearer secret', $history[0]['request']->getHeaderLine('Authorization'));
+  }
+
+  /**
+   * The row's llm_context properties are shown to the model with the name.
+   */
+  public function testContextIsSentToTheModel(): void {
+    $this->org('Department of Agricultural Extension (Bangladesh)');
+    $history = [];
+    $answer = fn(string $content) => new Response(200, [], json_encode(['message' => ['content' => $content]]));
+    $stack = HandlerStack::create(new MockHandler([$answer('{"names":[]}'), $answer('{"id":"none"}')]));
+    $stack->push(Middleware::history($history));
+    $this->container->set('http_client', new Client(['handler' => $stack]));
+
+    $this->assertNull($this->resolve('Department of Agriculture Extension Services', [
+      'llm_model' => 'test', 'llm_url' => 'http://llm', 'llm_context' => ['field_acronym', 'country' => 'hq'],
+    ], source: ['field_acronym' => 'DAES', 'hq' => 'MWI']));
+    $prompt = json_decode((string) $history[1]['request']->getBody(), TRUE)['messages'][0]['content'];
+    $this->assertStringContainsString('The import also says: acronym: DAES; country: MWI', $prompt);
   }
 
   /**

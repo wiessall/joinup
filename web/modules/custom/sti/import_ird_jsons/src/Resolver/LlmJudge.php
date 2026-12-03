@@ -45,8 +45,8 @@ final class LlmJudge {
    *
    * @return string[]
    */
-  public function otherNames(string $input): array {
-    $prompt = "A data import names {$this->aKind()} \"$input\" (possibly misspelt).\n"
+  public function otherNames(string $input, string $details = ''): array {
+    $prompt = "A data import names {$this->aKind()} \"$input\" (possibly misspelt).\n" . self::details($details)
       . "List the other names this {$this->kind} is known by: its name in English, its name in its own language, its "
       . "short and official names or code, and its current or former name if it was renamed. Only names you are sure "
       . "of. If it is not one {$this->kind}, or you do not know it, return an empty list.";
@@ -64,6 +64,8 @@ final class LlmJudge {
    *   Candidate ids and their descriptions (name, acronym).
    * @param string[] $otherNames
    *   Names the organisation is also known by, as context.
+   * @param string $details
+   *   What else the import says about it (acronym, country, description), as context.
    *
    * @return string|null
    *   The chosen candidate id, or NULL if the model answered "none".
@@ -71,7 +73,7 @@ final class LlmJudge {
    * @throws \RuntimeException
    *   When the call fails.
    */
-  public function choose(string $input, array $candidates, array $otherNames = []): ?string {
+  public function choose(string $input, array $candidates, array $otherNames = [], string $details = ''): ?string {
     if (!$candidates) {
       return NULL;
     }
@@ -85,7 +87,7 @@ final class LlmJudge {
       : "Spelling mistakes, translations, short and official names and a later name after a renaming do not make a "
         . "different {$this->kind}. A region, a group of several, or a neighbouring {$this->kind} with a similar name "
         . "is none of them.";
-    $prompt = "A data import refers to {$this->aKind()} as \"$input\"$aka.\n"
+    $prompt = "A data import refers to {$this->aKind()} as \"$input\"$aka.\n" . self::details($details)
       . "Which of these is it?\n$list\n\n"
       . "Answer with the id of the same {$this->kind}, or \"none\" if it is none of them. $rules When unsure, answer \"none\".";
     $answer = $this->ask($prompt, [
@@ -96,6 +98,13 @@ final class LlmJudge {
     $id = (string) ($answer['id'] ?? '');
     // The schema should make this impossible, but a model server may not enforce it.
     return in_array($id, $ids, TRUE) ? $id : NULL;
+  }
+
+  /**
+   * The import's other details about the name, as a prompt line.
+   */
+  private static function details(string $details): string {
+    return $details === '' ? '' : "The import also says: $details\n";
   }
 
   /**
