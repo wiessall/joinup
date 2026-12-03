@@ -72,7 +72,7 @@ sti_dedupe.settings:
 sti_dedupe.owner_duplicates:
   path: '/admin/content/owner-duplicates'
   defaults:
-    _controller: '\Drupal\sti_dedupe\Controller\OwnerDuplicatesController::list'
+    _form: '\Drupal\sti_dedupe\Form\OwnerDuplicatesForm'
     _title: 'Duplicate owners'
   requirements:
     _permission: 'merge duplicate owners'

@@ -13,9 +13,10 @@ use Drupal\node\NodeInterface;
 /**
  * Pairs of owners that are probably the same organisation, for a curator to merge or dismiss.
  *
- * Two owners pair up when they share a name (after NameMatcher's folding; name variants count), an acronym, or a
- * website host. A shared name or acronym does not count when both have a country and the countries differ: that is
- * usually the same kind of body in two countries. Dismissed pairs are remembered and not shown again.
+ * Two owners pair up when they share a name (after NameMatcher's folding; name variants count) or an acronym. A
+ * shared website host is shown as further evidence but does not pair owners by itself: a programme and the body
+ * running it, or a country office and its headquarters, share one. A shared name or acronym does not count when
+ * both have a country and the countries differ. Dismissed pairs are remembered and not shown again.
  */
 final class OwnerDuplicateFinder {
 
@@ -84,7 +85,9 @@ final class OwnerDuplicateFinder {
         }
       }
     }
-    return array_values($pairs);
+    // A shared website alone is not enough.
+    return array_values(array_filter($pairs, static fn(array $pair): bool =>
+      (bool) array_filter($pair['reasons'], static fn(string $reason): bool => !str_starts_with($reason, 'website: '))));
   }
 
   /**

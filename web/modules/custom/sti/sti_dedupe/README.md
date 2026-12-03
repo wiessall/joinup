@@ -52,9 +52,10 @@ claim values: duplicate review must not wait on vocabulary mappings.
 ## Duplicate owners
 
 `/admin/content/owner-duplicates` (permission `merge duplicate owners`, site-level: owners are shared by every
-collection) lists owners that share a name after `NameMatcher` folding, an acronym, or a website host. Shared names
-and acronyms in different countries are left out. A curator merges a pair or marks it as two organisations; that
-is remembered.
+collection) lists owners that share a name after `NameMatcher` folding or an acronym; a shared website host is shown
+but is not enough by itself (programmes and country offices share their parent's). Shared names and acronyms in
+different countries are left out. A curator merges one pair at a time, or marks pairs, also in bulk, as different
+organisations; that is remembered.
 
 `OwnerMerger` keeps one owner and deletes the other, in one transaction: every reference to an owner (found from
 field config, so new fields are covered) moves to the survivor, so do node migrations' map rows and
