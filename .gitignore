@@ -69,5 +69,7 @@
 .ddev/config.local.yaml
 # personal content
 TRISTAN_additions
+python/configs
+python/__pycache__
 
 .DS_Store

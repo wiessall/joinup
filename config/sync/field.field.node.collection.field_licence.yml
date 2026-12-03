@@ -5,10 +5,14 @@ dependencies:
   config:
     - field.storage.node.field_licence
     - node.type.collection
-    - taxonomy.vocabulary.licences
+    - taxonomy.vocabulary.atio_challenges
+    - taxonomy.vocabulary.atio_themes
   module:
     - rdf_sync
+    - tmgmt_content
 third_party_settings:
+  tmgmt_content:
+    excluded: false
   rdf_sync:
     target_id:
       predicate: 'http://purl.org/dc/terms/license'
@@ -27,10 +31,11 @@ settings:
   handler: 'default:taxonomy_term'
   handler_settings:
     target_bundles:
-      licences: licences
+      atio_challenges: atio_challenges
+      atio_themes: atio_themes
     sort:
       field: name
       direction: asc
     auto_create: false
-    auto_create_bundle: ''
+    auto_create_bundle: atio_challenges
 field_type: entity_reference
