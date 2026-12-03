@@ -13,5 +13,5 @@ sti_dedupe.review:
 sti_dedupe.owner_duplicates:
   title: 'Duplicate owners'
   route_name: sti_dedupe.owner_duplicates
-  parent_id: joinup.moderate_content
-  weight: 36
+  base_route: system.admin_content
+  weight: 21

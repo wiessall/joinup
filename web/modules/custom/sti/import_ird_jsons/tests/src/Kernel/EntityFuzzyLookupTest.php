@@ -217,7 +217,9 @@ final class EntityFuzzyLookupTest extends KernelTestBase {
     $this->container->set('http_client', new Client(['handler' => $stack]));
 
     $this->assertNull($this->resolve('Department of Agriculture Extension Services', [
-      'llm_model' => 'test', 'llm_url' => 'http://llm', 'llm_context' => ['field_acronym', 'country' => 'hq'],
+      'llm_model' => 'test',
+      'llm_url' => 'http://llm',
+      'llm_context' => ['field_acronym', 'country' => 'hq'],
     ], source: ['field_acronym' => 'DAES', 'hq' => 'MWI']));
     $prompt = json_decode((string) $history[1]['request']->getBody(), TRUE)['messages'][0]['content'];
     $this->assertStringContainsString('The import also says: acronym: DAES; country: MWI', $prompt);
