@@ -2,3 +2,8 @@ review sti duplicates:
   title: 'Review duplicates for every collection and reconcile ATIO innovations'
   description: 'For ATIO curators. Reconciling folds ATIO innovations into one: the others are unpublished, not deleted. Collection facilitators get the group permission "review collection duplicates" instead.'
   restrict access: true
+
+merge duplicate owners:
+  title: 'Merge duplicate owners'
+  description: 'Owners are shared by all collections. Merging moves every reference to the remaining owner and deletes the other one; it cannot be undone.'
+  restrict access: true

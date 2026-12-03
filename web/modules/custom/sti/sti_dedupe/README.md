@@ -49,6 +49,22 @@ site permission.
 Scoring uses core fields only (title, owner, country, year), never mapped
 claim values: duplicate review must not wait on vocabulary mappings.
 
+## Duplicate owners
+
+`/admin/content/owner-duplicates` (permission `merge duplicate owners`, site-level: owners are shared by every
+collection) lists owners that share a name after `NameMatcher` folding, an acronym, or a website host. Shared names
+and acronyms in different countries are left out. A curator merges a pair or marks it as two organisations; that
+is remembered.
+
+`OwnerMerger` keeps one owner and deletes the other, in one transaction: every reference to an owner (found from
+field config, so new fields are covered) moves to the survivor, so do node migrations' map rows and
+`entity_fuzzy_lookup`'s remembered matches. The survivor takes the duplicate's fields where its own are empty, and
+its title and acronym go into `field_variant`, which imports match on. That field is not displayed or projected:
+the names may be misspellings. Merging an owner's parent into it is refused.
+
+A re-run with `--update` of the migration that created the deleted owner now writes that row's data onto the
+survivor.
+
 ## TODO Claim conflicts
 
 ```
@@ -107,6 +123,8 @@ full pass, however many terms are edited).
 | A ruling saved against values the curator never saw | `StaleResolutionException` when the claimed values changed since the form loaded. |
 | A re-import silently discards a ruling | Tuple identity, `ClaimResolutionTest::testRulingSurvivesIdenticalReimport()`. |
 | Hooks stop queueing refreshes | `ConflictQueueTest`. |
+| An owner merge leaves a solution, collection, parent or ATIO partner pointing at the deleted owner | One transaction; `OwnerMerger::verify()` queries every owner reference field and rolls back; `OwnerMergerTest`. |
+| A re-import re-creates a merged owner, or leaves its records without an owner | `OwnerMerger` repoints migrate maps and remembered fuzzy matches; `OwnerMergerTest`. |
 | A replaced innovation's URI starts to 404 | `ReplacedInnovationSubscriber` on `sti_rdf`'s `UriResolveEvent`; `LinkerTest`. |
 
 Rollback covers SQL only. rdf_sync writes to the triplestore as entities are

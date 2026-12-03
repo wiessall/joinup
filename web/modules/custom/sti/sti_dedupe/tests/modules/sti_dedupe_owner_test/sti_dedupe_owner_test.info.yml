@@ -1,0 +1,6 @@
+name: 'STI dedupe owner test'
+type: module
+description: 'A node migration whose map OwnerMergerTest repoints.'
+package: Testing
+hidden: true
+core_version_requirement: ^11.2

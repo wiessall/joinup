@@ -67,3 +67,32 @@ sti_dedupe.settings:
     _title: 'Duplicate resolution settings'
   requirements:
     _permission: 'administer site configuration'
+
+# Owners are shared across collections: site-level only.
+sti_dedupe.owner_duplicates:
+  path: '/admin/content/owner-duplicates'
+  defaults:
+    _controller: '\Drupal\sti_dedupe\Controller\OwnerDuplicatesController::list'
+    _title: 'Duplicate owners'
+  requirements:
+    _permission: 'merge duplicate owners'
+
+sti_dedupe.owner_merge:
+  path: '/admin/content/owner-duplicates/{a}/{b}'
+  defaults:
+    _form: '\Drupal\sti_dedupe\Form\OwnerMergeForm'
+    _title: 'Merge duplicate owners'
+  options:
+    parameters:
+      a:
+        type: 'entity:node'
+        bundle:
+          - owner
+      b:
+        type: 'entity:node'
+        bundle:
+          - owner
+  requirements:
+    _permission: 'merge duplicate owners'
+    a: \d+
+    b: \d+
