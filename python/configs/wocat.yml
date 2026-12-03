@@ -1,0 +1,141 @@
+# WOCAT technologies -> STI intake v0.2. Source: QCAT export (raw/wocat.json).
+collection_id: wocat
+collection_label: WOCAT SLM Technologies
+required: [id, title, description]
+
+source:                                   # JSON only
+  records: technologies                   # the list to read; approaches, cca, cbp, gender, unccd are left out
+  unwrap: selected_version                # merged into its record; the record's own keys win (id = stable technology id, not the version id)
+  languages: [en, '@primary_language']    # multilingual {en: …, fr: …} objects: first language present, then any non-empty one
+
+default_categorical: false                # unlisted claims are literal; no heuristic
+
+exclude:                                  # neither core nor claim
+  # people's QCAT user ids (the names are claims below)
+  - editor_ids
+  - reviewer_ids
+  - publisher_ids
+  - compiler_id
+  # media (photographer names, file paths)
+  - header_image
+  - header_image_id
+  - images
+  - technical_drawings
+  - vimeo_videos
+  # QCAT internals
+  - active_version
+  - active_version_id
+  - draft_version
+  - draft_version_id
+  - versions
+  - technology                            # same value as id
+  - type                                  # always 'technology'
+  - status
+  - is_deleted
+  - is_translation_version
+  - accept_conditions
+  - links_count
+
+core:
+  id: {column: id}
+  title: {column: name}
+  description: {column: definition}       # short text (~200 chars); the long 'description' stays a literal claim
+  url: {column: id, type: url, template: 'https://qcat.wocat.net/en/wocat/technologies/view/technologies_{}/'}
+  country: {column: country, keep_claim: true}
+  language_names: {column: languages}     # ISO codes (en, ru); see notes
+  contacts:
+    # a resource person with a QCAT account is named under 'user', one without on the entry itself
+    column: [compiler, key_resource_persons, key_resource_persons.user]
+    join_keys: [first_name, last_name]              # an object becomes one name
+    keep_claim: true                                # WOCAT wants everyone involved shown: names are claims too
+
+claims:
+  # Values that are JSON arrays stay arrays; no separator needed.
+  # Classification
+  slm_group:                       {column: slm_group, categorical: true}
+  slm_measures.value:              {column: slm_measures.value, categorical: true}
+  landuse.value:                   {column: landuse.value, categorical: true}
+  degradation.value:               {column: degradation.value, categorical: true}
+  main_purpose:                    {column: main_purpose, categorical: true}
+  prevention:                      {column: prevention, categorical: true}
+  who_implemented:                 {column: who_implemented, categorical: true}
+  implementation_decades:          {column: implementation_decades, categorical: true}
+  # Location and climate
+  country:                         {column: country, categorical: true}
+  agroclimatic_zone:               {column: agroclimatic_zone, categorical: true}
+  altitudinalzone:                 {column: altitudinalzone, categorical: true}
+  rainfall:                        {column: rainfall, categorical: true}
+  landforms:                       {column: landforms, categorical: true}
+  slopes:                          {column: slopes, categorical: true}
+  # Natural environment
+  soil_depth:                      {column: soil_depth, categorical: true}
+  soil_texture_topsoil:            {column: soil_texture_topsoil, categorical: true}
+  soil_texture_20cm:               {column: soil_texture_20cm, categorical: true}
+  topsoil_organic:                 {column: topsoil_organic, categorical: true}
+  groundwater:                     {column: groundwater, categorical: true}
+  surfacewater:                    {column: surfacewater, categorical: true}
+  waterquality:                    {column: waterquality, categorical: true}
+  salinization:                    {column: salinization, categorical: true}
+  flooding:                        {column: flooding, categorical: true}
+  speciesdiversity:                {column: speciesdiversity, categorical: true}
+  habitatdiversity:                {column: habitatdiversity, categorical: true}
+  # Land users
+  watersupply:                     {column: watersupply, categorical: true}
+  market_orientation:              {column: market_orientation, categorical: true}
+  offfarm_income:                  {column: offfarm_income, categorical: true}
+  wealth:                          {column: wealth, categorical: true}
+  individuals:                     {column: individuals, categorical: true}
+  sedentary_nomadic:               {column: sedentary_nomadic, categorical: true}
+  gender:                          {column: gender, categorical: true}
+  age_landusers:                   {column: age_landusers, categorical: true}
+  mechanisation:                   {column: mechanisation, categorical: true}
+  land_size:                       {column: land_size, categorical: true}
+  land_size_relative:              {column: land_size_relative, categorical: true}
+  ownership:                       {column: ownership, categorical: true}
+  landuserights:                   {column: landuserights, categorical: true}
+  wateruserights:                  {column: wateruserights, categorical: true}
+  # Adoption and economics
+  adoption_percentage:             {column: adoption_percentage, categorical: true}
+  adoption_spontaneously:          {column: adoption_spontaneously, categorical: true}
+  spread_of_technology:            {column: spread_of_technology, categorical: true}
+  spread_of_technology_area:       {column: spread_of_technology_area, categorical: true}
+  adaptation_yes:                  {column: adaptation_yes, categorical: true}
+  adaptation_modification:         {column: adaptation_modification, categorical: true}
+  costbenefit_establishment_short: {column: costbenefit_establishment_short, categorical: true}
+  costbenefit_establishment_long:  {column: costbenefit_establishment_long, categorical: true}
+  costbenefit_maintenance_short:   {column: costbenefit_maintenance_short, categorical: true}
+  costbenefit_maintenance_long:    {column: costbenefit_maintenance_long, categorical: true}
+  # People involved (names; WOCAT wants them shown)
+  editors:    {column: editors, join_keys: [first_name, last_name]}
+  reviewers:  {column: reviewers, join_keys: [first_name, last_name]}
+  publishers: {column: publishers, join_keys: [first_name, last_name]}
+  # Ratings per aspect, as "aspect: rating" values
+  access_service_infrastructure:      {column: access_service_infrastructure, pairs: value, categorical: true}
+  climatological_disaster_coping:     {column: climatological_disaster_coping, pairs: value, categorical: true}
+  meteorological_disaster_coping:     {column: meteorological_disaster_coping, pairs: value, categorical: true}
+  hydrological_disaster_coping:       {column: hydrological_disaster_coping, pairs: value, categorical: true}
+  biological_disaster_coping:         {column: biological_disaster_coping, pairs: value, categorical: true}
+  other_climate_consequences_coping:  {column: other_climate_consequences_coping, pairs: value, categorical: true}
+  gradual_climate_change:             {column: gradual_climate_change, pairs: cope, categorical: true}
+  impacts_socio_economic_production:  {column: impacts_socio_economic_production, pairs: value, categorical: true}
+  impacts_socio_economic_income:      {column: impacts_socio_economic_income, pairs: value, categorical: true}
+  impacts_socio_economic_water:       {column: impacts_socio_economic_water, pairs: value, categorical: true}
+  impacts_socio_cultural:             {column: impacts_socio_cultural, pairs: value, categorical: true}
+  impacts_ecological_water:           {column: impacts_ecological_water, pairs: value, categorical: true}
+  impacts_ecological_soil:            {column: impacts_ecological_soil, pairs: value, categorical: true}
+  impacts_ecological_biodiversity:    {column: impacts_ecological_biodiversity, pairs: value, categorical: true}
+  impacts_ecological_climate:         {column: impacts_ecological_climate, pairs: value, categorical: true}
+  impacts_offsite:                    {column: impacts_offsite, pairs: value, categorical: true}
+  # Literal text out of nested objects; may hold email addresses
+  references.title: {column: references.title, redact_emails: true}
+  links.url:        {column: links.url, redact_emails: true}
+  establishment_activities.activity: {column: establishment_activities.activity}
+  maintenance_activities.activity:   {column: maintenance_activities.activity}
+  # Literal, lifted out of nested objects so they read as text rather than JSON
+  # (strengths_* are lists of language objects: they resolve to lists of text without a path)
+  weaknesses_landuser.weakness:    {column: weaknesses_landuser.weakness}
+  weaknesses_landuser.overcome:    {column: weaknesses_landuser.overcome}
+  weaknesses_compiler.weakness:    {column: weaknesses_compiler.weakness}
+  weaknesses_compiler.overcome:    {column: weaknesses_compiler.overcome}
+  # top-level 'approaches' holds only ids; the version holds the linked approaches themselves
+  selected_version.approaches.selected_version.name: {column: selected_version.approaches.selected_version.name}

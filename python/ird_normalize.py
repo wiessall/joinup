@@ -119,8 +119,11 @@ class FieldConfig:
     keep_claim:   bool        = False  # core field whose column also stays a claim (e.g. country)
     pair:         bool        = False  # contacts: the columns' n-th values belong to the same person
     join_keys:    list[str] | None = None  # JSON: an object becomes one value, these keys joined by a space
+    pairs:        str | None  = None   # JSON: {aspect: rating} becomes "aspect: rating" values; names the key
+                                       # holding the rating when an entry is itself an object ({value: 2})
     template:     str | None  = None   # core: '{}' is replaced by the value, e.g. a landing-page URL from an id
     redact_emails: bool       = False  # claims: replace email addresses inside the text (references, notes)
+    extract:      str | None  = None   # contacts: 'email' takes only the addresses found in running text
 
 
 # @dataclass
@@ -147,19 +150,22 @@ class CollectionConfig:
     source:           dict[str, Any]              = field(default_factory=dict)  # JSON: records, unwrap, languages
     exclude:          list[str]                   = field(default_factory=list)  # columns that become nothing
     default_categorical: bool | None              = None   # for claims without a flag; None = heuristic
+    owner_names:      dict[str, Any]              = field(default_factory=dict)  # compound names: claim, map
+    owners:           dict[str, str]              = field(default_factory=dict)  # owners file key -> column
 
     def columns(self) -> list[str]:
         """Every column the config names."""
         return [c for fc in (*self.core.values(), *self.claims.values())
-                for c in (fc.column if isinstance(fc.column, list) else [fc.column])] + self.exclude
+                for c in (fc.column if isinstance(fc.column, list) else [fc.column])] + self.exclude \
+            + list(self.owners.values())
 
     def core_source_columns(self) -> set[str]:
-        """Columns that leave the claims."""
+        """Columns that leave the claims: core columns, and owners-file columns no claim names."""
         cols: set[str] = set()
         for cfg in self.core.values():
             if not cfg.keep_claim:
                 cols.update(cfg.column if isinstance(cfg.column, list) else [cfg.column])
-        return cols
+        return cols | (set(self.owners.values()) - {fc.column for fc in self.claims.values()})
 
 
 # ---------------------------------------------------------------------------
@@ -179,7 +185,7 @@ def load_config(path: Path) -> CollectionConfig:
             if v and isinstance(v, dict) and "column" in v
         }
 
-    return CollectionConfig(
+    cfg = CollectionConfig(
         collection_id    = raw.get("collection_id", ""),
         collection_label = raw.get("collection_label", ""),
         owner_id_prefix  = raw.get("owner_id_prefix", raw.get("collection_id", "")),
@@ -189,7 +195,13 @@ def load_config(path: Path) -> CollectionConfig:
         source           = raw.get("source") or {},
         exclude          = raw.get("exclude") or [],
         default_categorical = raw.get("default_categorical"),
+        owner_names      = raw.get("owner_names") or {},
+        owners           = raw.get("owners") or {},
     )
+    if cfg.owner_names:   # the claims the mapping writes: the other organisations, and the source's own name
+        cfg.claims.setdefault(cfg.owner_names["claim"], FieldConfig(column=cfg.owner_names["claim"], categorical=True))
+        cfg.claims.setdefault("owner_name_source", FieldConfig(column="owner_name_source", categorical=False))
+    return cfg
 
 def save_config(cfg: CollectionConfig, path: Path) -> None:
     # Convert dataclasses to plain dicts, dropping None values.
@@ -242,6 +254,8 @@ def _cell(v: Any, languages: list[str], join_keys: list[str] | None = None) -> s
     if isinstance(v, list):
         items = [x for item in v for x in [_cell(item, languages, join_keys)] if x is not None]
         flat = [x for item in items for x in (item if isinstance(item, list) else [item])]
+        if join_keys:   # names: the same person listed twice (e.g. two review rounds) is one person
+            flat = list(dict.fromkeys(flat))
         return flat or None
     if _is_lang_object(v):
         return next((v[lang] for lang in [*languages, *v] if lang and (v.get(lang) or "").strip()), None)
@@ -254,7 +268,20 @@ def _cell(v: Any, languages: list[str], join_keys: list[str] | None = None) -> s
         return "true" if v else "false"
     if v is None or (isinstance(v, str) and not v.strip()):
         return None
-    return str(v)
+    return v.strip() if isinstance(v, str) else str(v)   # as the table loaders do: 'E-learning ' is 'E-learning'
+
+
+def _pairs(v: Any, rating_key: str, languages: list[str]) -> list[str] | None:
+    """{'drought': 'WELL', 'flood': {'value': 2}} -> ['drought: WELL', 'flood: 2']; no rating, no value."""
+    if not isinstance(v, dict):
+        return None
+    out = []
+    for aspect, entry in v.items():
+        for item in entry if isinstance(entry, list) else [entry]:
+            rating = _cell(item.get(rating_key) if isinstance(item, dict) else item, languages)
+            if isinstance(rating, str):
+                out.append(f"{aspect}: {rating}")
+    return out or None
 
 
 def _load_json(path: Path, cfg: CollectionConfig) -> pd.DataFrame:
@@ -266,13 +293,15 @@ def _load_json(path: Path, cfg: CollectionConfig) -> pd.DataFrame:
         sys.exit(f"JSON source: expected a list of records{f' under {records_key!r}' if records_key else ''}.")
     join = {c: fc.join_keys for fc in (*cfg.core.values(), *cfg.claims.values()) if fc.join_keys
             for c in (fc.column if isinstance(fc.column, list) else [fc.column])}
+    pairs = {fc.column: fc.pairs for fc in cfg.claims.values() if fc.pairs and isinstance(fc.column, str)}
     paths = [c for c in cfg.columns() if "." in c]
     out, dropped = [], set()
     for r in rows:
         if unwrap:   # the record's own keys win (its id is stable, the version's is not); paths still reach both
             r = {**(r.get(unwrap) or {}), **r}
         langs = [r.get(lang[1:]) if lang.startswith("@") else lang for lang in cfg.source.get("languages", [])]
-        row = {k: _cell(v, langs, join.get(k)) for k, v in r.items() if k != unwrap}
+        row = {k: _pairs(v, pairs[k], langs) if k in pairs else _cell(v, langs, join.get(k))
+               for k, v in r.items() if k != unwrap}
         dropped |= {k for k, v in r.items() if k != unwrap and v and row[k] is None}
         row.update({p: _cell(_dig(r, p), langs, join.get(p)) for p in paths})
         out.append(row)
@@ -355,6 +384,30 @@ def _values(raw: Any, cfg: FieldConfig) -> list[str]:
         return _parse_list(raw, cfg.separator, cfg.strip_prefix)
     v = _clean(raw)
     return [v] if v else []
+
+
+EMAIL_IN_TEXT = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
+
+
+ACRONYM_IN_BRACKETS = re.compile(r"(.+?)\s*\(([A-Z0-9&.\- ]{2,12})\)")
+
+
+def _resembles(owner: str, name: str) -> bool:
+    """'SNV' and 'SNV Netherlands Development Organisation', 'G4AW' and 'Geodata for Agriculture and Water
+    (G4AW)': same acronym, or one name's words begin the other's. Same words = same owner id, so no warning."""
+    def words(text: str) -> list[str]:
+        return re.sub(r"[^a-z0-9]+", " ", text.lower()).split()
+    a, b = words(owner), words(name)
+    if a == b:
+        return False
+    acronym = [words(m.group(2)) for m in map(ACRONYM_IN_BRACKETS.fullmatch, (owner, name)) if m]
+    return a in acronym or b in acronym or b[:len(a)] == a or a[:len(b)] == b
+
+
+def _text_or_empty(value: Any) -> str:
+    """The value as text, or "" when it has no text once markup is removed ("<p></p>")."""
+    v = _clean(value)
+    return v if v and re.sub(r"<[^>]+>|&nbsp;|\s", "", v) else ""
 
 
 def _redact(text: str) -> str:
@@ -482,6 +535,8 @@ class RecordMapper:
             if std_field == "contacts":
                 lists = [_values(row.get(col, ""), cfg)
                          for col in (cfg.column if isinstance(cfg.column, list) else [cfg.column])]
+                if cfg.extract == "email":
+                    lists = [[m for v in l for m in EMAIL_IN_TEXT.findall(v)] for l in lists]
                 filled = [l for l in lists if l]
                 if cfg.pair and len(filled) > 1 and len({len(l) for l in filled}) == 1:
                     # Same count in every column: the n-th values are one person.
@@ -510,6 +565,8 @@ class RecordMapper:
             cfg = self.cfg.claims.get(col, FieldConfig(column=col))
             value: str | list[str] | None = (_values(raw, cfg) if cfg.separator or isinstance(raw, list)
                                              else _clean(raw))
+            if isinstance(value, list) and cfg.categorical:   # a facet value counts once per record
+                value = list(dict.fromkeys(value))
             if value and cfg.redact_emails:
                 value = ([_redact(v) for v in value] if isinstance(value, list) else _redact(value))
             if value:
@@ -637,6 +694,7 @@ class Normalizer:
         self.config         = config
 
     def run(self, df: pd.DataFrame, out_path: Path) -> None:
+        df = self._apply_owner_names(df)
         self._check_columns(df)
         mapper       = RecordMapper(self.cfg)
         records      = mapper.map_all(df)
@@ -650,6 +708,61 @@ class Normalizer:
         self._validate(tmp_path)
         tmp_path.replace(out_path)
         print(f"\n✓ {len(records)} records → {out_path}")
+        if self.cfg.owners:
+            self._write_owners(df, out_path.with_name(out_path.stem + "_owners.json"))
+
+    def _apply_owner_names(self, df: pd.DataFrame) -> pd.DataFrame:
+        """Compound owner names ("Airtel / Viamo UGA"): the chosen owner replaces the name; the others and the
+        source's own name become claims. A map entry no record has stops the run: after a re-export it would
+        silently stop applying."""
+        spec, owner = self.cfg.owner_names, self.cfg.core.get("owner_name")
+        if not spec or owner is None:
+            return df
+        mapping, col = spec.get("map") or {}, owner.column
+        bad = [k for k, v in mapping.items() if not isinstance(v, dict) or not v.get("owner")]
+        stale = [k for k in mapping if k not in {_clean(v) for v in df[col]}]
+        if bad or stale:
+            sys.exit(f"FAIL owner_names.map: entries without an owner {bad}; names no record has {stale}")
+        names = [_clean(v) for v in df[col]]
+        source_names = {n for n in names if n and n not in mapping}
+        for key, entry in mapping.items():   # a chosen owner the source already has under another spelling
+            if entry["owner"] not in source_names:
+                for name in sorted(n for n in source_names if _resembles(entry["owner"], n)):
+                    print(f"  ⚠ owner '{entry['owner']}' (for '{key}') looks like the source's '{name}': "
+                          f"use that spelling to merge with its record")
+        df = df.copy()
+        df["owner_name_source"] = [n if n in mapping else None for n in names]
+        df[spec["claim"]] = [(mapping[n].get("others") or None) if n in mapping else None for n in names]
+        df[col] = [mapping[n]["owner"] if n in mapping else v for n, v in zip(names, df[col])]
+        return df
+
+    def _write_owners(self, df: pd.DataFrame, path: Path) -> None:
+        """One record per owner for the owner migration, its id equal to the solutions' owner_id. A name ending
+        in an acronym in brackets is split into title and acronym. An owner chosen for a compound name gets no
+        data from the source: that data described the compound. Rows of the same owner fill each other's gaps."""
+        col = self.cfg.core["owner_name"].column
+        owners: dict[str, dict] = {}
+        conflicts = 0
+        for _, row in df.iterrows():
+            name = _clean(row[col])
+            if not name:
+                continue
+            oid = f"{self.cfg.owner_id_prefix}_{slugify(name)}"
+            m = ACRONYM_IN_BRACKETS.fullmatch(name)
+            found = {"id": oid, "title": m.group(1) if m else name, "field_acronym": m.group(2) if m else ""}
+            compound = _clean(row.get("owner_name_source")) is not None
+            for key, column in self.cfg.owners.items():
+                found[key] = "" if compound else _text_or_empty(row.get(column))
+            known = owners.setdefault(oid, found)
+            for key, value in found.items():
+                if value and not known[key]:
+                    known[key] = value
+                elif value and known[key] != value:
+                    conflicts += 1
+        path.write_text(json.dumps({"meta": {"collection_id": self.cfg.collection_id, "record_count": len(owners)},
+                                    "records": list(owners.values())}, indent=2, ensure_ascii=False), encoding="utf-8")
+        note = f"; {conflicts} values differed between records of the same owner (first kept)" if conflicts else ""
+        print(f"✓ {len(owners)} owners → {path}{note}")
 
     def _build_field_config(self, records: list[dict], classifier: ClaimClassifier) -> dict:
         all_keys: set[str] = set()
