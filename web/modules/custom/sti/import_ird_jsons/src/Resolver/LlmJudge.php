@@ -8,7 +8,11 @@ use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;
 
 /**
- * Asks a local Ollama model about organisation names. Temperature 0, answers constrained by JSON schemas.
+ * Asks a model about organisation names. Temperature 0, answers constrained by JSON schemas.
+ *
+ * A base URL without a path ("http://ollama:11434") is Ollama's own API. A base URL with a path is an
+ * OpenAI-compatible API, e.g. Gemini's "https://generativelanguage.googleapis.com/v1beta/openai", called with the
+ * API key as a bearer token.
  *
  * Two questions:
  *   otherNames()  which names it knows the organisation by (English, original language, acronym, former names),
@@ -26,6 +30,7 @@ final class LlmJudge {
     private readonly string $kind = 'organisation',
     private readonly int $timeout = 120,
     private readonly ?bool $think = NULL,
+    private readonly ?string $apiKey = NULL,
   ) {}
 
   /**
@@ -100,18 +105,40 @@ final class LlmJudge {
    *   When the server cannot be reached or does not answer with the requested JSON.
    */
   private function ask(string $prompt, array $schema): array {
+    $base = rtrim($this->baseUrl, '/');
+    $messages = [['role' => 'user', 'content' => $prompt]];
+    $openai = trim((string) parse_url($base, PHP_URL_PATH), '/') !== '';
+    if ($openai && !$this->apiKey) {
+      throw new \RuntimeException("No API key for {$this->model} at {$this->baseUrl}.");
+    }
     try {
-      $response = $this->http->request('POST', rtrim($this->baseUrl, '/') . '/api/chat', [
-        'json' => [
-          'model' => $this->model,
-          'messages' => [['role' => 'user', 'content' => $prompt]],
-          'format' => $schema,
-          'stream' => FALSE,
-          'options' => ['temperature' => 0],
-        ] + ($this->think === NULL ? [] : ['think' => $this->think]),
-        'timeout' => $this->timeout,
-      ]);
-      $answer = json_decode((string) json_decode((string) $response->getBody(), TRUE)['message']['content'], TRUE);
+      if ($openai) {
+        $response = $this->http->request('POST', "$base/chat/completions", [
+          'headers' => ['Authorization' => 'Bearer ' . $this->apiKey],
+          'json' => [
+            'model' => $this->model,
+            'messages' => $messages,
+            'temperature' => 0,
+            'response_format' => ['type' => 'json_schema', 'json_schema' => ['name' => 'answer', 'schema' => $schema]],
+          ] + ($this->think === FALSE ? ['reasoning_effort' => 'none'] : []),
+          'timeout' => $this->timeout,
+        ]);
+        $content = json_decode((string) $response->getBody(), TRUE)['choices'][0]['message']['content'];
+      }
+      else {
+        $response = $this->http->request('POST', "$base/api/chat", [
+          'json' => [
+            'model' => $this->model,
+            'messages' => $messages,
+            'format' => $schema,
+            'stream' => FALSE,
+            'options' => ['temperature' => 0],
+          ] + ($this->think === NULL ? [] : ['think' => $this->think]),
+          'timeout' => $this->timeout,
+        ]);
+        $content = json_decode((string) $response->getBody(), TRUE)['message']['content'];
+      }
+      $answer = json_decode((string) $content, TRUE);
     }
     catch (GuzzleException | \TypeError $e) {
       throw new \RuntimeException("LLM call to {$this->model} at {$this->baseUrl} failed: " . $e->getMessage(), 0, $e);

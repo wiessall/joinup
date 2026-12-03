@@ -16,6 +16,7 @@ use Drupal\node\Entity\NodeType;
 use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
+use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Group;
@@ -183,6 +184,25 @@ final class EntityFuzzyLookupTest extends KernelTestBase {
     $this->org('World Food Programme');
     $this->mockLlm(['{"names":["World Food Programme"]}', '{"id":"none"}']);
     $this->assertNull($this->resolve('Biochar', ['llm_model' => 'test', 'llm_url' => 'http://llm']));
+  }
+
+  /**
+   * An OpenAI-compatible API (a base URL with a path, e.g. Gemini's) is asked in its own format, with the key.
+   */
+  public function testOpenAiCompatibleApi(): void {
+    $this->org('Department of Agriculture (Thailand)');
+    $philippines = $this->org('Department of Agriculture (Philippines)');
+    $history = [];
+    $answer = fn(string $content) => new Response(200, [], json_encode(['choices' => [['message' => ['content' => $content]]]]));
+    $stack = HandlerStack::create(new MockHandler([$answer('{"names":[]}'), $answer('{"id":"' . $philippines . '"}')]));
+    $stack->push(Middleware::history($history));
+    $this->container->set('http_client', new Client(['handler' => $stack]));
+    putenv('TEST_LLM_KEY=secret');
+
+    $this->assertSame($philippines, $this->resolve('Department of Agriculture',
+      ['llm_model' => 'test', 'llm_url' => 'https://llm/v1beta/openai', 'llm_key_env' => 'TEST_LLM_KEY']));
+    $this->assertSame('https://llm/v1beta/openai/chat/completions', (string) $history[0]['request']->getUri());
+    $this->assertSame('Bearer secret', $history[0]['request']->getHeaderLine('Authorization'));
   }
 
   /**

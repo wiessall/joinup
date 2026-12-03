@@ -46,8 +46,10 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  *   llm_model: 'qwen2.5:7b'               # optional: every name not matched exactly goes to Ollama, which gives
  *                                         # other names (English, own language, acronym, former) to look up and
  *                                         # then chooses among the candidates found, or none
- *   llm_url: 'http://ollama:11434'
- *   llm_think: false      # optional: Ollama's think setting; false makes thinking models (qwen3) answer directly
+ *   llm_url: 'http://ollama:11434'      # or an OpenAI-compatible API, e.g. Gemini:
+ *                                       # 'https://generativelanguage.googleapis.com/v1beta/openai'
+ *   llm_key_env: GEMINI_API_KEY         # environment variable with that API's key (set it in the web container)
+ *   llm_think: false      # optional: false makes thinking models (qwen3, gemini-2.5) answer directly
  *   llm_timeout: 120      # seconds per call
  *   on_miss: null         # or 'generate': create an entity with this name (and default_values)
  *   default_values:
@@ -90,6 +92,7 @@ final class EntityFuzzyLookup extends ProcessPluginBase implements ContainerFact
       'llm_model' => NULL,
       'llm_url' => 'http://ollama:11434',
       'llm_think' => NULL,
+      'llm_key_env' => 'GEMINI_API_KEY',
       'llm_timeout' => 120,
       'on_miss' => NULL,
       'default_values' => [],
@@ -167,7 +170,9 @@ final class EntityFuzzyLookup extends ProcessPluginBase implements ContainerFact
     if ($this->configuration['llm_model'] && $stored === NULL) {
       $judge = new LlmJudge($this->http, $this->configuration['llm_url'], $this->configuration['llm_model'],
         $this->configuration['kind'] ?? ($this->hasCodes ? 'country' : 'organisation'),
-        (int) $this->configuration['llm_timeout'], $this->configuration['llm_think']);
+        (int) $this->configuration['llm_timeout'], $this->configuration['llm_think'],
+        // Process plugins have no injection point for environment variables.
+        getenv($this->configuration['llm_key_env']) ?: NULL);
       $started = microtime(TRUE);
       $took = fn() => sprintf('LLM %.1fs', microtime(TRUE) - $started);
       try {
