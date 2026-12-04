@@ -1,0 +1,14 @@
+services:
+  atio_facets.converter:
+    class: Drupal\atio_facets\RegisterConverter
+  Drupal\atio_facets\RegisterConverter: '@atio_facets.converter'
+
+  atio_facets.release_store:
+    class: Drupal\atio_facets\ReleaseStore
+    arguments: ['@file_system', '@state', '@datetime.time', '@current_user']
+  Drupal\atio_facets\ReleaseStore: '@atio_facets.release_store'
+
+  atio_facets.importer:
+    class: Drupal\atio_facets\FacetImporter
+    arguments: ['@atio_facets.converter', '@atio_facets.release_store', '@plugin.manager.migration']
+  Drupal\atio_facets\FacetImporter: '@atio_facets.importer'

@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_notation
+    - taxonomy.vocabulary.atio_facet_use_case
+  enforced:
+    module:
+      - atio_facets
+id: taxonomy_term.atio_facet_use_case.atio_notation
+field_name: atio_notation
+entity_type: taxonomy_term
+bundle: atio_facet_use_case
+label: 'Notation'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

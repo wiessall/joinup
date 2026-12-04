@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+name: 'ATIO facet: Form-Type'
+vid: atio_facet_form_type
+description: 'What kind of thing the innovation is. Imported from ATIO’s vocabulary register; do not edit terms by hand.'
+weight: 0
+new_revision: false

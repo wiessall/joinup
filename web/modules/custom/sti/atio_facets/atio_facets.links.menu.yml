@@ -1,0 +1,5 @@
+atio_facets.upload:
+  title: 'ATIO facet vocabularies'
+  description: 'Upload and import a release of the vocabulary register.'
+  route_name: atio_facets.upload
+  parent: system.admin_content

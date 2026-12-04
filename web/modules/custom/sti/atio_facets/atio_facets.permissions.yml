@@ -1,0 +1,4 @@
+administer atio facets:
+  title: 'Upload and import ATIO facet vocabularies'
+  description: 'Upload a release of the vocabulary register, check it and replace the terms of the six facet vocabularies.'
+  restrict access: true

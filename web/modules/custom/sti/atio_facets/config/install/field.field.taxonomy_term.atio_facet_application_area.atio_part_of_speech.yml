@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_part_of_speech
+    - taxonomy.vocabulary.atio_facet_application_area
+  enforced:
+    module:
+      - atio_facets
+id: taxonomy_term.atio_facet_application_area.atio_part_of_speech
+field_name: atio_part_of_speech
+entity_type: taxonomy_term
+bundle: atio_facet_application_area
+label: 'Part of speech'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

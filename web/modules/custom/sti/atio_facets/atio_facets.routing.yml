@@ -1,0 +1,18 @@
+# Upload of a release, for ATIO's curators.
+atio_facets.upload:
+  path: '/admin/content/atio-facets'
+  defaults:
+    _form: '\Drupal\atio_facets\Form\ReleaseUploadForm'
+    _title: 'ATIO facet vocabularies'
+  requirements:
+    _permission: 'administer atio facets'
+
+# Read-only overview of the vocabularies. The path is an assumption until the
+# place of the taxonomy dashboard in the ATIO space is decided.
+atio_facets.overview:
+  path: '/atiokb/taxonomy'
+  defaults:
+    _controller: '\Drupal\atio_facets\Controller\OverviewController::overview'
+    _title: 'ATIO taxonomy'
+  requirements:
+    _permission: 'access content'
