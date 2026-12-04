@@ -1,0 +1,15 @@
+/*
+ * ATIO family browser: the host element on the portal page.
+ *
+ * The theme limits page content to the Bootstrap container; the browser needs
+ * the whole window width (three columns), so its host breaks out of the
+ * container. Everything inside the host is styled by css/browser.css, which is
+ * loaded in the host's shadow root.
+ */
+.atio-family-browser {
+  display: block;
+  width: 100vw;
+  max-width: 100vw;
+  margin-left: calc(50% - 50vw);
+  min-height: 60vh;
+}

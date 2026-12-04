@@ -1,0 +1,21 @@
+<?php
+
+/**
+ * @file
+ * ATIO family browser: uninstall.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_uninstall().
+ *
+ * Removes the release list and the stored data files.
+ */
+function atio_family_browser_uninstall(): void {
+  \Drupal::state()->deleteMultiple([
+    'atio_family_browser.releases',
+    'atio_family_browser.active',
+  ]);
+  \Drupal::service('file_system')->deleteRecursive('public://atio_family_browser');
+}

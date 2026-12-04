@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * ATIO family browser: theme hooks.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_theme().
+ */
+function atio_family_browser_theme($existing, $type, $theme, $path): array {
+  return [
+    'atio_family_browser' => [
+      'variables' => ['release' => NULL],
+    ],
+    'atio_family_browser_release_upload' => [
+      'variables' => ['active' => NULL],
+    ],
+  ];
+}

@@ -1,0 +1,6 @@
+atio_family_browser.releases:
+  title: 'ATIO family browser releases'
+  description: 'Publish a new release of the innovation families registry.'
+  route_name: atio_family_browser.releases
+  parent: system.admin_content
+  weight: 20

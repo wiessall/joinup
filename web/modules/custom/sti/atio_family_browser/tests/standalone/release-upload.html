@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ATIO family browser: release upload (standalone test page)</title>
+<!-- Development and test page: the upload form of the admin page without Drupal.
+     The API URLs below do not exist; a browser test intercepts them. Markup copied
+     from templates/atio-family-browser-release-upload.html.twig. -->
+<link rel="stylesheet" href="../../css/release-admin.css">
+<style>body{font-family:system-ui,sans-serif;margin:24px}</style>
+</head>
+<body>
+<div class="afb-upload" data-atio-release-upload>
+  <h2>Upload a new release</h2>
+  <ol class="afb-upload__steps">
+    <li>
+      <strong>Choose the CSV files of the release.</strong>
+      Select all files of the release folder at once (or drop the folder here). Needed: the six taxonomy_*.csv files and innovation_families.csv. If the folder has them, also innovation_facet_assignments.csv (member lists), vocabulary_register*.csv (sources of definitions) and releases.csv (release number and date). All files must come from the same release.
+      <div class="afb-upload__drop" data-afb-drop>
+        <input type="file" id="afb-files" multiple accept=".csv,text/csv">
+        <label for="afb-files">CSV files of the release</label>
+      </div>
+      <ul class="afb-upload__files" data-afb-filelist></ul>
+    </li>
+    <li>
+      <strong>Name the release.</strong>
+      <div class="afb-upload__fields">
+        <label>Release number <input type="text" id="afb-version" size="10" maxlength="60" placeholder="1.1"></label>
+        <label>Release date <input type="date" id="afb-date"></label>
+        <label class="afb-upload__note">Note (optional) <input type="text" id="afb-note" maxlength="500"></label>
+      </div>
+    </li>
+    <li>
+      <strong>Check.</strong>
+      <button type="button" class="button" id="afb-check" disabled>Check the files</button>
+      <div class="afb-upload__report" data-afb-report aria-live="polite"></div>
+    </li>
+    <li>
+      <strong>Upload.</strong>
+      The release is stored but not shown to visitors until you publish it.
+      <div>
+        <button type="button" class="button button--primary" id="afb-upload" disabled>Upload the release</button>
+        <span class="afb-upload__progress" data-afb-progress aria-live="polite"></span>
+      </div>
+    </li>
+  </ol>
+</div>
+<script src="../../js/release-converter.js"></script>
+<script src="../../js/release-admin.js"></script>
+<script>
+  AtioReleaseAdmin.init(document.querySelector('[data-atio-release-upload]'), {
+    beginUrl: '/api/begin', fileUrl: '/api/RELEASE/file/name', finishUrl: '/api/RELEASE/finish',
+    publishUrl: '/publish/RELEASE', tokenUrl: '/session/token',
+    activeDataUrl: new URLSearchParams(location.search).get('active') || ''
+  });
+</script>
+</body>
+</html>

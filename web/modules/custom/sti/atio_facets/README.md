@@ -26,6 +26,11 @@ what is uploaded; nothing has to be converted by hand.
 3. If the file has no errors, press **Import release …**. Every term is saved
    again, so changes reach existing terms.
 
+The same import runs when a release is published in the family browser
+(module `atio_family_browser`), provided the release was uploaded with its
+vocabulary register. That is the usual way: one upload for the whole release.
+This page is for updating the vocabularies alone.
+
 From the command line (paths are relative to `web/`):
 
     drush atio-facets:check  modules/custom/sti/atio_facets/data/vocabulary_register_v1.0.csv

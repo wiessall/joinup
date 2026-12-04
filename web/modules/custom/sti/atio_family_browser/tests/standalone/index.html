@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ATIO family browser (standalone test page)</title>
+<!-- Development and test page: the same markup, styles and scripts as the portal page,
+     without Drupal. Serve the module folder over HTTP and open
+     tests/standalone/index.html?data=<folder with the five JSON files>. -->
+<style>body{margin:0;font-family:'Open Sans',system-ui,sans-serif}</style>
+</head>
+<body>
+<div class="atio-family-browser" data-atio-family-browser>
+  <template>
+<header class="top">
+  <div class="in gut">
+    <h1 id="h1">Innovation families</h1>
+    <p id="lede"></p>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="in gut">
+    <div class="tabs" role="tablist" aria-label="View">
+      <button id="tab-list" role="tab" aria-selected="true">Registry</button>
+      <button id="tab-explore" role="tab" aria-selected="false">Explore a topic</button>
+      <button id="tab-map" role="tab" aria-selected="false">Map</button>
+    </div>
+    <div class="search">
+      <input id="q" type="search" autocomplete="off" placeholder="Search family names, facet values, notations…" aria-label="Search families">
+      <span id="mapsearch" class="mapsearch" hidden aria-live="polite"></span>
+    </div>
+    <div id="linstrip" class="linstrip" hidden aria-label="Matched lineages"></div>
+    <div class="ctl"><label for="maxf">Granularity</label>
+      <input id="maxf" type="range" min="1" max="4" step="1" value="4">
+      <span id="maxfl">up to 4 facets</span>
+    </div>
+    <div class="ctl"><label>Status</label>
+      <div class="tog" id="sttog">
+        <button data-st="strongly attested" aria-pressed="true">Strongly attested</button>
+        <button data-st="attested" aria-pressed="true">Attested</button>
+        <button data-st="thinly attested" aria-pressed="true">Thinly attested</button>
+        <button data-st="externally attested" aria-pressed="true">Externally attested</button>
+        <button data-st="internally attested" aria-pressed="true">Internally attested</button>
+        <button data-st="empty" aria-pressed="true">No KB content</button>
+      </div>
+    </div>
+    <div class="ctl"><label for="sort">Sort</label>
+      <select id="sort">
+        <option value="n">Members, most first</option>
+        <option value="nf">Fewest facets first</option>
+        <option value="az">Name A–Z</option>
+        <option value="k">Notation</option>
+      </select>
+    </div>
+  </div>
+</div>
+
+<main class="gut">
+  <aside class="panel" id="rail">
+    <h2>Filter by facet value</h2>
+    <div id="dims"></div>
+  </aside>
+
+  <section>
+    <div class="chips" id="chips"></div>
+    <div class="lsthead"><span class="n" id="count">…</span><span class="s" id="countsub"></span></div>
+    <div class="noterm" id="noterm" hidden aria-live="polite"></div>
+    <div class="panel" id="list"><div class="loading">Loading the registry…</div></div>
+  </section>
+
+  <aside class="panel" id="detail"><div class="loading">Select a family</div></aside>
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="Details">
+    <div class="mbox"><button class="mclose" id="mclose" aria-label="Close">×</button>
+      <div id="modalbody"></div></div></div>
+</main>
+
+<div id="mapwrap" class="gut" hidden>
+  <aside class="panel mapside" id="mapctl">
+    <h3>How detailed?</h3>
+    <p style="font-size:11.5px;color:var(--muted);margin:0 0 5px;line-height:1.45">Hides neighbours
+      that combine more aspects than this, to thin a crowded map. The centred family is always
+      shown, and so are neighbours at its own level — otherwise centring on a detailed family
+      would empty the map. Shared with the Explore tab.</p>
+    <input type="range" id="map-gran" min="1" max="5" step="1" value="5" class="granrange"
+           aria-label="How many aspects a neighbouring family may combine">
+    <div class="granlab" id="map-granlab"></div>
+    <h3>Exploration trail</h3>
+    <ul class="trail" id="trail"></ul>
+    <h3>Facets — relations, and the vocabulary</h3>
+    <p style="font-size:11.5px;color:var(--muted);margin:0 0 7px;line-height:1.4">Click a facet to show or hide the relations drawn along it. ☰ opens its whole taxonomy as a tree.</p>
+    <div class="dimtog" id="dimtog"></div>
+    <h3>Reading the map</h3>
+    <div class="maplegend">
+      <span><svg width="26" height="12" aria-hidden="true"><circle cx="8" cy="6" r="5" fill="#cfe2f2" stroke="#116bac" stroke-width="2"></circle></svg>Strongly attested, area shows members</span>
+      <span><svg width="26" height="12" aria-hidden="true"><circle cx="8" cy="6" r="5" fill="#fdf0e2" stroke="#e07614" stroke-width="2" stroke-dasharray="3 2"></circle></svg>Attested</span>
+      <span><svg width="26" height="12" aria-hidden="true"><circle cx="8" cy="6" r="5" fill="none" stroke="#8a7b9a" stroke-width="1.5" stroke-dasharray="2 2"></circle></svg>Thinly attested</span>
+      <span><svg width="26" height="12" aria-hidden="true"><circle cx="8" cy="6" r="5" fill="none" stroke="#8a7b9a" stroke-width="1.5" stroke-dasharray="1 3"></circle></svg>Externally or internally attested, below the minimum</span>
+      <span><svg width="26" height="12" aria-hidden="true"><line x1="1" y1="6" x2="25" y2="6" stroke="#116bac" stroke-width="2"></line></svg>Adds a facet in that one</span>
+      <span><svg width="26" height="12" aria-hidden="true"><line x1="1" y1="6" x2="25" y2="6" stroke="#116bac" stroke-width="2.6" stroke-dasharray="1 4" stroke-linecap="round"></line></svg>Narrower term, same facet</span>
+      <span><svg width="26" height="12" aria-hidden="true"><line x1="1" y1="6" x2="25" y2="6" stroke="#116bac" stroke-width="5"></line><line x1="1" y1="6" x2="25" y2="6" stroke="#fff" stroke-width="1.3"></line></svg>Second value, same facet (combined)</span>
+    </div>
+  </aside>
+  <section class="panel" id="mapstage">
+    <div class="top"><span id="maptitle">Pick a family to centre the map</span><span style="margin-left:auto" id="mapcounts"></span></div>
+    <svg id="graph" viewBox="0 0 1000 700" role="img" aria-label="Neighbourhood of the family in focus"></svg>
+  </section>
+  <aside class="panel" id="mapdet"><div class="loading">Click a node to see the family</div></aside>
+</div>
+
+<!-- The plain-language view. The Map above answers "what sits next to this family"; this answers
+     "show me everything about X", which is the question nearly everyone actually arrives with. It
+     names the facets by the question they answer rather than by their technical name, and it starts
+     from ONE facet - the one the searched word belongs to most naturally - instead of asking the
+     reader to understand six at once. -->
+<div id="expwrap" class="gut" hidden>
+  <aside class="panel mapside" id="expctl">
+    <h3 id="exp-asname">Where this word is used</h3>
+    <p class="hint">Your word can appear in more than one part of the description. Pick which one to
+      organise the tree by.</p>
+    <div class="dimtog" id="exp-as"></div>
+    <h3>Show everything together</h3>
+    <p class="hint">One tree per part of the description, rather than just the one above. This is the
+      whole of the registry that touches your word.</p>
+    <div class="dimtog"><button id="exp-all" aria-pressed="false">Everything about this word</button></div>
+    <h3>Group the families by</h3>
+    <p class="hint">Adds a second level inside the tree, so you can see the same families cut
+      another way.</p>
+    <div class="dimtog" id="exp-also"></div>
+    <h3>How detailed?</h3>
+    <p class="hint">A family can describe an innovation in as few as one aspect or as many as five.
+      Drag left for the broad shape of the landscape, right for the specific cases.</p>
+    <input type="range" id="exp-gran" min="1" max="5" step="1" value="5" class="granrange"
+           aria-label="How many aspects a family may combine">
+    <div class="granlab" id="exp-granlab"></div>
+  </aside>
+  <section class="panel" id="expstage">
+    <div class="top"><span id="exptitle">Type a word above — try <code>livestock</code></span>
+      <span style="margin-left:auto" id="expcounts"></span></div>
+    <div id="exptree" class="exptree"><div class="loading">Nothing searched yet</div></div>
+  </section>
+  <aside class="panel" id="expdet"><div class="loading">Click a family to see it</div></aside>
+</div>
+
+<section class="ref gut">
+  <h2>The six facets and where their terms come from</h2>
+  <p>Every facet value in this registry belongs to one of six facets, each answering a different question about an innovation. Three vocabularies are governed by other teams and the build reads a versioned clone of each — which from version H.4 may differ from its source in structure as well as in extent, every difference declared in <code>use_case_clone_edits.csv</code>; two were created for this scheme; one is an external classification.</p>
+  <div class="wrapx"><table class="reftbl" id="reftbl"></table></div>
+  <p style="margin-top:12px">Source files ship with the release as <code>taxonomy_1_form_type.csv</code> … <code>taxonomy_5_output_property.csv</code>, one row per term with its notation, definition, synonyms, broader terms and recognition pattern. The commodity facet is <a href="https://unstats.un.org/unsd/classifications/Econ/cpc" target="_blank" rel="noopener">CPC 2.1</a>, sections 0 and 21–24.</p>
+</section>
+  </template>
+</div>
+<script src="../../js/browser-app.js"></script>
+<script src="../../js/browser.js"></script>
+<script>
+  var params = new URLSearchParams(location.search);
+  AtioFamilyBrowser.mount(document.querySelector('[data-atio-family-browser]'), {
+    dataUrl: params.get('data') || 'data',
+    cssUrl: '../../css/browser.css'
+  }).then(function (app) { window.afbApp = app; });
+</script>
+</body>
+</html>

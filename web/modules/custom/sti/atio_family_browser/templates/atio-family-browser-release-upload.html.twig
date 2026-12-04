@@ -1,0 +1,48 @@
+{#
+/**
+ * @file
+ * Upload form for a new release of the family browser.
+ *
+ * Driven by js/release-admin.js: the chosen CSV files are converted and
+ * checked in the browser, the summary is shown, and only then can the release
+ * be uploaded. Nothing is published from this form.
+ *
+ * Available variables:
+ * - active: label and date of the published release, or null.
+ */
+#}
+<div class="afb-upload" data-atio-release-upload>
+  <h2>{{ 'Upload a new release'|t }}</h2>
+  <ol class="afb-upload__steps">
+    <li>
+      <strong>{{ 'Choose the CSV files of the release.'|t }}</strong>
+      {{ 'Select all files of the release folder at once (or drop the folder here). Needed: the six taxonomy_*.csv files and innovation_families.csv. If the folder has them, also innovation_facet_assignments.csv (member lists), vocabulary_register*.csv (sources of definitions) and releases.csv (release number and date). All files must come from the same release.'|t }}
+      <div class="afb-upload__drop" data-afb-drop>
+        <input type="file" id="afb-files" multiple accept=".csv,text/csv">
+        <label for="afb-files">{{ 'CSV files of the release'|t }}</label>
+      </div>
+      <ul class="afb-upload__files" data-afb-filelist></ul>
+    </li>
+    <li>
+      <strong>{{ 'Name the release.'|t }}</strong>
+      <div class="afb-upload__fields">
+        <label>{{ 'Release number'|t }} <input type="text" id="afb-version" size="10" maxlength="60" placeholder="1.1"></label>
+        <label>{{ 'Release date'|t }} <input type="date" id="afb-date"></label>
+        <label class="afb-upload__note">{{ 'Note (optional)'|t }} <input type="text" id="afb-note" maxlength="500"></label>
+      </div>
+    </li>
+    <li>
+      <strong>{{ 'Check.'|t }}</strong>
+      <button type="button" class="button" id="afb-check" disabled>{{ 'Check the files'|t }}</button>
+      <div class="afb-upload__report" data-afb-report aria-live="polite"></div>
+    </li>
+    <li>
+      <strong>{{ 'Upload.'|t }}</strong>
+      {{ 'The release is stored but not shown to visitors until you publish it.'|t }}
+      <div>
+        <button type="button" class="button button--primary" id="afb-upload" disabled>{{ 'Upload the release'|t }}</button>
+        <span class="afb-upload__progress" data-afb-progress aria-live="polite"></span>
+      </div>
+    </li>
+  </ol>
+</div>

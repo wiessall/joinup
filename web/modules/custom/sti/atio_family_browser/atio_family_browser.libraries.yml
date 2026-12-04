@@ -1,0 +1,24 @@
+# The browser page. css/browser.css is NOT listed here: js/browser.js loads it
+# inside the browser's shadow root, so it never touches the portal theme.
+browser:
+  css:
+    component:
+      css/host.css: {}
+  js:
+    js/browser-app.js: {}
+    js/browser.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+
+# The release upload page.
+release_admin:
+  css:
+    component:
+      css/release-admin.css: {}
+  js:
+    js/release-converter.js: {}
+    js/release-admin.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
