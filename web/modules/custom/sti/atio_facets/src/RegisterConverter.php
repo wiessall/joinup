@@ -233,7 +233,9 @@ final class RegisterConverter {
       'release' => $release,
       'agrovoc_uri' => $uri !== '' ? $uri : NULL,
       'retired' => $retired,
-      'published' => $retired ? 0 : 1,
+      // A retired term stays visible, marked as retired, so that old links
+      // and assignments still lead somewhere.
+      'published' => 1,
       'records_in_kb' => is_numeric($row['records_in_kb'] ?? NULL) ? (int) $row['records_in_kb'] : NULL,
       'families_headed' => is_numeric($row['families_headed'] ?? NULL) ? (int) $row['families_headed'] : NULL,
     ];

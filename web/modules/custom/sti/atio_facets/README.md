@@ -60,8 +60,9 @@ import after the module is enabled.
   read `current/<vocabulary>.json`, the same mechanism as the other
   vocabularies of the portal. The notation is the source id, so a term keeps its
   term id across releases. `FacetImporter` runs them with update.
-- A retired term is imported unpublished with `atio_retired` set; it is not
-  deleted, so references to it stay valid.
+- A retired term stays published with `atio_retired` set and is shown with a
+  "Retired" badge; it is not deleted, so links and references to it stay
+  valid. Listings that offer terms for selection must filter on the flag.
 - A label longer than 255 characters is shortened in the term name; the full
   label is in `atio_label_full`.
 
@@ -70,6 +71,14 @@ Fields on the terms: `atio_notation`, `atio_label_full`, `atio_definition`,
 `atio_part_of_speech`, `atio_source_status`, `atio_family_plural`,
 `atio_release`, `atio_agrovoc_uri`, `atio_retired`, `atio_records_in_kb`,
 `atio_families_headed`.
+
+## The term page
+
+The default display of a term shows the notation, a "Retired" badge, its place
+in the facet (facet, broader terms, narrower terms), the definition, synonyms,
+former labels, other broader terms as links, the AGROVOC concept and the
+release. The place in the facet and the other broader terms are pseudo-fields
+of `TermDisplayHooks`; all of it can be rearranged in Manage display.
 
 ## Assumptions to revisit
 
@@ -83,8 +92,10 @@ Fields on the terms: `atio_notation`, `atio_label_full`, `atio_definition`,
 
 ## Not done yet
 
-- No form or view display for the term fields; terms are meant to be imported,
-  not edited.
+- No form display for the term fields; terms are meant to be imported, not
+  edited.
+- The two counts of the register (records in the knowledge base, families
+  headed) are stored but not shown, until the portal counts its own records.
 - No `rdf_sync` mapping on the vocabularies, so the terms are not published to
   the graph.
 - The families of the registry and their link to innovation records.

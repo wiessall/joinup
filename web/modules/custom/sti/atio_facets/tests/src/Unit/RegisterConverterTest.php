@@ -77,7 +77,7 @@ final class RegisterConverterTest extends UnitTestCase {
     $this->assertSame(10, $forms[0]['records_in_kb']);
     $this->assertSame('9.9', $forms[0]['release']);
     $this->assertTrue($forms[2]['retired']);
-    $this->assertSame(0, $forms[2]['published'], 'A retired term is imported unpublished.');
+    $this->assertSame(1, $forms[2]['published'], 'A retired term stays published and carries the flag.');
 
     $methods = $result['vocabularies']['atio_facet_method']['terms'];
     $this->assertSame(['M1', 'M1.4'], $methods[2]['other_broader'], 'Other broader notations are separated by a bar.');

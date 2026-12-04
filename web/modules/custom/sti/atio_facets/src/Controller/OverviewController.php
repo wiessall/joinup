@@ -43,24 +43,24 @@ final class OverviewController extends ControllerBase {
     $storage = $this->entityTypeManager()->getStorage('taxonomy_term');
     $rows = [];
     foreach (RegisterConverter::FACETS as $facet => [$vid]) {
-      $count = static fn(bool $published): int => (int) $storage->getQuery()
+      $count = static fn(bool $retired): int => (int) $storage->getQuery()
         ->accessCheck(FALSE)
         ->condition('vid', $vid)
-        ->condition('status', (int) $published)
+        ->condition('atio_retired', (int) $retired)
         ->count()
         ->execute();
       $top = [];
       $ids = $storage->getQuery()
         ->accessCheck(TRUE)
         ->condition('vid', $vid)
-        ->condition('status', 1)
+        ->condition('atio_retired', 0)
         ->condition('parent', 0)
         ->sort('weight')
         ->execute();
       foreach ($storage->loadMultiple($ids) as $term) {
         $top[] = $term->label();
       }
-      $rows[] = [$facet, $count(TRUE), $count(FALSE), implode(', ', $top)];
+      $rows[] = [$facet, $count(FALSE), $count(TRUE), implode(', ', $top)];
     }
     $current = $this->store->current();
     return [
