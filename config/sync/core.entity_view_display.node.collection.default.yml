@@ -749,6 +749,7 @@ hidden:
   contact: true
   description: true
   featured: true
+  field_licence: true
   field_mappings: true
   field_state: true
   field_topic: true
