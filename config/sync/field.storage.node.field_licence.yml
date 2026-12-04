@@ -1,17 +1,16 @@
-uuid: c194c65b-7426-40f6-9f22-2aa47a2561d4
+uuid: 21abe1d2-d24e-4abc-80c5-7c2a6d139381
 langcode: en
 status: true
 dependencies:
   module:
     - node
-_core:
-  default_config_hash: fTF5s1RO5icfGMnzXESbJGqprhRaytI4BJS-B3Agq8g
+    - taxonomy
 id: node.field_licence
 field_name: field_licence
 entity_type: node
 type: entity_reference
 settings:
-  target_type: node
+  target_type: taxonomy_term
 module: core
 locked: false
 cardinality: 1

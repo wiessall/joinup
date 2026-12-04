@@ -10,7 +10,6 @@ dependencies:
     - filter.format.eira_format
     - filter.format.full_html
     - filter.format.glossary_html
-    - filter.format.licence
     - filter.format.markdown
     - filter.format.minimal
     - filter.format.oauth_client_minimal
@@ -38,7 +37,6 @@ dependencies:
     - node.type.document
     - node.type.event
     - node.type.glossary
-    - node.type.licence
     - node.type.news
     - node.type.owner
     - node.type.release
@@ -64,7 +62,6 @@ dependencies:
     - joinup_community_content
     - joinup_group
     - joinup_group_content_management
-    - joinup_licence
     - joinup_solution
     - joinup_webform
     - media
@@ -89,7 +86,6 @@ permissions:
   - 'access administration pages'
   - 'access any webform configuration'
   - 'access comments'
-  - 'access compatibility document overview'
   - 'access contact form messages'
   - 'access content'
   - 'access content moderation overview'
@@ -106,7 +102,6 @@ permissions:
   - 'access webform submission user'
   - 'administer collection ownership'
   - 'administer comments'
-  - 'administer compatibility document types'
   - 'administer content translation'
   - 'administer content types'
   - 'administer entity legal'
@@ -146,7 +141,6 @@ permissions:
   - 'create file media'
   - 'create glossary content'
   - 'create image media'
-  - 'create licence content'
   - 'create local_video media'
   - 'create media'
   - 'create news content'
@@ -176,7 +170,6 @@ permissions:
   - 'delete any file media revisions'
   - 'delete any image media'
   - 'delete any image media revisions'
-  - 'delete any licence content'
   - 'delete any local_video media'
   - 'delete any local_video media revisions'
   - 'delete any media'
@@ -201,7 +194,6 @@ permissions:
   - 'delete event revisions'
   - 'delete glossary revisions'
   - 'delete homepage_topics entityqueue'
-  - 'delete licence revisions'
   - 'delete media'
   - 'delete news revisions'
   - 'delete orphan revisions'
@@ -222,7 +214,6 @@ permissions:
   - 'delete own file media'
   - 'delete own glossary content'
   - 'delete own image media'
-  - 'delete own licence content'
   - 'delete own local_video media'
   - 'delete own news content'
   - 'delete own news_logo media'
@@ -250,7 +241,6 @@ permissions:
   - 'edit any file media'
   - 'edit any glossary content'
   - 'edit any image media'
-  - 'edit any licence content'
   - 'edit any local_video media'
   - 'edit any news content'
   - 'edit any news_logo media'
@@ -275,7 +265,6 @@ permissions:
   - 'edit own file media'
   - 'edit own glossary content'
   - 'edit own image media'
-  - 'edit own licence content'
   - 'edit own local_video media'
   - 'edit own news content'
   - 'edit own news_logo media'
@@ -305,18 +294,6 @@ permissions:
   - 'perform announcement workflow send transition on own entity'
   - 'perform announcement workflow undo transition on any entity'
   - 'perform announcement workflow undo transition on own entity'
-  - 'perform assessment_workflow workflow publish_from_draft transition on any entity'
-  - 'perform assessment_workflow workflow publish_from_draft transition on own entity'
-  - 'perform assessment_workflow workflow publish_from_review transition on any entity'
-  - 'perform assessment_workflow workflow publish_from_review transition on own entity'
-  - 'perform assessment_workflow workflow require_updates transition on any entity'
-  - 'perform assessment_workflow workflow require_updates transition on own entity'
-  - 'perform assessment_workflow workflow save_as_draft transition on any entity'
-  - 'perform assessment_workflow workflow save_as_draft transition on own entity'
-  - 'perform assessment_workflow workflow submit_for_review transition on any entity'
-  - 'perform assessment_workflow workflow submit_for_review transition on own entity'
-  - 'perform assessment_workflow workflow update_published transition on any entity'
-  - 'perform assessment_workflow workflow update_published transition on own entity'
   - 'perform collection_workflow workflow archive transition on any entity'
   - 'perform collection_workflow workflow archive transition on own entity'
   - 'perform collection_workflow workflow draft transition on any entity'
@@ -472,7 +449,6 @@ permissions:
   - 'revert document revisions'
   - 'revert event revisions'
   - 'revert glossary revisions'
-  - 'revert licence revisions'
   - 'revert news revisions'
   - 'revert owner revisions'
   - 'revert solution revisions'
@@ -489,7 +465,6 @@ permissions:
   - 'set document published on date'
   - 'set event published on date'
   - 'set glossary published on date'
-  - 'set licence published on date'
   - 'set news published on date'
   - 'set owner published on date'
   - 'set release published on date'
@@ -514,7 +489,6 @@ permissions:
   - 'use text format eira_format'
   - 'use text format full_html'
   - 'use text format glossary_html'
-  - 'use text format licence'
   - 'use text format markdown'
   - 'use text format minimal'
   - 'use text format oauth_client_minimal'
@@ -549,7 +523,6 @@ permissions:
   - 'view any unpublished document content'
   - 'view any unpublished event content'
   - 'view any unpublished glossary content'
-  - 'view any unpublished licence content'
   - 'view any unpublished news content'
   - 'view any unpublished owner content'
   - 'view any unpublished release content'
@@ -560,7 +533,6 @@ permissions:
   - 'view atio_innovation revisions'
   - 'view collection published on date'
   - 'view collection revisions'
-  - 'view compatibility documents'
   - 'view contact_information published on date'
   - 'view contact_information revisions'
   - 'view custom_page published on date'
@@ -574,9 +546,6 @@ permissions:
   - 'view event revisions'
   - 'view glossary published on date'
   - 'view glossary revisions'
-  - 'view licence overview page'
-  - 'view licence published on date'
-  - 'view licence revisions'
   - 'view media'
   - 'view news published on date'
   - 'view news revisions'

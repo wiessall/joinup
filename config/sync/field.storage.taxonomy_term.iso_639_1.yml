@@ -1,0 +1,24 @@
+uuid: 5f928988-a56d-4263-8a64-9d2753bed5ec
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+  enforced:
+    module:
+      - sti_reference
+id: taxonomy_term.iso_639_1
+field_name: iso_639_1
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 3
+  case_sensitive: false
+  is_ascii: true
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

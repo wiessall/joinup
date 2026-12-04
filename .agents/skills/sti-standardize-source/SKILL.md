@@ -76,7 +76,17 @@ claims:                                  # only columns that need settings; all 
 
 Field settings: `column` (a list only for `contacts`), `type: url`, `categorical`, `separator`,
 `strip_prefix` (regex removed from each value), `group_as` (merge this column into another claim key),
-`keep_claim` (core fields only).
+`keep_claim` (core fields only), `template` (core: `'{}'` replaced by the value, e.g. a URL from the id),
+`join_keys` (an object becomes one value, e.g. `[first_name, last_name]` for contacts), `redact_emails` (claims).
+
+Top-level settings: `exclude` (columns that become neither core nor claim, e.g. workflow staff, media,
+internal ids) and `default_categorical` (for claims without a flag; `false` makes every facet a listed choice).
+
+**Nested JSON** (see `python/configs/wocat.yml`): `source: {records, unwrap, languages}` picks the record list,
+merges a sub-object into each record (the record's own keys win, so its stable id is kept) and sets the order
+for language objects (`{en: …, fr: …}`; `'@primary_language'` means that field of the record). A `column` may
+be a dotted path (`landuse.value`), which also goes through lists. An object no path reaches is dropped, and
+the run lists those keys: decide for each whether a part is worth a path. Arrays stay arrays: no separator.
 
 ## Decisions
 
@@ -90,7 +100,7 @@ Field settings: `column` (a list only for `contacts`), `type: url`, `categorical
 - `country`: country of origin, as given.
 - `language_names` only if the source states languages. Never guess them from the text.
 
-**Categorical** values become terms: facetable, mappable to ATIO. A claim is categorical only when its values
+**Categorical** values become terms: facetable, mappable to ATIO. Decide each one from the profile; never copy flags from an existing migration's `field_config` or an older intake file. A claim is categorical only when its values
 come from a closed list: few distinct values compared with the rows, each short. Set `categorical: false` for
 free text, numbers and coordinates, dates, URLs, ids, names of awards or projects, and any column where nearly
 every value is different. The script's guess (average length, numbers, distinctness) is a fallback. Set the

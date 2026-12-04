@@ -1,0 +1,59 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+    - sti_reference
+id: licences_terms
+label: Licences terms
+migration_group: sti_vocabularies
+migration_tags:
+- vocabulary
+- sti_reference
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  # Unmodified json/licenses.json from github.com/spdx/license-list-data.
+  # To refresh: replace the file, then
+  # ddev drush migrate:import licences_terms --update
+  urls:
+  - modules/custom/sti/sti_reference/data/spdx_licenses.json
+  item_selector: licenses
+  ids:
+    licenseId:
+      type: string
+  fields:
+  - name: licenseId
+    selector: licenseId
+  - name: name
+    selector: name
+  - name: deprecated
+    selector: isDeprecatedLicenseId
+  constants:
+    spdx_base: 'http://spdx.org/licenses/'
+process:
+  # Deprecated ids (e.g. GPL-2.0) are not imported. A term imported before its
+  # id was deprecated is left as it is.
+  name:
+  - plugin: skip_on_value
+    source: deprecated
+    value: true
+    method: row
+  - plugin: get
+    source: name
+  vid:
+    plugin: default_value
+    default_value: licences
+  # rdf_sync reads the term's URI from this field (uri_field_name).
+  term_uri:
+    plugin: concat
+    source:
+    - constants/spdx_base
+    - licenseId
+destination:
+  plugin: entity:taxonomy_term
+  default_bundle: licences
+migration_dependencies:
+  required: []
+  optional: []

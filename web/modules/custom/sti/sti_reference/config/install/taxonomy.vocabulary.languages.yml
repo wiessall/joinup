@@ -24,6 +24,10 @@ third_party_settings:
         target_id:
           predicate: http://www.w3.org/2004/02/skos/core#broader
           type: resource
+      iso_639_1:
+        value:
+          predicate: http://www.w3.org/2004/02/skos/core#notation
+          type: null
 name: Languages
 vid: languages
 description: Ported from the production STI Portal vocabulary "languages".

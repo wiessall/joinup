@@ -76,6 +76,9 @@ abstract class StiDedupeKernelTestBase extends KernelTestBase {
     'serialization',
     'rdf_sync',
     'sti_rdf',
+    'migrate',
+    'migrate_plus',
+    'import_ird_jsons',
     'sti_dedupe',
   ];
 
@@ -105,7 +108,7 @@ abstract class StiDedupeKernelTestBase extends KernelTestBase {
     $this->createUser();
     $this->setUpCurrentUser([], ['review sti duplicates']);
 
-    foreach ([ContentModel::COLLECTION, ContentModel::SOLUTION, ContentModel::INNOVATION] as $type) {
+    foreach ([ContentModel::COLLECTION, ContentModel::SOLUTION, ContentModel::INNOVATION, ContentModel::OWNER] as $type) {
       NodeType::create(['type' => $type, 'name' => $type, 'new_revision' => TRUE])->save();
     }
     foreach ([ContentModel::CLAIM_PROPERTIES, ContentModel::CLAIM_VALUES] as $vid) {

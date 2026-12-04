@@ -5,7 +5,6 @@ module:
   adms_validator: 0
   allowed_formats: 0
   antibot: 0
-  assessments: 0
   atio: 0
   babel: 0
   babel_content_entity: 0
@@ -126,7 +125,6 @@ module:
   joinup_invite: 0
   joinup_layout: 0
   joinup_legal: 0
-  joinup_licence: 0
   joinup_like: 0
   joinup_log: 0
   joinup_media: 0
@@ -144,7 +142,6 @@ module:
   joinup_rdf: 0
   joinup_release: 0
   joinup_replicate: 0
-  joinup_reports: 0
   joinup_rss: 0
   joinup_search: 0
   joinup_security: 0

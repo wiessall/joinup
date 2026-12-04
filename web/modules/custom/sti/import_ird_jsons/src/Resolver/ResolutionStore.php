@@ -65,6 +65,20 @@ final class ResolutionStore {
   }
 
   /**
+   * Points every remembered resolution to one entity at another, e.g. after two duplicates were merged.
+   *
+   * @return int
+   *   How many were changed.
+   */
+  public function retarget(string $scope, string $from, string $to): int {
+    $changed = array_filter($this->store->getAll(), fn($v) => ($v['scope'] ?? NULL) === $scope && ($v['target'] ?? NULL) === $from);
+    foreach ($changed as $key => $value) {
+      $this->store->set($key, ['target' => $to] + $value);
+    }
+    return count($changed);
+  }
+
+  /**
    *
    */
   public function delete(string $scope, string $input): void {

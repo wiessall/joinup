@@ -1,0 +1,23 @@
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+  enforced:
+    module:
+      - sti_reference
+id: taxonomy_term.iso_639_1
+field_name: iso_639_1
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 3
+  is_ascii: true
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

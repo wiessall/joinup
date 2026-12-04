@@ -10,7 +10,6 @@ dependencies:
     - field.field.node.collection.contact
     - field.field.node.collection.description
     - field.field.node.collection.field_impact_sdgs
-    - field.field.node.collection.field_licence
     - field.field.node.collection.field_mappings
     - field.field.node.collection.field_state
     - field.field.node.collection.field_topic
@@ -238,7 +237,6 @@ hidden:
   created: true
   current_workflow_state: true
   field_impact_sdgs: true
-  field_licence: true
   field_mappings: true
   field_use_cases: true
   langcode: true
