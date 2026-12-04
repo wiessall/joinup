@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\atio_family_browser\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Url;
 use Drupal\atio_family_browser\ReleaseManager;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -42,6 +43,11 @@ class BrowserController extends ControllerBase {
       'dataUrl' => $release ? $this->releases->dataUrl($release['id']) : '',
       'release' => $release ? ['label' => $release['label'], 'date' => $release['date']] : NULL,
     ];
+    // With the facet vocabularies in the portal, a term in the browser links
+    // to its term page; NOTATION is replaced in the page.
+    if ($this->moduleHandler()->moduleExists('atio_facets')) {
+      $settings['termUrl'] = Url::fromRoute('atio_facets.term_by_notation', ['notation' => 'NOTATION'])->toString();
+    }
     return [
       '#theme' => 'atio_family_browser',
       '#release' => $settings['release'],

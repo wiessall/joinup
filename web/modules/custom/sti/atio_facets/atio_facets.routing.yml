@@ -16,3 +16,13 @@ atio_facets.overview:
     _title: 'ATIO taxonomy'
   requirements:
     _permission: 'access content'
+
+# A facet term by its notation, for links from outside (the family browser):
+# /atiokb/taxonomy/term/M1.4 leads to the page of that term.
+atio_facets.term_by_notation:
+  path: '/atiokb/taxonomy/term/{notation}'
+  defaults:
+    _controller: '\Drupal\atio_facets\Controller\OverviewController::termByNotation'
+  requirements:
+    _permission: 'access content'
+    notation: '[A-Za-z][A-Za-z0-9.]*'

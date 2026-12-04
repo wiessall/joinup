@@ -85,7 +85,7 @@
         DATA_FILES.forEach(function (name, i) { data[name] = parts[i]; });
         message(shadow, '');
         shadow.appendChild(template.content.cloneNode(true));
-        return root.AtioFamilyBrowserApp.start(shadow, data, { syncUrl: settings.syncUrl !== false });
+        return root.AtioFamilyBrowserApp.start(shadow, data, { syncUrl: settings.syncUrl !== false, termUrl: settings.termUrl || '' });
       })
       .catch(function (err) {
         if (root.console) root.console.error('[atio_family_browser]', err);

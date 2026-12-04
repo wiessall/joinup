@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace Drupal\atio_facets\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Url;
 use Drupal\atio_facets\RegisterConverter;
 use Drupal\atio_facets\ReleaseStore;
 use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\RedirectResponse;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Read-only overview of the six facet vocabularies.
@@ -81,6 +84,33 @@ final class OverviewController extends ControllerBase {
       ],
       '#cache' => ['tags' => ['taxonomy_term_list'], 'contexts' => ['user.permissions']],
     ];
+  }
+
+  /**
+   * Leads from a notation to the page of its term.
+   *
+   * @param string $notation
+   *   Notation of a facet term, for example "M1.4".
+   *
+   * @return \Symfony\Component\HttpFoundation\RedirectResponse
+   *   Redirect to the term page. Not permanent: the term id belongs to this
+   *   installation, the notation is the stable address.
+   *
+   * @throws \Symfony\Component\HttpKernel\Exception\NotFoundHttpException
+   *   When no facet term has the notation.
+   */
+  public function termByNotation(string $notation): RedirectResponse {
+    $vids = array_map(static fn(array $facet): string => $facet[0], array_values(RegisterConverter::FACETS));
+    $ids = $this->entityTypeManager()->getStorage('taxonomy_term')->getQuery()
+      ->accessCheck(TRUE)
+      ->condition('vid', $vids, 'IN')
+      ->condition('atio_notation', $notation)
+      ->range(0, 1)
+      ->execute();
+    if (!$ids) {
+      throw new NotFoundHttpException();
+    }
+    return new RedirectResponse(Url::fromRoute('entity.taxonomy_term.canonical', ['taxonomy_term' => reset($ids)])->toString());
   }
 
 }

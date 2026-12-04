@@ -4,3 +4,13 @@ atio_family_browser.releases:
   route_name: atio_family_browser.releases
   parent: system.admin_content
   weight: 20
+
+# Entry of the browser in the site's main menu. A placeholder: its place is in
+# the menu of the ATIO space once that exists; move it there in the menu
+# administration or change menu_name here.
+atio_family_browser.browser:
+  title: 'Innovation families'
+  description: 'Browse the innovation families registry and its facets.'
+  route_name: atio_family_browser.browser
+  menu_name: main
+  weight: 10

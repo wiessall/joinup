@@ -29,7 +29,7 @@
    *   Shadow root containing the browser markup (templates/…html.twig).
    * @param {{families: Array, taxonomies: Object, members: Object, records: Object, meta: Object}} DATA
    *   The data sets of one release (see README.md).
-   * @param {{syncUrl: boolean}} [options]
+   * @param {{syncUrl: boolean, termUrl: string}} [options] termUrl: address of a term page with NOTATION as placeholder
    *   syncUrl false leaves the page URL alone (default true).
    * @return {{show: function(string), open: function(string): boolean, route: function(): Object}}
    *   Handle: switch view, open a family by notation, read the current route.
@@ -896,6 +896,9 @@ function openTermModal(d,n,ret){
       ' <span style="color:var(--muted)">\u2014 kept as synonyms under R45</span>');
   if(t.src)row('From the old taxonomies',esc(t.src));
   if(t.ag)row('AGROVOC',esc(t.ag));
+  // The term's own page in the portal, when the portal holds the facet vocabularies.
+  if(options.termUrl)row('In the portal','<a href="'+esc(options.termUrl.replace('NOTATION',encodeURIComponent(n)))+
+      '" target="_blank" rel="noopener">Term page</a>');
   h+='<div class="dsec"><h4>Metadata</h4><dl class="mkv">'+kv+'</dl></div>';
 
   // What the word actually caught. A term that heads no family still has records, and those are
