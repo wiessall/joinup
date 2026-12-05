@@ -27,6 +27,24 @@ between releases.
 pop-up links to the term's page in the portal, and that page links back here
 with the filter set.
 
+## The three dials of the registry view
+
+ATIO's note on the size of the registry (29 November 2026) names three ways to
+thin the view. All three are filters on the registry list and combine:
+
+| Control | What it does | Release 1.0 |
+|---|---|---|
+| Defined by | Leaves out families that use a facet that is switched off. Form cannot be switched off: it is part of every family | Form alone 65; Form, Method and Use case 4,862 |
+| Depth of values | Leaves out families with a facet value deeper than the chosen level, counted in segments of the notation (F1.7 is level 2) | Level 1: 466, level 2: 6,567, level 3: 11,130 |
+| Status | Attestation bands, as in the prototype | |
+
+"Facets combined" is the prototype's slider: how many facets a family may
+combine. The counts include the 194 combined families, which the table in
+ATIO's note leaves out; without them "Defined by" gives the note's numbers.
+"Depth of values" shows families of the registry only. The note's table counts
+the groups that arise when values are cut at a level, some of which are not
+families of the registry, so its numbers are higher (1,331 at level 1).
+
 ## Publishing a release (for curators)
 
 1. Open *Content > ATIO family browser releases*.
@@ -110,7 +128,3 @@ converted from the 11 November 2026 CSV files.
   compared with the registry's counts; ATIO's build has one more rule for
   Method roots. Differences are reported as a note and the registry's counts
   are shown. To be settled with the release 1.0 files.
-- The introduction text of the page is the prototype's.
-- Not built yet: a selector for which facets define the view (the first of the
-  three "dials" in ATIO's note on the size of the registry); the granularity
-  and attestation dials exist.

@@ -36,9 +36,16 @@
       <span id="mapsearch" class="mapsearch" hidden aria-live="polite"></span>
     </div>
     <div id="linstrip" class="linstrip" hidden aria-label="Matched lineages"></div>
-    <div class="ctl"><label for="maxf">Granularity</label>
+    <div class="ctl"><label>Defined by</label>
+      <div class="tog" id="factog" title="Show only families that are defined by the chosen facets"></div>
+    </div>
+    <div class="ctl"><label for="maxf" title="How many facets a family may combine">Facets combined</label>
       <input id="maxf" type="range" min="1" max="4" step="1" value="4">
       <span id="maxfl">up to 4 facets</span>
+    </div>
+    <div class="ctl"><label for="depth" title="How far down its hierarchy a facet value may go">Depth of values</label>
+      <input id="depth" type="range" min="1" max="4" step="1" value="4">
+      <span id="depthl">all levels</span>
     </div>
     <div class="ctl"><label>Status</label>
       <div class="tog" id="sttog">

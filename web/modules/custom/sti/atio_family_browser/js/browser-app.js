@@ -65,6 +65,10 @@ var META={};
 var state={q:'',maxf:9,st:{'strongly attested':1,'attested':1,'thinly attested':1,
   'externally attested':1,'internally attested':1,'expert attested':1,empty:1},
   sort:'n',picks:[],lin:{},
+  // The two dials of ATIO's note on the size of the registry that the prototype did not have.
+  // `fac`: the facets a family may be defined by (all by default). `depth`: how many levels of
+  // its hierarchy a facet value may go down, counted as the segments of its notation (F1.7 = 2).
+  fac:{},depth:9,
   // `linQ` is the query the lineage selection was made for. Null and not '' so that the first
   // render with an empty box still runs syncLineageDefault() once.
   linQ:null};
@@ -230,6 +234,17 @@ function boot(){
   // The Explore/Map dial's ceiling is derived from the same figure, and its opening position is
   // GRAN_DEFAULT clamped to it. Both sliders carry max="5" in the markup as a fallback for a
   // page opened without data; this is the authoritative value.
+  // "Defined by": one toggle per facet. The registry holds a family for every combination of
+  // facets, so switching a facet off is a filter: families that use it are left out.
+  ORDER.forEach(function(d){state.fac[d]=1});
+  $('#factog').innerHTML=ORDER.map(function(d){
+    return '<button data-fac="'+d+'" aria-pressed="true">'+esc(DIM[d].l)+'</button>';
+  }).join('');
+  // "Depth of values": its ceiling comes from the data, like the facet slider's.
+  var maxdp=1;FAM.forEach(function(f){var l=familyDepth(f);if(l>maxdp)maxdp=l});
+  var ds=$('#depth');
+  ds.max=String(maxdp);ds.value=String(maxdp);state.depth=maxdp;
+  $('#depthl').textContent='all levels';
   // The status toggles, derived from the bands this build actually contains. See BANDS.
   var seenB={};FAM.forEach(function(f){if(f.s)seenB[f.s]=1});
   var bands=BANDS.filter(function(b){return seenB[b]});
@@ -259,21 +274,19 @@ function boot(){
     'July','August','September','October','November','December'][parseInt(_p[1],10)-1];
     _dt=' as built on '+parseInt(_p[2],10)+' '+_mn+' '+_p[0];}
   $('#h1').textContent='Innovation families'+(META.v?', version '+META.v:'');
+  // Written for a visitor of the portal. The prototype's text explained how the registry was
+  // built; that account is in ATIO's release notes.
   $('#lede').innerHTML=
-    'The whole registry'+_dt+' \u2014 <strong>'+num(FAM.length)+' classes</strong>. Member counts '+
-    'here are recomputed in the page from the facet assignments and agree with the registry for '+
-    'every one of them. <strong>'+num(gaps)+' classes have no ATIO KB content.</strong> They are '+
-    'shown, not hidden: '+num(att)+' are attested by the ESS/PATSTAT patent data \u2014 an exercise '+
-    'FAO commissioned itself \u2014 with the number of patents behind each on the row, and the rest '+
-    'exist so that a class admitted below the minimum does not arrive without its broader classes. '+
-    'Size no longer decides whether a class exists, only how well it is attested: a class exists '+
-    'because the evidence attests it, and its <em>band</em> says how heavily. Three bands sit below '+
-    'the attestation minimum of nine records \u2014 <em>externally attested</em>, vouched for by the '+
-    'patent data, <em>internally attested</em>, vouched for by our own superseded in-house '+
-    'taxonomies, and <em>expert attested</em>, vouched for by a named expert body on a dated source. '+
-    'Member counts roll up, so a broad class counts every record beneath it: <strong>'+
-    num(FAM.length-direct)+' classes are never the narrowest class of any record</strong> and exist '+
-    'only to make the hierarchy navigable. Each class shows both figures.';
+    'An innovation family groups agrifood innovations that share what they are, how they work and '+
+    'what they are for. Each family is a combination of values from up to six facets: form, method, '+
+    'ideological approach, output property, use case and application area. This is ATIO\u2019s '+
+    'registry'+_dt+': <strong>'+num(FAM.length)+' families</strong>'+
+    (REC.length?' over '+num(REC.length)+' innovations of the ATIO knowledge base':'')+'. '+
+    'Narrow the list with the filters, start from a word in <em>Explore a topic</em>, or open '+
+    '<em>Map</em> to see the families around one family. A broad family counts every innovation of '+
+    'the narrower families beneath it, so the numbers do not add up. <strong>'+num(gaps)+
+    ' families have no innovation in the knowledge base yet</strong>; they rest on patent data, '+
+    'earlier taxonomies or an expert source, and their status says which.';
   $('#stats').innerHTML=
     tile(FAM.length,'Families')+(REC.length?tile(REC.length,'ATIO KB innovations'):'')+tile(terms,'Facet terms')+
     tile(conf,'Strongly attested')+tile(prov,'Attested')+tile(cand,'Thinly attested')+
@@ -448,6 +461,21 @@ function bind(){
     });
   });
   $('#sort').addEventListener('change',function(e){state.sort=e.target.value;shown=60;render()});
+  $('#factog').addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b)return;
+    var k=b.dataset.fac;
+    // Form is part of every family, so a view without it would be empty.
+    if(k==='f')return;
+    state.fac[k]=!state.fac[k];b.setAttribute('aria-pressed',state.fac[k]?'true':'false');
+    shown=60;render();
+  });
+  ['input','change'].forEach(function(ev){
+    $('#depth').addEventListener(ev,function(e){
+      state.depth=+e.target.value;shown=60;
+      $('#depthl').textContent=state.depth>=+e.target.max?'all levels':(state.depth===1?'top level only':'up to level '+state.depth);
+      render();
+    });
+  });
   $('#sttog').addEventListener('click',function(e){
     var b=e.target.closest('button');if(!b)return;
     var k=b.dataset.st;state.st[k]=!state.st[k];b.setAttribute('aria-pressed',state.st[k]?'true':'false');
@@ -595,8 +623,25 @@ function qscore(f,q){
   return best||0.15;
 }
 
+/**
+ * Levels of a facet value: the segments of its notation, so F1 = 1 and F1.7.2 = 3. A combined
+ * value (two notations joined by "&") is as deep as its deeper part.
+ */
+function levels(x){
+  return Math.max.apply(null,String(x).split('&').map(function(p){return p.split('.').length}));
+}
+/** Deepest level among the facet values that define a family, combined values included. */
+function familyDepth(f){
+  if(f._dp)return f._dp;
+  var m=1;
+  for(var d in f.fx){if(f.fx[d]){var l=levels(f.fx[d][0]);if(l>m)m=l}}
+  (f.cv||[]).forEach(function(x){var l=levels(x);if(l>m)m=l});
+  return (f._dp=m);
+}
 function matches(f){
   if(f.nf>state.maxf)return false;
+  for(var fd in f.fx){if(f.fx[fd]&&!state.fac[fd])return false}
+  if(familyDepth(f)>state.depth)return false;
   if(f.c===0){if(!state.st.empty)return false}
   else if(!state.st[f.s])return false;
   for(var i=0;i<state.picks.length;i++){
@@ -1605,15 +1650,15 @@ function listOnlyControls(onMap){
   // what made the search and the granularity slider look broken: they were working, on a hidden
   // list. Search now works on both, so only these three are stood down - visibly, and with the
   // reason, rather than silently doing nothing.
-  [['#maxf','Granularity'],['#sort','Sort']].forEach(function(p){
+  [['#maxf','The number of facets'],['#depth','The depth of values'],['#sort','Sort']].forEach(function(p){
     var el=$(p[0]);if(!el)return;
     el.disabled=onMap;
     el.title=onMap?p[1]+' applies to the registry list, not the map':'';
   });
-  var ctls=ROOT.querySelectorAll('#sttog button');
+  var ctls=ROOT.querySelectorAll('#sttog button, #factog button');
   for(var i=0;i<ctls.length;i++){
     ctls[i].disabled=onMap;
-    ctls[i].title=onMap?'Status filters apply to the registry list, not the map':'';
+    ctls[i].title=onMap?'These filters apply to the registry list, not the map':(ctls[i].dataset.fac==='f'?'Form is part of every family':'');
   }
   ROOT.querySelectorAll('.ctl').forEach(function(c){
     var hasQ=c.querySelector('#q');
