@@ -1,4 +1,5 @@
 /**
+ * @param root
  * @file
  * ATIO family browser: loader.
  *
@@ -14,9 +15,7 @@
  */
 
 (function (root) {
-  "use strict";
-
-  var DATA_FILES = ['families', 'taxonomies', 'members', 'records', 'meta'];
+  const DATA_FILES = ["families", "taxonomies", "members", "records", "meta"];
 
   /**
    * Fetch one data file of a release as JSON.
@@ -28,10 +27,12 @@
    * @return {Promise<*>}
    */
   function fetchJson(base, name) {
-    return root.fetch(base + '/' + name + '.json', { credentials: 'same-origin' }).then(function (res) {
-      if (!res.ok) throw new Error(name + '.json: HTTP ' + res.status);
-      return res.json();
-    });
+    return root
+      .fetch(`${base}/${name}.json`, { credentials: "same-origin" })
+      .then(function (res) {
+        if (!res.ok) throw new Error(`${name}.json: HTTP ${res.status}`);
+        return res.json();
+      });
   }
 
   /**
@@ -41,12 +42,13 @@
    * @param {string} text
    */
   function message(shadow, text) {
-    var box = shadow.getElementById('afb-message');
+    let box = shadow.getElementById("afb-message");
     if (!box) {
-      box = document.createElement('p');
-      box.id = 'afb-message';
-      box.setAttribute('role', 'status');
-      box.style.cssText = 'margin:0;padding:24px 16px;font:14px/1.5 system-ui,sans-serif;color:#1d2227';
+      box = document.createElement("p");
+      box.id = "afb-message";
+      box.setAttribute("role", "status");
+      box.style.cssText =
+        "margin:0;padding:24px 16px;font:14px/1.5 system-ui,sans-serif;color:#1d2227";
       shadow.appendChild(box);
     }
     box.textContent = text;
@@ -66,43 +68,60 @@
   function mount(host, settings) {
     if (!host || host.shadowRoot) return Promise.resolve(null);
     settings = settings || {};
-    var template = host.querySelector('template');
-    var shadow = host.attachShadow({ mode: 'open' });
+    const template = host.querySelector("template");
+    const shadow = host.attachShadow({ mode: "open" });
     if (settings.cssUrl) {
-      var link = document.createElement('link');
-      link.rel = 'stylesheet';
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
       link.href = settings.cssUrl;
       shadow.appendChild(link);
     }
     if (!template || !settings.dataUrl) {
-      message(shadow, 'The family browser has no published release yet.');
+      message(shadow, "The family browser has no published release yet.");
       return Promise.resolve(null);
     }
-    message(shadow, 'Loading the registry…');
-    return Promise.all(DATA_FILES.map(function (name) { return fetchJson(settings.dataUrl, name); }))
+    message(shadow, "Loading the registry…");
+    return Promise.all(
+      DATA_FILES.map(function (name) {
+        return fetchJson(settings.dataUrl, name);
+      }),
+    )
       .then(function (parts) {
-        var data = {};
-        DATA_FILES.forEach(function (name, i) { data[name] = parts[i]; });
-        message(shadow, '');
+        const data = {};
+        DATA_FILES.forEach(function (name, i) {
+          data[name] = parts[i];
+        });
+        message(shadow, "");
         shadow.appendChild(template.content.cloneNode(true));
-        return root.AtioFamilyBrowserApp.start(shadow, data, { syncUrl: settings.syncUrl !== false, termUrl: settings.termUrl || '' });
+        return root.AtioFamilyBrowserApp.start(shadow, data, {
+          syncUrl: settings.syncUrl !== false,
+          termUrl: settings.termUrl || "",
+        });
       })
       .catch(function (err) {
-        if (root.console) root.console.error('[atio_family_browser]', err);
-        message(shadow, 'The registry data could not be loaded (' + err.message + ').');
+        if (root.console) root.console.error("[atio_family_browser]", err);
+        message(
+          shadow,
+          `The registry data could not be loaded (${err.message}).`,
+        );
         return null;
       });
   }
 
-  root.AtioFamilyBrowser = { mount: mount };
+  root.AtioFamilyBrowser = { mount };
 
   if (root.Drupal && root.Drupal.behaviors) {
     root.Drupal.behaviors.atioFamilyBrowser = {
-      attach: function (context, drupalSettings) {
-        var settings = (drupalSettings && drupalSettings.atioFamilyBrowser) || {};
-        var hosts = (context.querySelectorAll ? context : document).querySelectorAll('[data-atio-family-browser]');
-        Array.prototype.forEach.call(hosts, function (host) { mount(host, settings); });
-      }
+      attach(context, drupalSettings) {
+        const settings =
+          (drupalSettings && drupalSettings.atioFamilyBrowser) || {};
+        const hosts = (
+          context.querySelectorAll ? context : document
+        ).querySelectorAll("[data-atio-family-browser]");
+        Array.prototype.forEach.call(hosts, function (host) {
+          mount(host, settings);
+        });
+      },
     };
   }
 })(window);

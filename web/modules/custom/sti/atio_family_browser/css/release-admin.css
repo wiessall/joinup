@@ -1,20 +1,76 @@
 /* ATIO family browser: release upload page (admin theme). */
-.afb-upload { max-width: 60rem; margin-top: 2rem; }
-.afb-upload__steps > li { margin-bottom: 1.25rem; }
-.afb-upload__drop { margin: 0.5rem 0; padding: 1rem; border: 2px dashed #8e929c; border-radius: 4px; }
-.afb-upload__drop.is-over { border-color: #003ecc; background: #f0f5fd; }
-.afb-upload__drop label { margin-left: 0.5rem; }
-.afb-upload__files { margin: 0.25rem 0 0; padding-left: 1.25rem; font-size: 0.875rem; }
-.afb-upload__files .is-unknown { color: #6b6f78; }
-.afb-upload__fields { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; margin-top: 0.5rem; }
-.afb-upload__fields label { display: flex; flex-direction: column; font-weight: 600; }
-.afb-upload__fields input { font-weight: 400; }
-.afb-upload__note { flex: 1 1 20rem; }
-.afb-upload__report { margin-top: 0.75rem; }
-.afb-upload__report h3 { margin: 0.75rem 0 0.25rem; font-size: 1rem; }
-.afb-upload__report ul { margin: 0.25rem 0; padding-left: 1.25rem; }
-.afb-upload__report table { width: auto; margin: 0.5rem 0; }
-.afb-upload__report td, .afb-upload__report th { padding: 0.2rem 0.75rem 0.2rem 0; text-align: left; }
-.afb-upload__errors { color: #b00020; }
-.afb-upload__ok { color: #1b6b2f; font-weight: 600; }
-.afb-upload__progress { margin-left: 0.75rem; }
+.afb-upload {
+  max-width: 60rem;
+  margin-top: 2rem;
+}
+.afb-upload__steps > li {
+  margin-bottom: 1.25rem;
+}
+.afb-upload__drop {
+  margin: 0.5rem 0;
+  padding: 1rem;
+  border: 2px dashed #8e929c;
+  border-radius: 4px;
+}
+.afb-upload__drop.is-over {
+  border-color: #003ecc;
+  background: #f0f5fd;
+}
+.afb-upload__drop label {
+  margin-left: 0.5rem;
+}
+.afb-upload__files {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+  font-size: 0.875rem;
+}
+.afb-upload__files .is-unknown {
+  color: #6b6f78;
+}
+.afb-upload__fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 0.5rem;
+}
+.afb-upload__fields label {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+}
+.afb-upload__fields input {
+  font-weight: 400;
+}
+.afb-upload__note {
+  flex: 1 1 20rem;
+}
+.afb-upload__report {
+  margin-top: 0.75rem;
+}
+.afb-upload__report h3 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1rem;
+}
+.afb-upload__report ul {
+  margin: 0.25rem 0;
+  padding-left: 1.25rem;
+}
+.afb-upload__report table {
+  width: auto;
+  margin: 0.5rem 0;
+}
+.afb-upload__report td,
+.afb-upload__report th {
+  padding: 0.2rem 0.75rem 0.2rem 0;
+  text-align: left;
+}
+.afb-upload__errors {
+  color: #b00020;
+}
+.afb-upload__ok {
+  color: #1b6b2f;
+  font-weight: 600;
+}
+.afb-upload__progress {
+  margin-left: 0.75rem;
+}
