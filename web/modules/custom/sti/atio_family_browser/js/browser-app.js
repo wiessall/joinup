@@ -1636,6 +1636,8 @@ function mostConnected(){
     // ---- URL routing ------------------------------------------------------
     // The prototype had no URL per view or family. The route is kept in the
     // fragment of the page URL: #view=list|explore|map&family=<notation>.
+    // #term=<notation> opens the registry filtered by one facet term; term
+    // pages of the portal link here with it.
     var curView = 'list', routing = false;
 
     /** Current route: the view shown and the selected family, if any. */
@@ -1658,6 +1660,7 @@ function mostConnected(){
       if (routing || options.syncUrl === false) return;
       var parts = ['view=' + curView];
       if (sel) parts.push('family=' + encodeURIComponent(sel));
+      if (curView === 'list' && state.picks.length === 1) parts.push('term=' + encodeURIComponent(state.picks[0].k));
       var next = '#' + parts.join('&');
       if (root.location.hash !== next && root.history && root.history.replaceState) {
         root.history.replaceState(null, '', next);
@@ -1676,13 +1679,33 @@ function mostConnected(){
       return true;
     }
 
+    /**
+     * Filter the registry by one facet term.
+     * @param {string} n notation of the term
+     * @return {boolean} false when no facet has the term or the term is retired
+     */
+    function pickTerm(n) {
+      var d = Object.keys(TAX || {}).filter(function (x) { return TAX[x] && TAX[x][n]; })[0];
+      if (!d || TAX[d][n].ret) return false;
+      if (state.picks.length === 1 && state.picks[0].d === d && state.picks[0].k === n) return true;
+      state.picks = [{ d: d, k: n, n: TAX[d][n].n }];
+      state.q = '';
+      $('#q').value = '';
+      shown = 60;
+      return true;
+    }
+
     /** Apply a route read from the URL. */
     function applyHash() {
       var r = parseHash(root.location.hash);
       routing = true;
       try {
+        var picked = !!r.term && pickTerm(r.term);
+        if (picked && !r.view) r.view = 'list';
         if (r.family && BYK[r.family]) sel = r.family;
         if (r.view === 'map' || r.view === 'explore' || r.view === 'list') show(r.view);
+        // show() does not draw the list again when the registry is already shown.
+        if (picked && curView === 'list') render();
         if (r.family && BYK[r.family]) {
           if (curView === 'map') setFocus(r.family, true);
           else if (curView === 'list') detail(r.family);

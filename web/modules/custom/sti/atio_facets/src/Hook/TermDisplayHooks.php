@@ -8,8 +8,10 @@ use Drupal\Component\Utility\Html;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
+use Drupal\Core\Url;
 use Drupal\atio_facets\RegisterConverter;
 use Drupal\taxonomy\TermInterface;
 
@@ -34,9 +36,12 @@ final class TermDisplayHooks {
    *
    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entityTypeManager
    *   Gives the term storage.
+   * @param \Drupal\Core\Extension\ModuleHandlerInterface $moduleHandler
+   *   Tells whether the family browser is installed.
    */
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
+    private readonly ModuleHandlerInterface $moduleHandler,
   ) {}
 
   /**
@@ -107,7 +112,8 @@ final class TermDisplayHooks {
    *
    * @return array
    *   The facet, the full label when the term name is a shortened one, the
-   *   path from the top-level term and the narrower terms.
+   *   path from the top-level term, the narrower terms and, with the family
+   *   browser installed, a link to the families that use the term.
    */
   private function hierarchy(TermInterface $term, string $facet): array {
     /** @var \Drupal\taxonomy\TermStorageInterface $storage */
@@ -150,6 +156,19 @@ final class TermDisplayHooks {
         '#title' => $this->t('Narrower terms (@count)', ['@count' => count($narrower)]),
         '#items' => $narrower,
         '#attributes' => ['class' => ['atio-facet-narrower']],
+      ];
+    }
+    // The registry browser, filtered by this term. A retired term heads no
+    // family, so there is nothing to show for it.
+    if ($this->moduleHandler->moduleExists('atio_family_browser') && !$term->get('atio_retired')->value) {
+      $build['families'] = [
+        '#type' => 'link',
+        '#title' => $this->t('Innovation families that use this term'),
+        '#url' => Url::fromRoute('atio_family_browser.browser', [], [
+          'fragment' => 'view=list&term=' . rawurlencode((string) $term->get('atio_notation')->value),
+        ]),
+        '#prefix' => '<p class="atio-facet-families">',
+        '#suffix' => '</p>',
       ];
     }
     return $build;

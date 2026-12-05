@@ -85,6 +85,10 @@ former labels, other broader terms as links, the AGROVOC concept and the
 release. The place in the facet and the other broader terms are pseudo-fields
 of `TermDisplayHooks`; all of it can be rearranged in Manage display.
 
+`/atiokb/taxonomy/term/<notation>` leads to the page of the term with that
+notation. With `atio_family_browser` enabled, the page of a term that is not
+retired links to the registry browser filtered by the term.
+
 ## Assumptions to revisit
 
 - `/atiokb/taxonomy` shows a plain overview (release, terms per facet,

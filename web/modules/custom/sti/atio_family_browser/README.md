@@ -22,6 +22,11 @@ The route of the view and the selected family are kept in the URL fragment
 linked. The notation is the identifier; names are derived and can change
 between releases.
 
+`#term=<notation>` opens the registry filtered by one facet term
+(`/atiokb/families#view=list&term=M1.4`). With `atio_facets` enabled, a term
+pop-up links to the term's page in the portal, and that page links back here
+with the filter set.
+
 ## Publishing a release (for curators)
 
 1. Open *Content > ATIO family browser releases*.
@@ -100,8 +105,6 @@ converted from the 11 November 2026 CSV files.
   export yet.
 - The upload page itself (choosing files, the check report) was tested outside
   Drupal only; on the site the upload was driven through its API.
-- The term pop-ups of the browser do not link to the term pages of
-  `atio_facets` yet.
 - The web server should compress `application/json` (about 11 MB of data
   files, 1.4 MB compressed).
 - Membership is recomputed from the assignments by plain hierarchy roll-up and
