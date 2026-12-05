@@ -1,0 +1,14 @@
+uuid: f1a7ce4d-3a44-400b-a575-c8e9ea236d74
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: IV7Fh9sLhPgisBB5XFVCvfoj4Ny3-Q4xOkVl-iqnT0A
+name: 'ATIO facet: Use case'
+vid: atio_facet_use_case
+description: 'What the innovation is used for. Imported from ATIO’s vocabulary register; do not edit terms by hand.'
+weight: 0
+new_revision: false

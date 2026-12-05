@@ -1,0 +1,26 @@
+uuid: d31d0e4b-1c2e-4f5f-8237-a3dc749059f9
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: 4AfGqgWLJDtmDv2lVXc61jo-5C4TFYTpb3diLa0MzFM
+id: taxonomy_term.atio_family_plural
+field_name: atio_family_plural
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 255
+  is_ascii: false
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,14 @@
+uuid: 05d29fac-10cc-4636-9e37-df7872f44e8b
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: iLZ8kB6Rx7TzWRiRt66z0azurRJtTnVfxyTaqECbIfI
+name: 'ATIO facet: Form-Type'
+vid: atio_facet_form_type
+description: 'What kind of thing the innovation is. Imported from ATIO’s vocabulary register; do not edit terms by hand.'
+weight: 0
+new_revision: false

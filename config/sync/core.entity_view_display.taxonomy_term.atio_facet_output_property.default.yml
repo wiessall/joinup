@@ -1,0 +1,108 @@
+uuid: cf19a9de-c5e8-4ad0-9c1c-4efa17855f5a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.atio_facet_output_property.atio_agrovoc_uri
+    - field.field.taxonomy_term.atio_facet_output_property.atio_definition
+    - field.field.taxonomy_term.atio_facet_output_property.atio_families_headed
+    - field.field.taxonomy_term.atio_facet_output_property.atio_family_plural
+    - field.field.taxonomy_term.atio_facet_output_property.atio_former_labels
+    - field.field.taxonomy_term.atio_facet_output_property.atio_label_full
+    - field.field.taxonomy_term.atio_facet_output_property.atio_notation
+    - field.field.taxonomy_term.atio_facet_output_property.atio_other_broader
+    - field.field.taxonomy_term.atio_facet_output_property.atio_part_of_speech
+    - field.field.taxonomy_term.atio_facet_output_property.atio_records_in_kb
+    - field.field.taxonomy_term.atio_facet_output_property.atio_release
+    - field.field.taxonomy_term.atio_facet_output_property.atio_retired
+    - field.field.taxonomy_term.atio_facet_output_property.atio_source_status
+    - field.field.taxonomy_term.atio_facet_output_property.atio_synonyms
+    - taxonomy.vocabulary.atio_facet_output_property
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: LdTgGvG04AQwO6aTzwspJ007h0mvwekskjQju8ulfyI
+id: taxonomy_term.atio_facet_output_property.default
+targetEntityType: taxonomy_term
+bundle: atio_facet_output_property
+mode: default
+content:
+  atio_agrovoc_uri:
+    type: uri_link
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  atio_definition:
+    type: basic_string
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  atio_facets_hierarchy:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  atio_facets_other_broader:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  atio_former_labels:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  atio_notation:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  atio_release:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  atio_retired:
+    type: boolean
+    label: hidden
+    settings:
+      format: custom
+      format_custom_false: ''
+      format_custom_true: Retired
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  atio_synonyms:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  atio_families_headed: true
+  atio_family_plural: true
+  atio_label_full: true
+  atio_other_broader: true
+  atio_part_of_speech: true
+  atio_records_in_kb: true
+  atio_source_status: true
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true

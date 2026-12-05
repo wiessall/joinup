@@ -96,8 +96,7 @@ retired links to the registry browser filtered by the term.
   dashboard.
 - The upload lives under Content. It could move into the ATIO collection's
   management pages.
-- The configuration is in `config/install` of the module and not yet exported
-  to `config/sync`.
+- The upload permission is not granted to a role yet.
 
 ## Not done yet
 

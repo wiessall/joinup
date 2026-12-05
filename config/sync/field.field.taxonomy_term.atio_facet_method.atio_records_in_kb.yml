@@ -1,0 +1,28 @@
+uuid: 27e032b7-80ea-42b1-be8e-e96557ba38e5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_records_in_kb
+    - taxonomy.vocabulary.atio_facet_method
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: V0f9cm90C96FV8Zbtlzm6rSidkCsd_R4Fx59W1kzBX8
+id: taxonomy_term.atio_facet_method.atio_records_in_kb
+field_name: atio_records_in_kb
+entity_type: taxonomy_term
+bundle: atio_facet_method
+label: 'Records in the knowledge base'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

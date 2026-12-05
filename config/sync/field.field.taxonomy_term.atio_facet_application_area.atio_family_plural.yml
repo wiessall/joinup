@@ -1,0 +1,24 @@
+uuid: 9bf44ff7-4e28-4127-8778-d57b9d1e6edc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_family_plural
+    - taxonomy.vocabulary.atio_facet_application_area
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: qvBHVHrYNv0RUs9dOLBCmccCpVerNhPBm9hK2oceau8
+id: taxonomy_term.atio_facet_application_area.atio_family_plural
+field_name: atio_family_plural
+entity_type: taxonomy_term
+bundle: atio_facet_application_area
+label: 'Plural used in family names'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

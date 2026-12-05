@@ -1,0 +1,25 @@
+uuid: 36801abd-8abd-4c84-9d31-501b8d695a15
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: B9woarTfNfbfaQpD9F69emUykd_bpZjc-dulWrGg1kk
+id: taxonomy_term.atio_agrovoc_uri
+field_name: atio_agrovoc_uri
+entity_type: taxonomy_term
+type: uri
+settings:
+  max_length: 2048
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

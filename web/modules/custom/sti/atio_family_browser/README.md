@@ -100,9 +100,8 @@ converted from the 11 November 2026 CSV files.
 
 ## Open points
 
-- Grant the permission (supereditor or curator) and add a menu link to
-  `/atiokb/families` in the ATIO menu; the module is not in the configuration
-  export yet.
+- Grant the upload permission to a role (supereditor or curator) and move the
+  menu link from the main menu to the ATIO space once that exists.
 - The upload page itself (choosing files, the check report) was tested outside
   Drupal only; on the site the upload was driven through its API.
 - The web server should compress `application/json` (about 11 MB of data

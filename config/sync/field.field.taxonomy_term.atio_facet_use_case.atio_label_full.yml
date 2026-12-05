@@ -1,0 +1,24 @@
+uuid: fc328f8d-9bde-49c7-bf85-50ef43d7cc19
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_label_full
+    - taxonomy.vocabulary.atio_facet_use_case
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: e0gkXttyYG2mA-wNJWx2bjvvchb6VHZdZStIW8XBcbM
+id: taxonomy_term.atio_facet_use_case.atio_label_full
+field_name: atio_label_full
+entity_type: taxonomy_term
+bundle: atio_facet_use_case
+label: 'Full label'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

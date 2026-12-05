@@ -1,0 +1,15 @@
+uuid: 4b790ae2-e229-49d6-a556-24a43d539284
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: TPDghBlx56IgpOmT9GM9jLhaJtYS8nA1MstbxHvCfgk
+id: atio_facets
+label: 'ATIO facet vocabularies'
+description: 'The six facet vocabularies of ATIO’s register, imported from an uploaded release.'
+source_type: JSON
+module: null
+shared_configuration: {  }

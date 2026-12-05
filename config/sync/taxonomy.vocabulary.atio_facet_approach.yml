@@ -1,0 +1,14 @@
+uuid: 88f5d58a-4679-4d81-a0e6-e081e4a3a67d
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: _hB3Ch1aJ4ald8s8f0QUDKvsmI6AttRPNtSB7ut47c0
+name: 'ATIO facet: Ideological approach'
+vid: atio_facet_approach
+description: 'The approach or set of values the innovation follows. Imported from ATIO’s vocabulary register; do not edit terms by hand.'
+weight: 0
+new_revision: false
