@@ -1,11 +1,6 @@
-uuid: df46dcd7-de93-43f0-b297-e0b89f6899a7
 langcode: en
 status: true
-dependencies:
-  enforced:
-    module:
-      - sti_rdf
-      - migrate_plus
+dependencies: {  }
 id: teca_owners
 class: null
 field_plugin_method: null
@@ -14,97 +9,125 @@ migration_tags:
   - IRD
   - owner
 migration_group: ird_import_group
-label: 'IRD owner (organisation) importer'
+label: 'TECA organisations → owner'
 source:
   plugin: url
   data_fetcher_plugin: file
   data_parser_plugin: json
   urls:
-    - modules/custom/sti/import_ird_jsons/sources/teca_owners.json
-  constants:
-    DEFAULT_STATE: published
+    - ../migration_files/std/teca_owners_v02.json
   item_selector: records
   fields:
     -
       name: id
-      label: 'Org source ID'
       selector: id
     -
       name: title
-      label: Title
       selector: title
     -
+      name: acronym
+      selector: field_acronym
+    -
       name: description
-      label: Description
       selector: description
     -
-      name: acronym
-      label: Acronym
-      selector: acronym
-    -
-      name: country
-      label: Country
-      selector: country
+      name: country_code
+      selector: field_country_origin
     -
       name: link
-      label: Website
-      selector: link
+      selector: webpage
     -
-      name: owner_type
-      label: 'Org type'
-      selector: owner_type
+      name: org_type
+      selector: field_organization_type
   ids:
     id:
       type: string
 process:
-  title:
-    plugin: skip_on_empty
-    method: row
-    message: 'Skipped: no title'
+  _existing:
+    plugin: entity_fuzzy_lookup
     source: title
+    entity_type: node
+    bundle: owner
+    llm_model: gemini-2.5-flash
+    llm_url: 'https://generativelanguage.googleapis.com/v1beta/openai'
+    llm_think: false
+    llm_context:
+      - field_acronym
+      - field_country_origin
+      - webpage
+      - description
+  _new:
+    -
+      plugin: callback
+      callable: is_null
+      source: '@_existing'
+    -
+      plugin: skip_on_empty
+      method: row
+      message: 'Owner exists already; left unchanged'
+  title: title
   type:
     plugin: default_value
     default_value: owner
-  field_state:
-    plugin: default_value
-    default_value: published
-  acronym: acronym
-  country:
-    -
-      plugin: skip_on_empty
-      method: process
-      source: country
-    -
-      plugin: entity_generate
-      entity_type: taxonomy_term
-      bundle_key: vid
-      bundle: country
-      value_key: name
-      ignore_case: true
-  link/uri:
+  field_acronym: acronym
+  webpage/uri:
     plugin: skip_on_empty
     method: process
     source: link
-  owner_type:
+  description/value:
+    plugin: skip_on_empty
+    method: process
+    source: description
+  description/format:
+    plugin: default_value
+    default_value: basic_html
+  field_country_origin:
     -
       plugin: skip_on_empty
+      source: country_code
       method: process
-      source: owner_type
     -
-      plugin: sub_process
-      process:
-        target_id:
-          plugin: entity_generate
-          source: value
-          entity_type: taxonomy_term
-          bundle_key: vid
-          bundle: owner_type
-          value_key: name
-          ignore_case: true
+      plugin: entity_lookup
+      entity_type: taxonomy_term
+      bundle_key: vid
+      bundle: fao_spatial
+      value_key: iso_code
+  field_organization_type:
+    -
+      plugin: skip_on_empty
+      source: org_type
+      method: process
+    -
+      plugin: entity_fuzzy_lookup
+      entity_type: taxonomy_term
+      bundle: owner_type
+  _filled:
+    -
+      plugin: callback
+      callable: array_filter
+      source:
+        - link
+        - description
+        - '@field_country_origin'
+    -
+      plugin: callback
+      callable: count
+  field_state:
+    plugin: static_map
+    source: '@_filled'
+    map:
+      3: published
+    default_value: needs_update
+  status:
+    plugin: static_map
+    source: '@_filled'
+    map:
+      3: 1
+    default_value: 0
 destination:
   plugin: 'entity:node'
   default_bundle: owner
 idMap: {  }
 migration_dependencies:
-  required: {  }
-  optional: {  }
+  required:
+    - fao_spatial_terms

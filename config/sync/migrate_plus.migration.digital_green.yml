@@ -24,7 +24,7 @@ source:
   urls:
     - ../migration_files/std/digital_green_v02.json
   constants:
-    COLLECTION_SHORT_ID: digtal-green
+    COLLECTION_SHORT_ID: digital-green
     DEFAULT_OWNER_TITLE: 'Digital Green'
     DEFAULT_CONTACT_EMAIL: tristan.wiessalla@fao.org
     DEFAULT_LANGUAGE: English
