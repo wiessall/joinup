@@ -7,7 +7,7 @@ services:
       ddev_default: null
       default: null
     restart: "no"
-    container_name: ddev-${DDEV_SITENAE}-ollama
+    container_name: ddev-${DDEV_SITENAME}-ollama
     labels:
       com.ddev.site-name: ${DDEV_SITENAME}
       com.ddev.approot: ${DDEV_APPROOT}
