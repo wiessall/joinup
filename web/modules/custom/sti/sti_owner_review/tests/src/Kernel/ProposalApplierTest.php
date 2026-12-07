@@ -271,4 +271,42 @@ final class ProposalApplierTest extends KernelTestBase {
     return $owner;
   }
 
+
+  /**
+   * A proposed country is a code (ISO alpha-2, or M49 for a region): accepted, it sets that term; an unknown code
+   * saves nothing.
+   */
+  public function testCountryIsSetByIsoCode(): void {
+    Vocabulary::create(['vid' => 'fao_spatial', 'name' => 'Countries'])->save();
+    foreach (['iso_code_2', 'm49_code'] as $code_field) {
+      FieldStorageConfig::create(['field_name' => $code_field, 'entity_type' => 'taxonomy_term', 'type' => 'string'])->save();
+      FieldConfig::create(['field_name' => $code_field, 'entity_type' => 'taxonomy_term', 'bundle' => 'fao_spatial', 'label' => $code_field])->save();
+    }
+    FieldStorageConfig::create(['field_name' => ProposalApplier::COUNTRY_FIELD, 'entity_type' => 'node', 'type' => 'entity_reference',
+      'settings' => ['target_type' => 'taxonomy_term']])->save();
+    FieldConfig::create(['field_name' => ProposalApplier::COUNTRY_FIELD, 'entity_type' => 'node', 'bundle' => 'owner', 'label' => 'Country'])->save();
+    $malawi = Term::create(['vid' => 'fao_spatial', 'name' => 'Malawi', 'iso_code_2' => 'MW', 'm49_code' => '454']);
+    $malawi->save();
+    $eastern_africa = Term::create(['vid' => 'fao_spatial', 'name' => 'Eastern Africa', 'm49_code' => '014']);
+    $eastern_africa->save();
+
+    $owner = $this->owner('DAES', ['country' => 'mw']);
+    $this->applier->accept($owner, ['country']);
+    $this->assertSame((string) $malawi->id(), (string) $this->reload($owner)->get(ProposalApplier::COUNTRY_FIELD)->target_id);
+
+    $regional = $this->owner('ASARECA', ['country' => '014']);
+    $this->applier->accept($regional, ['country']);
+    $this->assertSame((string) $eastern_africa->id(), (string) $this->reload($regional)->get(ProposalApplier::COUNTRY_FIELD)->target_id);
+
+    $unknown = $this->owner('Somewhere', ['country' => 'XX']);
+    try {
+      $this->applier->accept($unknown, ['country']);
+      $this->fail('An unknown country code was accepted.');
+    }
+    catch (\InvalidArgumentException) {
+    }
+    $this->assertTrue($this->reload($unknown)->get(ProposalApplier::COUNTRY_FIELD)->isEmpty());
+    $this->assertTrue(ProposalApplier::isPending($this->reload($unknown)));
+  }
+
 }

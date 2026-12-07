@@ -15,7 +15,7 @@ migration_tags:
   - IRD
   - solution
 migration_group: ird_import_group
-label: 'TECA'
+label: 'TECA – Technologies and Practices for Small Agricultural Producers'
 source:
   plugin: url
   data_fetcher_plugin: file
@@ -23,7 +23,7 @@ source:
   urls:
     - ../migration_files/std/teca_v02.json
   constants:
-    COLLECTION_SHORT_ID: teca
+    COLLECTION_SHORT_ID: fao-teca
     DEFAULT_OWNER_TITLE: 'TECA'
     DEFAULT_CONTACT_EMAIL: tristan.wiessalla@fao.org
     DEFAULT_LANGUAGE: English

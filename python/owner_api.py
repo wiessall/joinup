@@ -21,6 +21,7 @@ import json
 import os
 import sys
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 
 import requests
 
@@ -68,6 +69,9 @@ def pages(s: requests.Session, url: str, params: dict, included: dict | None = N
             included.update({i["id"]: i["attributes"] for i in body.get("included", [])})
         yield from body["data"]
         url, params = body.get("links", {}).get("next", {}).get("href"), None
+        if url:   # Drupal writes next links with the site's own host: keep the one we were given
+            nxt, start = urlsplit(url), urlsplit(r.url)
+            url = urlunsplit((start.scheme, start.netloc, nxt.path, nxt.query, ""))
 
 
 def related(item: dict, field: str) -> list[str]:
@@ -90,6 +94,7 @@ def pull(base: str, out: Path) -> None:
             "webpage": (a.get("webpage") or {}).get("uri"),
             "description": (a.get("description") or {}).get("value"),
             "proposal_status": proposal_status(a.get("field_ai_proposal")),
+            "proposed": proposed_fields(a.get("field_ai_proposal")),
             "solutions": [],
         }
     uuids = list(owners)
@@ -114,6 +119,14 @@ def proposal_status(raw: str | None) -> str | None:
         return "unreadable"
 
 
+def proposed_fields(raw: str | None) -> list[str]:
+    """The fields a proposal already proposes, e.g. ["country", "webpage"]."""
+    try:
+        return sorted((json.loads(raw) or {}).get("fields") or {}) if raw else []
+    except (ValueError, AttributeError):
+        return []
+
+
 PROVENANCE = ("source_type", "evidence_url", "model", "date", "confidence", "reason", "rejected_websites")
 
 
@@ -121,7 +134,9 @@ def build_proposal(current_raw: str | None, record: dict) -> str | None:
     """The field_ai_proposal value to write, or None: nothing to propose, or a curator already decided."""
     if proposal_status(current_raw) not in (None, "pending"):
         return None
-    fields = {k: record[k] for k in ("webpage", "parent") if record.get(k)}
+    if record.get("country_only"):   # a later country round: added to the proposal waiting for a curator
+        return add_to_pending(current_raw, record)
+    fields = {k: record[k] for k in ("webpage", "parent", "country") if record.get(k)}
     # A search-only description is proposed too; the review form flags it and leaves it unticked.
     description = record.get("description") or record.get("draft_description")
     if description:
@@ -132,13 +147,29 @@ def build_proposal(current_raw: str | None, record: dict) -> str | None:
                       ensure_ascii=False)
 
 
+def add_to_pending(current_raw: str | None, record: dict) -> str | None:
+    """The pending proposal with the fields it lacks (country, perhaps parent) added; what it already proposes and
+    its provenance stay. The addition records its own provenance under "added"."""
+    current = json.loads(current_raw) if current_raw else {"status": "pending", "fields": {}}
+    new = {k: record[k] for k in ("country", "parent") if record.get(k) and k not in current["fields"]}
+    if not new:
+        return None
+    current["fields"] |= new
+    current["added"] = current.get("added", []) + [{"fields": sorted(new)} | {k: record[k] for k in PROVENANCE if k in record}]
+    return json.dumps(current, ensure_ascii=False)
+
+
 def push(base: str, proposals: Path) -> None:
     s = session(base)
-    written = skipped = failed = 0
+    written = skipped = failed = gone = 0
     for p in json.loads(proposals.read_text())["records"]:
         url = f"{base}/jsonapi/node/owner/{p['uuid']}"
         # Read just before writing, so a decision taken since the pull is never overwritten.
         r = s.get(url, timeout=60)
+        if r.status_code == 404:   # deleted since enrichment, e.g. merged into another owner
+            gone += 1
+            print(f"  {p['uuid']} ({p.get('title', '')}): owner no longer exists, skipped", file=sys.stderr)
+            continue
         r.raise_for_status()
         value = build_proposal(r.json()["data"]["attributes"].get("field_ai_proposal"), p)
         if value is None:
@@ -153,8 +184,8 @@ def push(base: str, proposals: Path) -> None:
                   f"'submit owner proposals'?)", file=sys.stderr)
         else:
             written += 1
-    print(f"{written} proposals written, {skipped} skipped (nothing to propose, or already decided), {failed} failed",
-          file=sys.stderr)
+    print(f"{written} proposals written, {skipped} skipped (nothing to propose, or already decided), "
+          f"{gone} owners no longer exist, {failed} failed", file=sys.stderr)
     sys.exit(1 if failed else 0)
 
 

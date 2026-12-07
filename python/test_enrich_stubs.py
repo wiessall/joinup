@@ -93,7 +93,34 @@ def test_parent_is_proposed(monkeypatch):
     assert E.enrich(STUB)["parent"] == "FAO"
 
 
-def test_complete_means_webpage_and_description_filled():
-    assert not E.complete({"webpage": "https://x.org", "description": "<p> </p>"})
-    assert not E.complete({"description": "Farmers."})
-    assert E.complete({"webpage": "https://x.org", "description": "Farmers."})
+def test_complete_means_webpage_description_and_country_filled():
+    assert not E.complete({"webpage": "https://x.org", "description": "<p> </p>", "country": "Malawi"})
+    assert not E.complete({"description": "Farmers.", "country": "Malawi"})
+    assert not E.complete({"webpage": "https://x.org", "description": "Farmers."})
+    assert E.complete({"webpage": "https://x.org", "description": "Farmers.", "country": "Malawi"})
+
+
+def test_country_line_is_read():
+    assert E.country("WEBSITE: https://a.org\nPARENT: none\n**COUNTRY:** mw") == "MW"
+    assert E.country("COUNTRY: 014") == "014"   # a region, by its M49 code
+    assert E.country("COUNTRY: none") is None
+    assert E.country("no country line") is None
+
+
+def test_only_a_missing_country_is_proposed(monkeypatch):
+    # Webpage and description filled: no page is judged and no description proposed, only the country.
+    fake(monkeypatch, [], {}, judge=lambda text: (_ for _ in ()).throw(AssertionError("page judged")))
+    monkeypatch.setattr(E, "find_websites", lambda ctx: ([], "WEBSITE: none\nPARENT: none\nCOUNTRY: MW"))
+    out = E.enrich(STUB | {"webpage": "https://daes.mw", "description": "Extension services."})
+    assert out["country"] == "MW" and "description" not in out and "draft_description" not in out
+    # A country already set is not proposed again.
+    assert "country" not in E.enrich(STUB | {"country": "Malawi"})
+
+
+def test_which_owners_are_enriched():
+    assert E.wanted({"title": "x"})                                                  # nothing yet
+    assert E.wanted({"proposal_status": "pending"})                                  # proposal waiting, no country
+    assert not E.wanted({"proposal_status": "pending", "country": "Malawi"})
+    assert not E.wanted({"proposal_status": "pending", "proposed": ["country", "webpage"]})   # already asked
+    assert not E.wanted({"proposal_status": "reviewed"})                             # a curator decided
+    assert E.country_only({"proposal_status": "pending"})

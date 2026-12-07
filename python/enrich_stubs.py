@@ -59,7 +59,10 @@ def find_websites(ctx: str) -> tuple[list[str], str]:
         "Reply with up to three lines, most likely first, each exactly 'WEBSITE: <url>' with a URL you found in "
         "your search. Reply 'WEBSITE: none' only if nothing about this organization can be found.\n"
         "Then one line 'PARENT: <full name>' if it is a programme, project, unit, office or subsidiary of another "
-        "organization, or 'PARENT: none'.")
+        "organization, or 'PARENT: none'.\n"
+        "Then one line 'COUNTRY: <code>' for where it is based: the ISO 3166-1 alpha-2 code of its country if it is "
+        "based in one (its headquarters); for a regional organisation the code of its region from this list; "
+        f"001 for a global or international one; 'COUNTRY: none' if you are not sure. Regions: {regions()}.")
     response = G._generate_with_retry(model=G.MODEL_NAME, contents=prompt,
                                       config=G.GenerateContentConfig(tools=[G.Tool(google_search=G.GoogleSearch())]))
     raw = response.text or ""
@@ -76,6 +79,22 @@ def parent(raw: str) -> str | None:
     m = re.search(r"PARENT:\W*([^\n*]+)", raw)
     name = m.group(1).strip(" .*") if m else ""
     return None if not name or name.lower() == "none" else name
+
+
+SPATIAL = Path(__file__).resolve().parents[1] / "web/modules/custom/sti/sti_reference/data/fao_spatial.json"
+
+
+def regions() -> str:
+    """The regions of fao_spatial with their UN M49 codes, for the prompt: "001 World, 002 Africa, …"."""
+    terms = json.loads(SPATIAL.read_text(encoding="utf-8"))
+    return ", ".join(f"{t['m49']} {t['name']}" for t in terms if not t.get("iso_code_2") and t.get("m49"))
+
+
+def country(raw: str) -> str | None:
+    """The COUNTRY line's code: ISO alpha-2 for a country ("MW"), M49 for a region or the world ("014", "001").
+    Drupal looks it up in fao_spatial when the proposal is accepted."""
+    m = re.search(r"COUNTRY:\W*([A-Za-z]{2}|\d{3})\b", raw)
+    return m.group(1).upper() if m and m.group(1).lower() != "no" else None
 
 
 def fetch(url: str) -> tuple[str, str, object] | None:
@@ -125,6 +144,12 @@ def enrich(stub: dict) -> dict | None:
         found, out["website_answer"] = find_websites(ctx)
         if p := parent(out["website_answer"]):
             out["parent"] = p
+        if not stub.get("country") and (c := country(out["website_answer"])):
+            out["country"] = c
+        if country_only(stub):   # the rest is filled, or already proposed and waiting for a curator
+            out["country_only"] = True
+            out["rejected_websites"] = rejected
+            return out
         candidates = list(dict.fromkeys(u for u in candidates + found if u))[:MAX_CANDIDATES]
         judged = 0
         for url in candidates:
@@ -152,17 +177,37 @@ def enrich(stub: dict) -> dict | None:
     return out
 
 
-def complete(stub: dict) -> bool:
-    """Nothing for enrichment to add: it proposes a webpage and a description, and both are filled. Which owners are
-    incomplete at all is Drupal's call (the record status `pull` filters on)."""
+def has_page_and_description(stub: dict) -> bool:
     return bool(stub.get("webpage")) and bool(re.sub(r"<[^>]+>", "", stub.get("description") or "").strip())
 
 
+def country_only(stub: dict) -> bool:
+    """Only where the owner is based is asked: its webpage and description are filled, or a proposal for them is
+    pending. push adds the country to that pending proposal instead of replacing it."""
+    return has_page_and_description(stub) or stub.get("proposal_status") == "pending"
+
+
+def wanted(stub: dict) -> bool:
+    """To enrich: incomplete and without a proposal; or with a pending proposal but no country yet. A decided
+    proposal (reviewed, rejected) is a curator's call and is left alone."""
+    if stub.get("proposal_status") == "pending":   # a proposed country waits for the curator like the rest
+        return not stub.get("country") and "country" not in stub.get("proposed", [])
+    return not stub.get("proposal_status") and not complete(stub)
+
+
+def complete(stub: dict) -> bool:
+    """Nothing for enrichment to add: it proposes a webpage, a description and a country, and all are filled. Which
+    owners are incomplete at all is Drupal's call (the record status `pull` filters on)."""
+    return has_page_and_description(stub) and bool(stub.get("country"))
+
+
 def main(src: Path, dst: Path) -> None:
+    if not SPATIAL.exists():   # otherwise every call would fail inside the retry loop, logged as "retry next run"
+        sys.exit(f"Missing {SPATIAL}: the country question lists its regions.")
     done = json.loads(dst.read_text())["records"] if dst.exists() else []
     seen = {r["uuid"] for r in done}
     todo = [s for s in json.loads(src.read_text())["records"]
-            if s["uuid"] not in seen and not s.get("proposal_status") and not complete(s)]
+            if s["uuid"] not in seen and wanted(s)]
     failed = 0
     for start in range(0, len(todo), G.BATCH_SIZE):
         with ThreadPoolExecutor(max_workers=G.MAX_CONCURRENT_WORKERS) as pool:
