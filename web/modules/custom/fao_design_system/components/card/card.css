@@ -12,6 +12,10 @@
   flex: 1 1 auto;
 }
 
+.fao-card .card-link {
+  margin-top: auto;
+}
+
 /* Keep the title start aligned when a card has no category or image. */
 .fao-card .title-category {
   height: 1.5em;

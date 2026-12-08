@@ -3,16 +3,15 @@ langcode: en
 status: true
 dependencies:
   config:
-    - block_content.type.fao_card
-    - block_content.type.fao_content
-    - block_content.type.fao_hero_banner
     - page_manager.page.homepage
     - views.view.homepage_topics
-    - views.view.in_the_spotlight
-    - views.view.latest_news
-    - views.view.upcoming_event
+  content:
+    - 'block_content:fao_card:a7f1246a-617e-46e7-9b97-b9ac60126541'
+    - 'block_content:fao_card:af82249f-dfa0-404c-b804-f4b1cb6d57c1'
+    - 'block_content:fao_card:fd8d98e4-6d09-4dec-b4c2-ffe63f21abf3'
+    - 'block_content:fao_hero_banner:c19da00a-4d90-4930-862f-739a630255b1'
   module:
-    - joinup_front_page
+    - block_content
     - layout_builder
     - layout_discovery
     - user
@@ -60,32 +59,6 @@ variant_settings:
             view_mode: full
           weight: 1
           additional: {  }
-      third_party_settings: {  }
-    -
-      layout_id: layout_twocol_section
-      layout_settings:
-        label: ''
-        context_mapping: {  }
-        column_widths: 75-25
-        custom_id: null
-        custom_classes: ''
-        custom_class_choose: null
-        custom_styles: null
-        custom_data_attributes: null
-        regions:
-          first:
-            region_id: null
-            region_class_choose: null
-            region_classes: ''
-            region_styles: null
-            region_data: null
-          second:
-            region_id: null
-            region_class_choose: null
-            region_classes: ''
-            region_styles: null
-            region_data: null
-      components: {  }
       third_party_settings: {  }
     -
       layout_id: layout_threecol_section
@@ -158,76 +131,6 @@ variant_settings:
             status: true
             info: ''
             view_mode: full
-          weight: 0
-          additional: {  }
-      third_party_settings: {  }
-    -
-      layout_id: layout_onecol
-      layout_settings:
-        label: 'In the Spotlight section'
-        context_mapping: {  }
-      components:
-        26488b6d-5ac8-4c62-a3dc-137f6dced5c5:
-          uuid: 26488b6d-5ac8-4c62-a3dc-137f6dced5c5
-          region: content
-          configuration:
-            id: 'views_block:in_the_spotlight-block'
-            label: ''
-            label_display: visible
-            provider: views
-            context_mapping: {  }
-            views_label: ''
-            items_per_page: null
-          weight: 0
-          additional: {  }
-      third_party_settings: {  }
-    -
-      layout_id: layout_twocol_section
-      layout_settings:
-        label: 'News and events'
-        column_widths: 50-50
-      components:
-        52bba3fe-70ac-478a-9bda-2bbb24a9a8a1:
-          uuid: 52bba3fe-70ac-478a-9bda-2bbb24a9a8a1
-          region: first
-          configuration:
-            id: 'views_block:latest_news-block'
-            label: ''
-            label_display: visible
-            provider: views
-            context_mapping: {  }
-            views_label: ''
-            items_per_page: null
-          weight: 0
-          additional: {  }
-        8fc92d7e-8761-4b54-b538-d95432184ca2:
-          uuid: 8fc92d7e-8761-4b54-b538-d95432184ca2
-          region: second
-          configuration:
-            id: 'views_block:upcoming_event-block'
-            label: ''
-            label_display: visible
-            provider: views
-            context_mapping: {  }
-            views_label: ''
-            items_per_page: null
-          weight: 1
-          additional: {  }
-      third_party_settings: {  }
-    -
-      layout_id: layout_onecol
-      layout_settings:
-        label: Explore
-      components:
-        1fed7729-7ac7-48e1-82a3-d915f3545d9c:
-          uuid: 1fed7729-7ac7-48e1-82a3-d915f3545d9c
-          region: content
-          configuration:
-            id: joinup_front_page_explore_block
-            label: Explore
-            label_display: visible
-            provider: joinup_front_page
-            context_mapping: {  }
           weight: 0
           additional: {  }
       third_party_settings: {  }

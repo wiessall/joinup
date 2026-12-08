@@ -1,0 +1,35 @@
+/* Half of .hero-banner min-heights. min-height so the caption can grow. */
+.hero-banner.hero-banner--half {
+  min-height: 30vh;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.hero-banner.hero-banner--half:before {
+  content: none;
+}
+
+.hero-banner.hero-banner--half .hero-caption,
+.hero-banner.hero-banner--half .hero-caption * {
+  background-color: transparent;
+  color: var(--on-primary-light, #1c4767);
+}
+
+@media (min-width: 768px) {
+  .hero-banner.hero-banner--half {
+    min-height: 148px;
+    padding: 1rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .hero-banner.hero-banner--half {
+    min-height: 199px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-banner.hero-banner--half {
+    min-height: 238px;
+  }
+}

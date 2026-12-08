@@ -1,0 +1,35 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Hero text
+status: stable
+description: 'Half-height variant of the FAO hero banner. Grows with the caption instead of a fixed height.'
+
+props:
+  type: object
+  properties:
+    category:
+      type: string
+      title: Category
+      description: 'Short label above the title, usually the content type name.'
+    title:
+      type: string
+      title: Title
+    url:
+      type: string
+      title: Title link
+      description: 'Optional URL wrapping the title.'
+    image_url:
+      type: string
+      title: Background image URL
+      description: 'Optional cover background. The design system centers and covers it.'
+    heading_level:
+      type: integer
+      title: Heading level
+      enum: [1, 2, 3, 4, 5, 6]
+      default: 1
+
+slots:
+  contextual:
+    title: Contextual links
+  summary:
+    title: Summary
+    description: 'Supporting copy, usually the solution description.'

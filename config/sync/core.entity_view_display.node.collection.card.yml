@@ -1,0 +1,128 @@
+uuid: 119e853b-ddbb-4cb2-b0cf-ff726ade97a3
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.card
+    - field.field.node.collection.closed_group
+    - field.field.node.collection.collection_banner
+    - field.field.node.collection.contact
+    - field.field.node.collection.description
+    - field.field.node.collection.field_impact_sdgs
+    - field.field.node.collection.field_licence
+    - field.field.node.collection.field_mappings
+    - field.field.node.collection.field_state
+    - field.field.node.collection.field_topic
+    - field.field.node.collection.field_use_cases
+    - field.field.node.collection.keywords
+    - field.field.node.collection.last_content_deletion
+    - field.field.node.collection.logo
+    - field.field.node.collection.newsletter
+    - field.field.node.collection.owner
+    - field.field.node.collection.short_id
+    - field.field.node.collection.site_featured
+    - field.field.node.collection.spatial_coverage
+    - field.field.node.collection.webpage
+    - image.style.tile_item
+    - node.type.collection
+  module:
+    - entity_form_field_label
+    - layout_builder
+    - smart_trim
+    - svg_image
+    - template_suggestion
+    - user
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: node.collection.card
+targetEntityType: node
+bundle: collection
+mode: card
+content:
+  collection_banner:
+    type: image
+    label: hidden
+    settings:
+      image_link: ''
+      image_style: tile_item
+      image_loading:
+        attribute: lazy
+      svg_attributes:
+        width: null
+        height: null
+      svg_render_as_image: true
+    third_party_settings:
+      entity_form_field_label:
+        new_label: ''
+        rewrite_label: 0
+      template_suggestion:
+        template_suggestion: ''
+    weight: 0
+    region: content
+  description:
+    type: smart_trim
+    label: hidden
+    settings:
+      trim_length: 150
+      trim_type: chars
+      trim_suffix: ...
+      wrap_output: false
+      wrap_class: trimmed
+      more:
+        display_link: false
+        target_blank: false
+        link_trim_only: false
+        class: more-link
+        text: More
+        aria_label: 'Read more about [node:title]'
+      summary_handler: full
+      trim_options:
+        text: false
+        trim_zero: false
+        replace_tokens: false
+    third_party_settings:
+      entity_form_field_label:
+        new_label: ''
+        rewrite_label: 0
+      template_suggestion:
+        template_suggestion: ''
+    weight: 1
+    region: content
+hidden:
+  closed_group: true
+  collection_settings: true
+  contact: true
+  featured: true
+  field_impact_sdgs: true
+  field_licence: true
+  field_mappings: true
+  field_state: true
+  field_topic: true
+  field_use_cases: true
+  join_collection: true
+  keywords: true
+  langcode: true
+  last_content_deletion: true
+  last_update: true
+  links: true
+  logo: true
+  members: true
+  newsletter: true
+  node_collection_listing_content_inline_facets: true
+  node_collection_listing_content_top: true
+  og_group: true
+  owner: true
+  private_message_link: true
+  published_at: true
+  read_more: true
+  report: true
+  search_api_excerpt: true
+  short_id: true
+  site_featured: true
+  solutions: true
+  spatial_coverage: true
+  uri: true
+  uuid: true
+  webpage: true

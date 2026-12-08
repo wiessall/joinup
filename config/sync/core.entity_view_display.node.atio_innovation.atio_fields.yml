@@ -1976,6 +1976,7 @@ hidden:
   atio_country_origin: true
   atio_curation_notes: true
   atio_derived_from: true
+  atio_fields_view: true
   atio_form_of_innovation: true
   atio_geo_scale: true
   atio_grassroot_partner: true
@@ -2015,5 +2016,6 @@ hidden:
   private_message_link: true
   published_at: true
   search_api_excerpt: true
+  sti_dedupe_possibly_same: true
   uri: true
   uuid: true

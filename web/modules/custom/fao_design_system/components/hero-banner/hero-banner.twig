@@ -6,6 +6,8 @@
 {% set loop = loop ?? true %}
 {% set muted = muted ?? true %}
 {% set link_url = link_url|default('') %}
+{% set heading_level = heading_level|default(2) %}
+{% set heading_tag = heading_level in [2, 3, 4, 5, 6] ? 'h' ~ heading_level : 'h2' %}
 {% set has_video = video_url|trim is not empty %}
 
 {% set category_content %}{% block category %}{{ category|default('') }}{% endblock %}{% endset %}
@@ -29,10 +31,10 @@
           <h6 class="title-category">{{ category_content }}</h6>
         {% endif %}
         {% if title_content|trim is not empty %}
-          <h5 class="title-link">{% if link_url|trim is not empty %}<a href="{{ link_url }}">{% endif %}{{ title_content }}{% if link_url|trim is not empty %}</a>{% endif %}</h5>
+          <{{ heading_tag }} class="title-link">{% if link_url|trim is not empty %}<a href="{{ link_url }}">{% endif %}{{ title_content }}{% if link_url|trim is not empty %}</a>{% endif %}</{{ heading_tag }}>
         {% endif %}
         {% if summary_content|trim is not empty %}
-          <p>{{ summary_content }}</p>
+          <div class="hero-summary">{{ summary_content }}</div>
         {% endif %}
       </div>
     </div>

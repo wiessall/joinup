@@ -1,37 +1,40 @@
 
-{% set media_markup = media|render %}
-{% set logo_markup = logo|render %}
-{% set meta_markup = meta|render %}
-{% set tags_markup = tags|render %}
-{% set actions_markup = actions|render %}
-{% set has_media = media_markup|trim is not empty %}
-{% set tag = title_tag|default('h1') %}
-{% set classes = [
-    'fao-group-hero',
-    'fao-group-hero--' ~ variant|default('band'),
-    has_media ? 'fao-group-hero--has-media',
-] %}
+{% set image_url = image_url|default('') %}
+{% set description_content = description|default('')|render %}
+{% if description_content|trim %}
+  {% set description_markup = description_content %}
+{% else %}
+  {% set description_markup = short_description|default('') %}
+{% endif %}
+{% set tabs_markup = tabs|default('')|render %}
+{% set meta_markup = meta|default('')|render %}
+{% set actions_markup = actions|default('')|render %}
+{% set has_details = meta_markup|trim is not empty or actions_markup|trim is not empty %}
+{% set has_lower = tabs_markup|trim is not empty or has_details %}
 
-<div{{ attributes.addClass(classes) }}>
-  {% if has_media %}
-    <div class="fao-group-hero__media">{{ media_markup }}</div>
+
+<div{{ attributes.addClass('fao-group-hero') }}>
+  {{ include('fao_design_system:hero-banner', {
+    image_url: image_url,
+    title: title,
+    heading_level: 5,
+    summary: description_markup
+  }, with_context = false) }}
+  {% if has_lower %}
+    <div class="fao-group-hero__lower">
+      {% if tabs_markup|trim %}
+        <div class="fao-group-hero__tabs">{{ tabs_markup }}</div>
+      {% endif %}
+      {% if has_details %}
+        <div class="fao-group-hero__details">
+          {% if meta_markup|trim %}
+            <div class="fao-group-hero__meta">{{ meta_markup }}</div>
+          {% endif %}
+          {% if actions_markup|trim %}
+            <div class="fao-group-hero__actions">{{ actions_markup }}</div>
+          {% endif %}
+        </div>
+      {% endif %}
+    </div>
   {% endif %}
-  <div class="fao-group-hero__body">
-    {% if logo_markup|trim %}
-        <div class="fao-group-hero__logo">{{ logo_markup }}</div>
-    {% endif %}
-    <{{ tag }} class="fao-group-hero__title">
-        {%- if url %}<a href="{{ url }}">{{ title }}</a>{% else %}{{ title }}{% endif -%}
-    </{{ tag }}>
-    {% if meta_markup|trim %}
-      <div class="fao-group-hero__meta">{{ meta_markup }}</div>
-    {% endif %}
-    {% if tags_markup|trim %}
-        <div class="fao-group-hero__tags">{{ tags_markup }}</div>
-    {% endif %}
-  </div>
-  {% if actions_markup|trim %}
-    <div class="fao-group-hero__actions">{{ actions_markup }}</div>
-  {% endif %}
-  </div>
 </div>

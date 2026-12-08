@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Solution group header as the half-height text hero.
+ */
+#}
+{{ include('fao_design_system:hero-text', {
+  attributes: attributes,
+  category: node.type.entity.label,
+  title: label,
+  summary: content.description,
+  heading_level: title_in_header ? 3 : 2,
+  contextual: [title_prefix, title_suffix],
+}, false) }}

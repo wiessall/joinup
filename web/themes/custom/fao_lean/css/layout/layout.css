@@ -58,6 +58,20 @@
   width: 100%;
 }
 
+/* Views responsive grid stretches the cell, not the card inside it.
+   Pass that height down so h-100 on .fao-card matches the row. */
+.views-view-responsive-grid--horizontal .views-view-responsive-grid__item,
+.views-view-responsive-grid--horizontal .views-view-responsive-grid__item-inner {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.views-view-responsive-grid--horizontal .views-view-responsive-grid__item-inner > * {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
 /* Keep cards in the three-column Layout Builder section equal in height. */
 .layout--threecol-section > .layout__region:has(.fao-card) > * {
   display: flex;
