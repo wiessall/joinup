@@ -118,6 +118,12 @@ function fao_lean_preprocess_facets_summary_item_list(array &$variables): void {
  */
 function fao_lean_preprocess_node(array &$variables): void {
   if ($variables['view_mode'] === 'group_header') {
+    $variables['short_description'] = '';
+    $node = $variables['node'];
+    if ($node->bundle() === 'collection' && !$node->get('description')->isEmpty()) {
+      $description = $node->get('description')->first();
+      $variables['short_description'] = trim(strip_tags(text_summary($description->value, $description->format, 300)));
+    }
     $variables['title_in_header'] = _fao_lean_title_in_group_header(\Drupal::routeMatch()->getParameter('node'));
     $variables['#cache']['contexts'][] = 'route';
     return;
@@ -132,7 +138,7 @@ function fao_lean_preprocess_node(array &$variables): void {
   $variables['card'] = [
     'category' => (string) ($node->type->entity?->label() ?? ''),
     'meta' => (string) \Drupal::service('date.formatter')->format($node->getChangedTime(), 'custom', 'j M Y'),
-    'media' => _fao_lean_first_rendered($content, ['logo', 'field_image', 'field_logo', 'field_media']),
+    'media' => _fao_lean_first_rendered($content, ['collection_banner', 'logo', 'field_image', 'field_logo', 'field_media']),
     'text' => _fao_lean_first_rendered($content, ['atio_shorter_description', 'abstract', 'description', 'field_description', 'body']),
   ];
 }
@@ -188,6 +194,21 @@ function fao_lean_preprocess_input(array &$variables): void {
  */
 function fao_lean_preprocess_select(array &$variables): void {
   $variables['attributes']['class'][] = 'form-select';
+}
+
+/**
+ * Adds a view-mode field suggestion.
+ *
+ * Used so the claims display can use the FAO project-list-item table
+ * without changing field_claims on other displays.
+ */
+function fao_lean_theme_suggestions_field_alter(array &$suggestions, array $variables): void {
+  $element = $variables['element'];
+  $view_mode = $element['#view_mode'] ?? '';
+  if ($view_mode === '' || $view_mode === '_custom') {
+    return;
+  }
+  $suggestions[] = 'field__' . $element['#entity_type'] . '__' . $element['#field_name'] . '__' . $view_mode;
 }
 
 /**

@@ -9,7 +9,6 @@ dependencies:
     - field.field.node.collection.contact
     - field.field.node.collection.description
     - field.field.node.collection.field_impact_sdgs
-    - field.field.node.collection.field_licence
     - field.field.node.collection.field_mappings
     - field.field.node.collection.field_state
     - field.field.node.collection.field_topic
@@ -39,14 +38,6 @@ targetEntityType: node
 bundle: collection
 mode: view_mode_tile_horizontal
 content:
-  field_licence:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 1
-    region: content
   logo:
     type: responsive_image
     label: hidden
@@ -73,6 +64,7 @@ hidden:
   description: true
   featured: true
   field_impact_sdgs: true
+  field_licence: true
   field_mappings: true
   field_state: true
   field_topic: true

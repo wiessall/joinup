@@ -1,0 +1,19 @@
+uuid: 77e73ddb-8404-4c19-96e3-efd176125087
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_variant
+    - node.type.owner
+id: node.owner.field_variant
+field_name: field_variant
+entity_type: node
+bundle: owner
+label: 'Name variants seen in imports'
+description: 'Names of duplicates merged into this owner. Used to match later imports; not published.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -5,7 +5,8 @@ dependencies:
   config:
     - field.storage.node.field_topic
     - node.type.collection
-    - taxonomy.vocabulary.topic
+    - taxonomy.vocabulary.atio_challenges
+    - taxonomy.vocabulary.atio_themes
   module:
     - tmgmt_content
 third_party_settings:
@@ -25,10 +26,11 @@ settings:
   handler: 'default:taxonomy_term'
   handler_settings:
     target_bundles:
-      topic: topic
+      atio_challenges: atio_challenges
+      atio_themes: atio_themes
     sort:
       field: _none
       direction: asc
     auto_create: false
-    auto_create_bundle: ''
+    auto_create_bundle: atio_challenges
 field_type: entity_reference

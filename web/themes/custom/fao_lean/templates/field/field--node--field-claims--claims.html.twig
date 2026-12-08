@@ -1,0 +1,20 @@
+{#
+/**
+ * @file
+ * Source claims as an FAO design-system project list.
+ *
+ * .project-list-item styles apply to table rows, not to the div rows
+ * field_group would otherwise print.
+ */
+#}
+{% if items %}
+  <div class="project-list-item">
+    <table class="table table-bordered">
+      <tbody>
+        {% for item in items %}
+          {{ item.content }}
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}

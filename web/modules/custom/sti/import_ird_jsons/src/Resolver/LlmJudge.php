@@ -8,7 +8,11 @@ use GuzzleHttp\ClientInterface;
 use GuzzleHttp\Exception\GuzzleException;
 
 /**
- * Asks a local Ollama model about organisation names. Temperature 0, answers constrained by JSON schemas.
+ * Asks a model about organisation names. Temperature 0, answers constrained by JSON schemas.
+ *
+ * A base URL without a path ("http://ollama:11434") is Ollama's own API. A base URL with a path is an
+ * OpenAI-compatible API, e.g. Gemini's "https://generativelanguage.googleapis.com/v1beta/openai", called with the
+ * API key as a bearer token.
  *
  * Two questions:
  *   otherNames()  which names it knows the organisation by (English, original language, acronym, former names),
@@ -26,6 +30,7 @@ final class LlmJudge {
     private readonly string $kind = 'organisation',
     private readonly int $timeout = 120,
     private readonly ?bool $think = NULL,
+    private readonly ?string $apiKey = NULL,
   ) {}
 
   /**
@@ -40,8 +45,8 @@ final class LlmJudge {
    *
    * @return string[]
    */
-  public function otherNames(string $input): array {
-    $prompt = "A data import names {$this->aKind()} \"$input\" (possibly misspelt).\n"
+  public function otherNames(string $input, string $details = ''): array {
+    $prompt = "A data import names {$this->aKind()} \"$input\" (possibly misspelt).\n" . self::details($details)
       . "List the other names this {$this->kind} is known by: its name in English, its name in its own language, its "
       . "short and official names or code, and its current or former name if it was renamed. Only names you are sure "
       . "of. If it is not one {$this->kind}, or you do not know it, return an empty list.";
@@ -59,6 +64,8 @@ final class LlmJudge {
    *   Candidate ids and their descriptions (name, acronym).
    * @param string[] $otherNames
    *   Names the organisation is also known by, as context.
+   * @param string $details
+   *   What else the import says about it (acronym, country, description), as context.
    *
    * @return string|null
    *   The chosen candidate id, or NULL if the model answered "none".
@@ -66,7 +73,7 @@ final class LlmJudge {
    * @throws \RuntimeException
    *   When the call fails.
    */
-  public function choose(string $input, array $candidates, array $otherNames = []): ?string {
+  public function choose(string $input, array $candidates, array $otherNames = [], string $details = ''): ?string {
     if (!$candidates) {
       return NULL;
     }
@@ -80,7 +87,7 @@ final class LlmJudge {
       : "Spelling mistakes, translations, short and official names and a later name after a renaming do not make a "
         . "different {$this->kind}. A region, a group of several, or a neighbouring {$this->kind} with a similar name "
         . "is none of them.";
-    $prompt = "A data import refers to {$this->aKind()} as \"$input\"$aka.\n"
+    $prompt = "A data import refers to {$this->aKind()} as \"$input\"$aka.\n" . self::details($details)
       . "Which of these is it?\n$list\n\n"
       . "Answer with the id of the same {$this->kind}, or \"none\" if it is none of them. $rules When unsure, answer \"none\".";
     $answer = $this->ask($prompt, [
@@ -94,24 +101,53 @@ final class LlmJudge {
   }
 
   /**
+   * The import's other details about the name, as a prompt line.
+   */
+  private static function details(string $details): string {
+    return $details === '' ? '' : "The import also says: $details\n";
+  }
+
+  /**
    * One structured chat call.
    *
    * @throws \RuntimeException
    *   When the server cannot be reached or does not answer with the requested JSON.
    */
   private function ask(string $prompt, array $schema): array {
+    $base = rtrim($this->baseUrl, '/');
+    $messages = [['role' => 'user', 'content' => $prompt]];
+    $openai = trim((string) parse_url($base, PHP_URL_PATH), '/') !== '';
+    if ($openai && !$this->apiKey) {
+      throw new \RuntimeException("No API key for {$this->model} at {$this->baseUrl}.");
+    }
     try {
-      $response = $this->http->request('POST', rtrim($this->baseUrl, '/') . '/api/chat', [
-        'json' => [
-          'model' => $this->model,
-          'messages' => [['role' => 'user', 'content' => $prompt]],
-          'format' => $schema,
-          'stream' => FALSE,
-          'options' => ['temperature' => 0],
-        ] + ($this->think === NULL ? [] : ['think' => $this->think]),
-        'timeout' => $this->timeout,
-      ]);
-      $answer = json_decode((string) json_decode((string) $response->getBody(), TRUE)['message']['content'], TRUE);
+      if ($openai) {
+        $response = $this->http->request('POST', "$base/chat/completions", [
+          'headers' => ['Authorization' => 'Bearer ' . $this->apiKey],
+          'json' => [
+            'model' => $this->model,
+            'messages' => $messages,
+            'temperature' => 0,
+            'response_format' => ['type' => 'json_schema', 'json_schema' => ['name' => 'answer', 'schema' => $schema]],
+          ] + ($this->think === FALSE ? ['reasoning_effort' => 'none'] : []),
+          'timeout' => $this->timeout,
+        ]);
+        $content = json_decode((string) $response->getBody(), TRUE)['choices'][0]['message']['content'];
+      }
+      else {
+        $response = $this->http->request('POST', "$base/api/chat", [
+          'json' => [
+            'model' => $this->model,
+            'messages' => $messages,
+            'format' => $schema,
+            'stream' => FALSE,
+            'options' => ['temperature' => 0],
+          ] + ($this->think === NULL ? [] : ['think' => $this->think]),
+          'timeout' => $this->timeout,
+        ]);
+        $content = json_decode((string) $response->getBody(), TRUE)['message']['content'];
+      }
+      $answer = json_decode((string) $content, TRUE);
     }
     catch (GuzzleException | \TypeError $e) {
       throw new \RuntimeException("LLM call to {$this->model} at {$this->baseUrl} failed: " . $e->getMessage(), 0, $e);

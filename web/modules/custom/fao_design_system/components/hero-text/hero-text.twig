@@ -1,0 +1,27 @@
+{# Half-height FAO hero. Same structure as hero-banner, without its fixed min-heights. #}
+{% set image_url = image_url|default('') %}
+{% set url = url|default('') %}
+{% set heading_level = heading_level|default(1) %}
+{% set heading_tag = heading_level in [1, 2, 3, 4, 5, 6] ? 'h' ~ heading_level : 'h1' %}
+{% set category = category|default('') %}
+{% set title = title|default('') %}
+{% set summary_content %}{% block summary %}{{ summary|default('') }}{% endblock %}{% endset %}
+
+<div{{ attributes.addClass('hero-banner', 'hero-banner--half', 'bg-primary-light') }}{% if image_url|trim is not empty %} style="background-image: url('{{ image_url }}');"{% endif %}>
+  {% block contextual %}{{ contextual|default('') }}{% endblock %}
+  {% if category or title or summary_content|trim is not empty %}
+    <div class="hero-caption">
+      <div class="hero-text">
+        {% if category %}
+          <h6 class="title-category">{{ category }}</h6>
+        {% endif %}
+        {% if title %}
+          <{{ heading_tag }} class="title-link">{% if url|trim is not empty %}<a href="{{ url }}">{% endif %}{{ title }}{% if url|trim is not empty %}</a>{% endif %}</{{ heading_tag }}>
+        {% endif %}
+        {% if summary_content|trim is not empty %}
+          <div class="hero-summary">{{ summary_content }}</div>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
+</div>

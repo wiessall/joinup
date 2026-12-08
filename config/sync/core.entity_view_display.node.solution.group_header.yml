@@ -24,35 +24,47 @@ dependencies:
     - field.field.node.solution.webpage
     - node.type.solution
   module:
+    - entity_form_field_label
+    - smart_trim
+    - template_suggestion
     - user
 id: node.solution.group_header
 targetEntityType: node
 bundle: solution
 mode: group_header
 content:
-  collections:
-    settings: {  }
-    third_party_settings: {  }
+  description:
+    type: smart_trim
+    label: hidden
+    settings:
+      trim_length: 250
+      trim_type: chars
+      trim_suffix: ...
+      wrap_output: false
+      wrap_class: trimmed
+      more:
+        display_link: false
+        target_blank: false
+        link_trim_only: false
+        class: more-link
+        text: More
+        aria_label: 'Read more about [node:title]'
+      summary_handler: full
+      trim_options:
+        text: true
+        trim_zero: false
+        replace_tokens: false
+    third_party_settings:
+      entity_form_field_label:
+        new_label: ''
+        rewrite_label: 0
+      template_suggestion:
+        template_suggestion: ''
     weight: 0
     region: content
-  flag_interoperability:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 4
-    region: content
-  members:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 2
-    region: content
-  solution_subscribe:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 1
-    region: content
 hidden:
+  collections: true
   contact: true
-  description: true
   distributions: true
   domain: true
   download_total: true
@@ -64,12 +76,14 @@ hidden:
   field_record_status: true
   field_shared_in: true
   field_state: true
+  flag_interoperability: true
   flag_like: true
   keywords: true
   langcode: true
   language: true
   links: true
   logo: true
+  members: true
   node_solution_listing_content_inline_facets: true
   node_solution_listing_content_top: true
   og_audience: true
@@ -89,6 +103,7 @@ hidden:
   shared_in: true
   short_id: true
   solution_settings: true
+  solution_subscribe: true
   translation: true
   uri: true
   uuid: true

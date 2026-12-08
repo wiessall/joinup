@@ -3,17 +3,14 @@ langcode: en
 status: true
 dependencies:
   config:
-    - block_content.type.fao_card
-    - block_content.type.fao_hero_banner
     - page_manager.page.homepage
     - views.view.homepage_topics
-    - views.view.in_the_spotlight
-    - views.view.latest_news
-    - views.view.upcoming_event
+  content:
+    - 'block_content:fao_card:af82249f-dfa0-404c-b804-f4b1cb6d57c1'
+    - 'block_content:fao_card:fd8d98e4-6d09-4dec-b4c2-ffe63f21abf3'
+    - 'block_content:fao_hero_banner:c19da00a-4d90-4930-862f-739a630255b1'
   module:
-    - custom_markup_block
-    - joinup_front_page
-    - joinup_layout
+    - block_content
     - layout_builder
     - layout_discovery
     - user
@@ -51,15 +48,14 @@ variant_settings:
           uuid: cccdfc7a-c013-4f41-a2de-0b3ded45e076
           region: content
           configuration:
-            id: 'inline_block:fao_hero_banner'
-            label: 'hero banner'
-            label_display: visible
-            provider: layout_builder
+            id: 'block_content:c19da00a-4d90-4930-862f-739a630255b1'
+            label: 'Hero Banner'
+            label_display: '0'
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 2
-            block_revision_id: 2
-            block_serialized: null
           weight: 1
           additional: {  }
       third_party_settings: {  }
@@ -98,197 +94,30 @@ variant_settings:
           uuid: 72658916-3d2f-4ef4-9f1b-4933a79f35c8
           region: first
           configuration:
-            id: 'inline_block:fao_card'
-            label: dasda
+            id: 'block_content:af82249f-dfa0-404c-b804-f4b1cb6d57c1'
+            label: 'ATIO KB'
             label_display: '0'
-            provider: layout_builder
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 12
-            block_revision_id: 12
-            block_serialized: null
           weight: 0
           additional: {  }
         62ecfdcd-5f37-4701-998b-b8dacd30fcc5:
           uuid: 62ecfdcd-5f37-4701-998b-b8dacd30fcc5
           region: second
           configuration:
-            id: 'inline_block:fao_card'
-            label: dasdsada
+            id: 'block_content:fd8d98e4-6d09-4dec-b4c2-ffe63f21abf3'
+            label: 'Info & Learning Resources'
             label_display: '0'
-            provider: layout_builder
+            provider: block_content
             context_mapping: {  }
+            status: true
+            info: ''
             view_mode: full
-            block_id: 13
-            block_revision_id: 13
-            block_serialized: null
           weight: 0
           additional: {  }
-      third_party_settings: {  }
-    -
-      layout_id: layout_onecol
-      layout_settings:
-        label: 'In the Spotlight section'
-        context_mapping: {  }
-      components:
-        26488b6d-5ac8-4c62-a3dc-137f6dced5c5:
-          uuid: 26488b6d-5ac8-4c62-a3dc-137f6dced5c5
-          region: content
-          configuration:
-            id: 'views_block:in_the_spotlight-block'
-            label: ''
-            label_display: visible
-            provider: views
-            context_mapping: {  }
-            views_label: ''
-            items_per_page: null
-          weight: 0
-          additional: {  }
-      third_party_settings: {  }
-    -
-      layout_id: layout_twocol_section
-      layout_settings:
-        label: 'News and events'
-        column_widths: 50-50
-      components:
-        52bba3fe-70ac-478a-9bda-2bbb24a9a8a1:
-          uuid: 52bba3fe-70ac-478a-9bda-2bbb24a9a8a1
-          region: first
-          configuration:
-            id: 'views_block:latest_news-block'
-            label: ''
-            label_display: visible
-            provider: views
-            context_mapping: {  }
-            views_label: ''
-            items_per_page: null
-          weight: 0
-          additional: {  }
-        6f843070-3c02-4fb0-8a5a-f99787ffc5d5:
-          uuid: 6f843070-3c02-4fb0-8a5a-f99787ffc5d5
-          region: second
-          configuration:
-            id: 'views_block:upcoming_event-block'
-            label: ''
-            label_display: visible
-            provider: views
-            context_mapping: {  }
-            views_label: ''
-            items_per_page: null
-          weight: 1
-          additional: {  }
-      third_party_settings: {  }
-    -
-      layout_id: layout_onecol
-      layout_settings:
-        label: Explore
-      components:
-        1fed7729-7ac7-48e1-82a3-d915f3545d9c:
-          uuid: 1fed7729-7ac7-48e1-82a3-d915f3545d9c
-          region: content
-          configuration:
-            id: joinup_front_page_explore_block
-            label: Explore
-            label_display: visible
-            provider: joinup_front_page
-            context_mapping: {  }
-          weight: 0
-          additional: {  }
-      third_party_settings: {  }
-    -
-      layout_id: joinup_layout_twocolfooter_onecol_50_50
-      layout_settings:
-        label: About
-      components:
-        b0ffc367-218e-4407-bb94-bd9682a9552e:
-          uuid: b0ffc367-218e-4407-bb94-bd9682a9552e
-          region: first
-          configuration:
-            id: custom_markup
-            label: "What's Interoperable Europe Portal about?"
-            label_display: '0'
-            provider: custom_markup_block
-            markup:
-              value: "<h2>What is the Interoperable Europe Portal</h2>\r\n<p>The Interoperable Europe Portal is the European Union’s platform for promoting and supporting interoperability, collaboration, and knowledge sharing across public administrations, businesses, and citizens.</p>\r\n<p><strong>It acts as a one-stop shop for discovering, sharing, and reusing IT solutions and good practices.</strong></p>\r\n"
-              format: full_html
-          weight: 0
-          additional:
-            component_attributes:
-              block_attributes:
-                id: ''
-                class: about-what
-                style: ''
-                data: ''
-              block_title_attributes:
-                id: ''
-                class: ''
-                style: ''
-                data: ''
-              block_content_attributes:
-                id: ''
-                class: ''
-                style: ''
-                data: ''
-        e1eeef2d-dde1-4aa3-af7b-a6709184d497:
-          uuid: e1eeef2d-dde1-4aa3-af7b-a6709184d497
-          region: second
-          configuration:
-            id: custom_markup
-            label: "What's Interoperable Europe"
-            label_display: visible
-            provider: custom_markup_block
-            context_mapping: {  }
-            markup:
-              value: '<p>It’s the European Commission’s initiative for a reinforced interoperability policy showcasing news and events about government-related interoperability, along with initiatives and best practices that support the digitalisation of EU public administrations.</p><p><strong>Interoperable Europe covers the policy angle of interoperability.</strong></p>'
-              format: content_editor
-          weight: 0
-          additional:
-            component_attributes:
-              block_attributes:
-                id: ''
-                class: about-who
-                style: ''
-                data: ''
-              block_title_attributes:
-                id: ''
-                class: ''
-                style: ''
-                data: ''
-              block_content_attributes:
-                id: ''
-                class: ''
-                style: ''
-                data: ''
-        e82de3d1-2e2f-4244-8ba8-c147ba44d577:
-          uuid: e82de3d1-2e2f-4244-8ba8-c147ba44d577
-          region: two_col_footer
-          configuration:
-            id: custom_markup
-            label: 'For fresh start on creating content'
-            label_display: '0'
-            provider: custom_markup_block
-            context_mapping: {  }
-            markup:
-              value: "<p>\r\n<a class=\"btn btn-secondary\" href=\"/collection/portal/how-articles\">How-to Articles</a>&nbsp;\r\n<button class=\"btn btn-secondary js-tour-start-button\" type=\"button\" data-drupal-tour-link=\"\">Guided tour</button>&nbsp;\r\n<a class=\"btn btn-secondary\" href=\"/collection/portal/faq\">FAQ</a>&nbsp;\r\n<a class=\"btn btn-secondary\" href=\"/collection/portal/portals-user-reference-guide\">Reference guide</a>&nbsp;\r\n</p>"
-              format: full_html
-          weight: 0
-          additional:
-            component_attributes:
-              block_attributes:
-                id: ''
-                class: 'about-how mt-4'
-                style: ''
-                data: ''
-              block_title_attributes:
-                id: ''
-                class: ''
-                style: ''
-                data: ''
-              block_content_attributes:
-                id: ''
-                class: ''
-                style: ''
-                data: ''
       third_party_settings: {  }
 page: homepage
 selection_criteria:

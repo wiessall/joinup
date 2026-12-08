@@ -20,6 +20,10 @@ regions:
 libraries:
   - fao_lean/global
 
+libraries-extend:
+  import_ird_jsons/claim_facet_dropdown:
+    - fao_lean/claim-facets
+
 # Joinup's LocalTaskLinksHelper reads this key: on pages where this block is
 # visible, local tasks render as horizontal tabs; everywhere else as the
 # three-dots dropdown (templates/navigation/menu-local-tasks--three-dots-menu).

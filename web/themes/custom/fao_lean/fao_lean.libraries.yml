@@ -27,3 +27,9 @@ group-hero:
   css:
     component:
       css/components/collection-header.css: {}
+
+# Chosen appearance for the grouped claim-facet widget; attached with its module library.
+claim-facets:
+  css:
+    component:
+      css/components/claim-facets.css: {}

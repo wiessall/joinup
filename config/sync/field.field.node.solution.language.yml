@@ -5,7 +5,7 @@ dependencies:
   config:
     - field.storage.node.language
     - node.type.solution
-    - taxonomy.vocabulary.language
+    - taxonomy.vocabulary.languages
   module:
     - rdf_sync
     - tmgmt_content
@@ -30,7 +30,7 @@ settings:
   handler: 'default:taxonomy_term'
   handler_settings:
     target_bundles:
-      language: language
+      languages: languages
     sort:
       field: name
       direction: asc

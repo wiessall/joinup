@@ -6,7 +6,6 @@ dependencies:
     - entity_legal.document.legal_notice
     - filter.format.basic_html
     - filter.format.simple_text
-    - rest.resource.assessment_report
     - rest.resource.sti_collection_solutions
     - search_api_autocomplete.search.search
     - search_api_autocomplete.search.search_oss_catalogue
@@ -16,7 +15,6 @@ dependencies:
     - entity_legal
     - filter
     - flag
-    - joinup_licence
     - media
     - meta_entity
     - paragraphs_type_permissions
@@ -39,7 +37,6 @@ permissions:
   - 'access tour'
   - 'access user profiles'
   - 'legal view legal_notice'
-  - 'restful get assessment_report'
   - 'restful get sti_collection_solutions'
   - 'sparql endpoint query'
   - 'use search_api_autocomplete for search'
@@ -48,7 +45,6 @@ permissions:
   - 'use text format simple_text'
   - 'view bookmark'
   - 'view collection_settings meta-entity'
-  - 'view compatibility documents'
   - 'view eif_perspective meta-entity'
   - 'view interoperability'
   - 'view like'

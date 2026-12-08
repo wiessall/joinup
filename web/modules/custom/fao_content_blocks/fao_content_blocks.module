@@ -42,8 +42,8 @@ function fao_content_blocks_entity_view_alter(array &$build, EntityInterface $en
  * Implements hook_block_view_alter().
  */
 function fao_content_blocks_block_view_alter(array &$build, BlockPluginInterface $block): void {
-  $plugin_id = $block->getPluginId();
-  if (str_starts_with($plugin_id, 'inline_block:fao_') || str_starts_with($plugin_id, 'block_content:fao_')) {
+  $bundle = fao_content_blocks_block_bundle($block->getBaseId(), (string) $block->getDerivativeId());
+  if ($bundle && str_starts_with($bundle, 'fao_')) {
     $build = fao_content_blocks_prepare_component_build($build);
   }
 }
@@ -52,16 +52,28 @@ function fao_content_blocks_block_view_alter(array &$build, BlockPluginInterface
  * Implements hook_preprocess_block().
  */
 function fao_content_blocks_preprocess_block(array &$variables): void {
-  $base_plugin_id = $variables['base_plugin_id'] ?? '';
-  if (!in_array($base_plugin_id, ['inline_block', 'block_content'], TRUE)) {
+  $bundle = fao_content_blocks_block_bundle($variables['base_plugin_id'] ?? '', $variables['derivative_plugin_id'] ?? '');
+  if (!$bundle || !str_starts_with($bundle, 'fao_')) {
     return;
   }
-  if (str_contains($variables['plugin_id'] ?? '', ':fao_')) {
-    $variables['content'] = fao_content_blocks_prepare_component_build($variables['elements']['content']);
-  }
-  if (str_contains($variables['plugin_id'] ?? '', ':fao_card')) {
+  $variables['content'] = fao_content_blocks_prepare_component_build($variables['elements']['content']);
+  if ($bundle === 'fao_card') {
     $variables['attributes']['class'][] = 'h-100';
   }
+}
+
+/**
+ * Returns the block_content bundle behind an inline or reusable block plugin.
+ */
+function fao_content_blocks_block_bundle(string $base_plugin_id, string $derivative_id): ?string {
+  if ($base_plugin_id === 'inline_block') {
+    return $derivative_id;
+  }
+  if ($base_plugin_id === 'block_content' && $derivative_id !== '') {
+    // Procedural hook: no injection point.
+    return \Drupal::service('entity.repository')->loadEntityByUuid('block_content', $derivative_id)?->bundle();
+  }
+  return NULL;
 }
 
 /**

@@ -30,8 +30,12 @@ source:
   - name: parent
     label: parent
     selector: parent
+  - name: code
+    label: ISO 639-1 code
+    selector: code
 process:
   name: name
+  iso_639_1: code
   vid:
     plugin: default_value
     default_value: languages

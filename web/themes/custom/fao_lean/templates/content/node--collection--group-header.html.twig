@@ -1,11 +1,22 @@
-{{ attach_library('fao_lean/group-hero') }}
+{% set image_url = '' %}
+{% if node.collection_banner.entity %}
+  {% set image_url = node.collection_banner.entity.uri.value|image_style('collection_banner_wide') %}
+{% endif %}
+
 {{ include('fao_lean:group-hero', {
   title: node.label,
   url: url,
-  media: content.collection_banner,
-  logo: content.logo,
-  meta: [content.solutions, content.members],
-  tags: content.field_topic,
-  actions: content.join_collection
+  image_url: image_url|default('', true),
+  description: content.description,
   }, with_context =false)
 }}
+
+{# {{ include('fao_lean:group-hero', {
+  title: node.label,
+  url: url,
+  image_url: image_url|default('', true),
+  description: content.field_topic,
+  meta: [content.solutions, content.members],
+  actions: content.join_collection
+  }, with_context =false)
+}} #}

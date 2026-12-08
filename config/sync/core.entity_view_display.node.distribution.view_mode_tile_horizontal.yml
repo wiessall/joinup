@@ -5,7 +5,6 @@ dependencies:
   config:
     - core.entity_view_mode.node.view_mode_tile_horizontal
     - field.field.node.distribution.description
-    - field.field.node.distribution.field_licence
     - field.field.node.distribution.field_state
     - field.field.node.distribution.file_size
     - field.field.node.distribution.format
@@ -32,14 +31,6 @@ content:
       template_suggestion:
         template_suggestion: bare
     weight: 0
-    region: content
-  field_licence:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings: {  }
-    weight: 1
     region: content
 hidden:
   download_count: true

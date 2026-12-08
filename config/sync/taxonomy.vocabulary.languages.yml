@@ -25,6 +25,10 @@ third_party_settings:
         target_id:
           predicate: 'http://www.w3.org/2004/02/skos/core#broader'
           type: resource
+      iso_639_1:
+        value:
+          predicate: 'http://www.w3.org/2004/02/skos/core#notation'
+          type: null
 _core:
   default_config_hash: qIDI9Jj4q9-OLkzDYWum00hLa9BPfM9Lt26ylM2Z1t4
 name: Languages

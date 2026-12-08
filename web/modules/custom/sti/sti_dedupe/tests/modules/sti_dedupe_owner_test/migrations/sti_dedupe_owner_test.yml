@@ -1,0 +1,15 @@
+id: sti_dedupe_owner_test
+label: 'Owners, for OwnerMergerTest'
+source:
+  plugin: embedded_data
+  data_rows:
+    -
+      id: duplicate
+  ids:
+    id:
+      type: string
+process:
+  title: id
+destination:
+  plugin: 'entity:node'
+  default_bundle: owner

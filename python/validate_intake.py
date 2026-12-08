@@ -27,7 +27,8 @@ PHONE = re.compile(r"\+?\d[\d\s().-]{8,}\d")   # also needs 9+ digits, so dates 
 
 
 def is_phone(v: str) -> bool:
-    return bool(PHONE.fullmatch(v.strip())) and sum(c.isdigit() for c in v) >= 9
+    v = v.strip()   # a decimal number ("600000000.0", an amount or area) is not a phone number
+    return bool(PHONE.fullmatch(v)) and sum(c.isdigit() for c in v) >= 9 and not re.fullmatch(r"\d+\.\d+", v)
 NORMALIZER = Path(__file__).with_name("ird_normalize.py")
 REPO_ROOT = next((p for p in Path(__file__).resolve().parents if (p / "web").is_dir()), Path.cwd())   # the Drupal repo root
 SCHEMA = REPO_ROOT / "web/modules/custom/sti/import_ird_jsons/resources/sti_import_standard.v0.2.schema.json"

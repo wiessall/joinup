@@ -1,0 +1,23 @@
+/* Chosen presentation for the grouped claim-facet controls. */
+.claim-facets-grouped .chosen-container {
+  height: auto !important;
+}
+
+.claim-facets-grouped .chosen-container-multi .chosen-choices {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.claim-facets-grouped
+  .chosen-container-multi
+  .chosen-choices
+  .search-field
+  input[type="text"]::placeholder {
+  box-sizing: border-box;
+  text-align: left;
+  white-space: normal;
+  opacity: 0.65;
+  overflow-wrap: anywhere;
+}

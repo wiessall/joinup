@@ -56,207 +56,6 @@ third_party_settings:
         components: {  }
         third_party_settings: {  }
       -
-        layout_id: joinup_layout_group_heading
-        layout_settings:
-          label: 'Heading section'
-          context_mapping: {  }
-        components:
-          cceefe85-5aa2-4abc-85fb-cb41542894b0:
-            uuid: cceefe85-5aa2-4abc-85fb-cb41542894b0
-            region: left
-            configuration:
-              id: 'field_block:node:collection:owner'
-              label: Owner
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: false
-                third_party_settings:
-                  entity_form_field_label:
-                    new_label: ''
-                    rewrite_label: 0
-                  template_suggestion:
-                    template_suggestion: ''
-            weight: 0
-            additional: {  }
-          4380e449-9b94-4bdc-85bd-44fe34ec372d:
-            uuid: 4380e449-9b94-4bdc-85bd-44fe34ec372d
-            region: right
-            configuration:
-              id: 'field_block:node:collection:contact'
-              label: 'Contact information'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: false
-                third_party_settings:
-                  entity_form_field_label:
-                    new_label: ''
-                    rewrite_label: 0
-                  field_delimiter:
-                    delimiter: ''
-                  field_formatter_range:
-                    order: 0
-                    limit: 0
-                    offset: 0
-                  joinup_slick:
-                    preset: ''
-                    field_label: true
-                  template_suggestion:
-                    template_suggestion: ''
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          a4c76f3c-d0b5-422e-bd56-26167fa486b8:
-            uuid: a4c76f3c-d0b5-422e-bd56-26167fa486b8
-            region: main
-            configuration:
-              id: 'extra_field_block:node:collection:links'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 2
-            additional: {  }
-          a5906bd8-23a0-4a77-9c80-15ee68551aaa:
-            uuid: a5906bd8-23a0-4a77-9c80-15ee68551aaa
-            region: main
-            configuration:
-              id: 'extra_field_block:node:collection:links'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 5
-            additional: {  }
-          8fc0cbe9-fc0b-46d8-aa43-a047c9ed90c0:
-            uuid: 8fc0cbe9-fc0b-46d8-aa43-a047c9ed90c0
-            region: content
-            configuration:
-              id: 'field_block:node:collection:field_licence'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: hidden
-                settings:
-                  link: true
-                third_party_settings:
-                  template_suggestion:
-                    template_suggestion: fieldset
-            weight: 0
-            additional: {  }
-          01252688-4849-43e7-9ac3-e7cb4d839370:
-            uuid: 01252688-4849-43e7-9ac3-e7cb4d839370
-            region: main
-            configuration:
-              id: 'field_block:node:collection:field_impact_sdgs'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 7
-            additional: {  }
-          9b81ec3b-1ff8-4437-b5b9-e19d8c0783bd:
-            uuid: 9b81ec3b-1ff8-4437-b5b9-e19d8c0783bd
-            region: main
-            configuration:
-              id: 'field_block:node:collection:field_use_cases'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 9
-            additional: {  }
-          739030fa-84c8-40fe-bfd4-aab5411e4ffa:
-            uuid: 739030fa-84c8-40fe-bfd4-aab5411e4ffa
-            region: content
-            configuration:
-              id: 'field_block:node:collection:webpage'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: link
-                label: above
-                settings:
-                  trim_length: 80
-                  url_only: false
-                  url_plain: false
-                  rel: ''
-                  target: ''
-                third_party_settings: {  }
-            weight: 1
-            additional: {  }
-          74e7f60a-9bd3-4569-8a6a-d917155e3644:
-            uuid: 74e7f60a-9bd3-4569-8a6a-d917155e3644
-            region: aside
-            configuration:
-              id: 'field_block:node:collection:logo'
-              label: Logo
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: image
-                label: hidden
-                settings:
-                  image_link: ''
-                  image_style: ''
-                  image_loading:
-                    attribute: lazy
-                  svg_attributes:
-                    width: null
-                    height: null
-                  svg_render_as_image: true
-                third_party_settings:
-                  entity_form_field_label:
-                    new_label: ''
-                    rewrite_label: 0
-                  template_suggestion:
-                    template_suggestion: ''
-            weight: 0
-            additional: {  }
-        third_party_settings: {  }
-      -
         layout_id: layout_onecol
         layout_settings:
           label: 'Description section'
@@ -286,13 +85,95 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: text_default
+                type: expand_collapse_formatter
                 label: hidden
-                settings: {  }
+                settings:
+                  trim_length: 600
+                  default_state: collapsed
+                  link_text_open: 'Show more'
+                  link_text_close: 'Show less'
+                  link_class_open: ecf-open
+                  link_class_close: ecf-close
                 third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
                   template_suggestion:
                     template_suggestion: description__see__more
-            weight: 0
+            weight: 2
+            additional: {  }
+          4380e449-9b94-4bdc-85bd-44fe34ec372d:
+            uuid: 4380e449-9b94-4bdc-85bd-44fe34ec372d
+            region: content
+            configuration:
+              id: 'field_block:node:collection:contact'
+              label: 'Contact information'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: false
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  field_delimiter:
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 4
+            additional:
+              component_attributes:
+                block_attributes:
+                  id: ''
+                  class: ''
+                  style: ''
+                  data: ''
+                block_title_attributes:
+                  id: ''
+                  class: ''
+                  style: ''
+                  data: ''
+                block_content_attributes:
+                  id: ''
+                  class: ''
+                  style: ''
+                  data: ''
+          cceefe85-5aa2-4abc-85fb-cb41542894b0:
+            uuid: cceefe85-5aa2-4abc-85fb-cb41542894b0
+            region: content
+            configuration:
+              id: 'field_block:node:collection:owner'
+              label: Owner
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: false
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 3
             additional: {  }
         third_party_settings: {  }
       -
@@ -566,99 +447,6 @@ third_party_settings:
                   style: ''
                   data: ''
         third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Moderation section'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: 'p-4 rounded-3 bg-light'
-              region_styles: null
-              region_data: null
-        components:
-          1edf18d5-0977-45b3-a553-6ff4131ccfed:
-            uuid: 1edf18d5-0977-45b3-a553-6ff4131ccfed
-            region: content
-            configuration:
-              id: custom_markup
-              label: 'Custom Markup'
-              label_display: '0'
-              provider: custom_markup_block
-              context_mapping: {  }
-              markup:
-                value: '<h3>Moderation</h3>'
-                format: content_editor
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: fw-bold
-                  style: ''
-                  data: ''
-          40705ee6-bc27-470c-a72e-bef97483a670:
-            uuid: 40705ee6-bc27-470c-a72e-bef97483a670
-            region: content
-            configuration:
-              id: 'field_block:node:collection:collection_settings'
-              label: 'Moderation settings'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_entity_view
-                label: hidden
-                settings:
-                  view_mode: group_moderation
-                third_party_settings:
-                  template_suggestion:
-                    template_suggestion: ''
-            weight: 2
-            additional: {  }
-          086378ea-f73b-490f-9f8c-b4748e7aa36b:
-            uuid: 086378ea-f73b-490f-9f8c-b4748e7aa36b
-            region: content
-            configuration:
-              id: 'field_block:node:collection:closed_group'
-              label: Closed
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: boolean
-                label: hidden
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings:
-                  template_suggestion:
-                    template_suggestion: ''
-            weight: 1
-            additional: {  }
-        third_party_settings: {  }
 id: node.collection.default
 targetEntityType: node
 bundle: collection
@@ -681,16 +469,6 @@ content:
     third_party_settings: {  }
     weight: 103
     region: main
-  field_licence:
-    type: entity_reference_label
-    label: hidden
-    settings:
-      link: true
-    third_party_settings:
-      template_suggestion:
-        template_suggestion: fieldset
-    weight: 1
-    region: content
   field_use_cases:
     type: entity_reference_label
     label: above
@@ -749,6 +527,7 @@ hidden:
   contact: true
   description: true
   featured: true
+  field_licence: true
   field_mappings: true
   field_state: true
   field_topic: true
