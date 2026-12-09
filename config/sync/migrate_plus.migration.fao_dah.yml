@@ -141,6 +141,8 @@ process:
       method: process
       source: language
     -
+      plugin: machine_name
+    -
       plugin: entity_lookup
       entity_type: taxonomy_term
       bundle_key: vid
@@ -158,26 +160,10 @@ process:
     bundle: languages
     value_key: name
     ignore_case: true
-  _language_code_lookup:
-    -
-      plugin: skip_on_empty
-      method: process
-      source: language
-    -
-      plugin: entity_lookup
-      entity_type: taxonomy_term
-      bundle_key: vid
-      bundle: languages
-      value_key: iso_639_1
-      ignore_case: true
-    -
-      plugin: skip_on_empty
-      method: process
   language:
     plugin: null_coalesce
     source:
       - '@_language_lookup'
-      - '@_language_code_lookup'
       - '@_default_language'
   _owner:
     -

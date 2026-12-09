@@ -1,3 +1,4 @@
+uuid: 09f7a327-2e5e-43d7-b0ef-a9a2fa9b814b
 langcode: en
 status: true
 dependencies:
@@ -24,7 +25,7 @@ source:
     - ../migration_files/std/teca_v02.json
   constants:
     COLLECTION_SHORT_ID: fao-teca
-    DEFAULT_OWNER_TITLE: 'TECA'
+    DEFAULT_OWNER_TITLE: TECA
     DEFAULT_CONTACT_EMAIL: tristan.wiessalla@fao.org
     DEFAULT_LANGUAGE: English
     DEFAULT_STATE: published

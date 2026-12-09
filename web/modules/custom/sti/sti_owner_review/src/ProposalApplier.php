@@ -64,6 +64,9 @@ final class ProposalApplier {
     return is_array($proposal) && isset($proposal['fields']) && is_array($proposal['fields']) ? $proposal : NULL;
   }
 
+  /**
+   *
+   */
   public static function isPending(NodeInterface $owner): bool {
     return (self::proposal($owner)['status'] ?? NULL) === 'pending';
   }
@@ -163,6 +166,9 @@ final class ProposalApplier {
     $this->finish($owner, $proposal, 'rejected', []);
   }
 
+  /**
+   *
+   */
   private function pending(NodeInterface $owner): array {
     $proposal = self::proposal($owner);
     if (($proposal['status'] ?? NULL) !== 'pending') {
