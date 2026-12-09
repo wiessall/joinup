@@ -141,26 +141,6 @@ final class ReleaseStore {
   }
 
   /**
-   * Where a user's checked, not yet imported register is kept.
-   *
-   * @param int $uid
-   *   The user.
-   *
-   * @return string
-   *   URI of the file; its folder is created when missing.
-   *
-   * @throws \RuntimeException
-   *   When the folder cannot be created or written.
-   */
-  public function pendingPath(int $uid): string {
-    $directory = self::BASE . '/pending';
-    if (!$this->fileSystem->prepareDirectory($directory, FileSystemInterface::CREATE_DIRECTORY | FileSystemInterface::MODIFY_PERMISSIONS)) {
-      throw new \RuntimeException("The folder $directory cannot be created or written.");
-    }
-    return "$directory/register_$uid.csv";
-  }
-
-  /**
    * Makes a release label safe as a folder name.
    *
    * @param string $release

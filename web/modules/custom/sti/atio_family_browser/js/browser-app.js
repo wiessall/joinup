@@ -99,10 +99,9 @@
     const KIDS = {};
     let sel = null;
     let shown = 60;
-    // H.8: size now sets CONFIDENCE, not existence, so the three-status lifecycle is gone. A class
-    // exists because the evidence attests it; the band says how heavily. `externally attested` and
-    // `internally attested` sit below the attestation minimum and are vouched for by the ESS/PATSTAT
-    // patent data and by our own superseded in-house taxonomies respectively.
+    // Status bands: a family exists because evidence attests it; the band says
+    // how heavily. `externally attested` and `internally attested` stand on
+    // patent data and on the superseded in-house taxonomies.
     let META = {};
     const state = {
       q: "",
@@ -129,17 +128,9 @@
       linQ: null,
     };
 
-    // ONE LIST OF BANDS, in the order the release notes report them, with `empty` last because it is
-    // a content state and not a warrant. The status toggle row, its order, `state.st`'s defaults and
-    // the shapes drawn on the map all come from here.
-    //
-    // A hard-coded toggle row is how H.9's own new band came to be filtered out of the registry list
-    // by DEFAULT. `expert attested` had no button, so `state.st['expert attested']` was undefined and
-    // `matches()` dropped every one of the 44 expert-attested classes that hold records - while the
-    // lineage chip beside the list went on counting them, so a chip reading 696 produced a list of
-    // 681. The band was in the release, in the spec and in the verifier, and invisible in the one
-    // place a reader would look for it. The toggles are now derived from the bands present in the
-    // build, and a band this list does not know is appended rather than dropped.
+    // The bands in the order of the release notes, `empty` last. The status
+    // toggles, the defaults of `state.st` and the shapes on the map come from
+    // this list; a band it does not know is appended, not dropped.
     const BANDS = [
       "strongly attested",
       "attested",
@@ -166,19 +157,10 @@
       empty: "No KB content",
     };
 
-    // H.9: search results grouped by LINEAGE.
-    //
-    // "animal" matches 38 terms across five facets and "livestock" 12, and the old search flattened
-    // all of it into one ranked list of families - so there was no way to see that the hits answer
-    // different questions: innovations FOR animals (A021 Live animals), innovations ABOUT animal
-    // products (A0221 raw milk), and the activity of raising them (U1.2 livestock production). Worse,
-    // ranking ignored LEVEL entirely, so `U1.2.2 livestock monitoring` (7 families) could outrank its
-    // own parent `U1.2` (315).
-    //
-    // A lineage head is a matched term with no matched ancestor in the same facet. Its lineage is
-    // itself plus every matched term beneath it, broader first. Heads are offered as tabs; selecting
-    // one or more narrows both the list and the map, which is the point - choose the sense once and
-    // switch views without losing it.
+    // Search results grouped by lineage. A lineage head is a matched term with
+    // no matched ancestor in the same facet; its lineage is the head plus every
+    // matched term beneath it, broader first. Heads are offered as tabs and
+    // narrow both the list and the map.
     function lineages(q) {
       const ts = synResolve(q).terms.filter(function (t) {
         return t.fam > 0;
@@ -196,9 +178,8 @@
           .sort(function (a, b) {
             return a.k.length - b.k.length || a.k.localeCompare(b.k);
           });
-        // The number on a chip must be the number you GET when you click it, so the query counts
-        // too: A021 Live animals reaches 963 families but only 760 of them also match "animal", and a
-        // chip promising 963 that yields 760 is the kind of number this registry does not publish.
+        // The number on a chip is the number of families a click gives, so the
+        // query counts too.
         h.reach = FAM.filter(function (f) {
           const v = f.fx[h.d];
           if (!v) return false;
@@ -217,32 +198,22 @@
       });
       return heads;
     }
-    // '|' and not U+0000: this key is written into a data- attribute, and an HTML attribute cannot
-    // carry a NUL - the parser drops it, so the key read back on click never split and every lineage
-    // selection matched nothing. No notation contains a pipe.
+    // '|' separates the parts of the key: it is written into a data- attribute,
+    // and no notation contains a pipe.
     function linKey(t) {
       return `${t.d}|${t.k}`;
     }
-    // `lineages()` runs a full 11,755-row scan per head to compute `reach`, and four callers want the
-    // same answer for the same query in one render. Memoised on the query string, which is the whole
-    // of its input.
+    // `lineages()` scans every family per head, and four callers ask for the
+    // same query in one render, so the result is kept per query string.
     let _linCache = { q: null, v: null };
     function lineagesCached(q) {
       if (_linCache.q === q) return _linCache.v;
       _linCache = { q, v: lineages(q) };
       return _linCache.v;
     }
-    // ONE LINEAGE BY DEFAULT. A word like "livestock" heads lineages in four different facets, and
-    // showing all of them at once is what made every view crowded: the list, the map's neighbourhood
-    // and the Explore tree each carried four unrelated senses of the same word side by side. A new
-    // query now preselects the single largest - `lineages()` already sorts by reach, so that is
-    // heads[0] - and every view says so and offers the rest in one click. Preselected, not hidden:
-    // the strip names the number it is not showing, because a view that quietly drops results is the
-    // failure this browser has already shipped once.
-    //
-    // This runs BEFORE anything reads state.lin. The preselect belongs here and not in
-    // renderLineages(), which render() calls AFTER it has already filtered the list - so a preselect
-    // made there would take effect one keystroke late and the count beside it would be stale.
+    // One lineage by default: a new query preselects the largest lineage
+    // (heads[0], sorted by reach), and the strip offers the others. This runs
+    // before anything reads state.lin, so the first render is already filtered.
     function syncLineageDefault() {
       if (state.linQ === state.q) return;
       state.linQ = state.q;
@@ -250,13 +221,8 @@
       if (!state.q) return;
       const heads = lineagesCached(state.q);
       if (heads.length < 2) return;
-      // WHICH one. Use case first when the word heads a lineage there, because that is the facet a
-      // reader is usually asking from - "everything about livestock" means the needs livestock
-      // innovation serves before it means the commodity - and it is the preference already written
-      // into EXP_ORDER for the Explore tab's anchor. Otherwise the largest, which is heads[0] since
-      // `lineages()` sorts by reach. For "livestock" the two disagree: Application area › Live
-      // animals reaches 696 families and Use case › livestock production 634, and it is the second
-      // that answers the question the word was typed to ask.
+      // Use case first when the word heads a lineage there, as in EXP_ORDER;
+      // otherwise the largest.
       const pref =
         heads.filter(function (h) {
           return h.d === "u";
@@ -288,19 +254,8 @@
       return false;
     }
 
-    // H.9: the data arrives through <script src="*.js"> tags in the HEAD, each assigning a global.
-    // It used to be fetched. Chrome blocks fetch() of a local file when the page itself was opened from
-    // file://, so double-clicking index.html reported "the registry data could not be loaded" on every
-    // release - it only ever worked when served over HTTP, which is how it was always tested. A script
-    // tag is not subject to that restriction, so this now works both ways with no server.
-    // Deferred to DOMContentLoaded, and that is not decoration. The loader this replaced was a
-    // Promise.then, so it ran AFTER every top-level statement in this script had executed. Running the
-    // same body synchronously at this point in the file instead meant `state`, `DIM` and the rest were
-    // still undefined - the page rendered its 11,656 rows and then threw on the first search, reading
-    // 'dims' and 'q' of undefined. Converting async to sync silently changed the execution order.
-    // Data arrives as an argument (fetched by js/browser.js) instead of through
-    // globals set by <script> tags; the caller runs init() once everything below
-    // is defined, which is the ordering the prototype got from DOMContentLoaded.
+    // Data arrives as an argument (fetched by js/browser.js); the caller runs
+    // init() once everything below is defined.
     function init() {
       FAM = DATA.families;
       REC = (DATA.records && DATA.records.t) || [];
@@ -327,11 +282,8 @@
     function num(n) {
       return n.toLocaleString("en-US");
     }
-    // LIVE TERMS ONLY. A retired term (R31: retired in place, notation reserved for ever) heads no
-    // family and cannot be selected — the tree already refuses it — so counting it as vocabulary
-    // tells the reader the registry can say something it cannot. Owner's ruling, 18 Nov 2026:
-    // retired terms are excluded everywhere. 41 of them, all Form-Type, from the purity round;
-    // the header read 672 where the live vocabulary is 631, and Form-Type 110 where it is 69.
+    // Live terms only: a retired term heads no family and cannot be selected,
+    // so it is not counted.
     function nlive(d) {
       return Object.keys(TAX[d]).filter(function (k) {
         return !TAX[d][k].ret;
@@ -347,7 +299,6 @@
       let gaps = 0;
       let terms = 0;
       let comb = 0;
-      let att = 0;
       let direct = 0;
       FAM.forEach(function (f) {
         if (f.s === "strongly attested") conf++;
@@ -356,17 +307,14 @@
         else if (f.s === "internally attested") intn++;
         else extn++;
         if (f.c === 0) gaps++;
-        if (f.c === 0 && f.ew) att++;
         if (f.kind === "combined") comb++;
         if (f.dr > 0) direct++;
       });
       ORDER.forEach(function (d) {
         terms += nlive(d);
       });
-      // The granularity ceiling comes from the DATA, not from a constant. It was hard-coded to 4,
-      // and version H.7's R43 produced the registry's first five-facet families - five of them,
-      // which were then unreachable at any slider setting. Deriving it means a future release that
-      // goes deeper cannot hide families behind a stale maximum.
+      // The granularity ceiling comes from the data, so a release with more
+      // facets per family stays reachable.
       let maxnf = 1;
       FAM.forEach(function (f) {
         if (f.nf > maxnf) maxnf = f.nf;
@@ -377,11 +325,10 @@
       state.maxf = maxnf;
       $("#maxfl").textContent =
         maxnf === 1 ? "1 facet only" : `up to ${maxnf} facets`;
-      // The Explore/Map dial's ceiling is derived from the same figure, and its opening position is
-      // GRAN_DEFAULT clamped to it. Both sliders carry max="5" in the markup as a fallback for a
-      // page opened without data; this is the authoritative value.
-      // "Defined by": one toggle per facet. The registry holds a family for every combination of
-      // facets, so switching a facet off is a filter: families that use it are left out.
+      // The ceiling of the Explore/Map dial comes from the same figure; max="5"
+      // in the markup is only a fallback.
+      // "Defined by": one toggle per facet. Switching a facet off leaves out
+      // the families that use it.
       ORDER.forEach(function (d) {
         state.fac[d] = 1;
       });
@@ -435,16 +382,11 @@
           gs.value = String(exp.gran);
         }
       });
-      // And label them now. syncGran() was only ever reached from a render of the Explore tab or from
-      // moving a slider, so the Map's dial sat under a blank label until the reader visited Explore -
-      // a control showing a position with no statement of what that position does. Same defect as
-      // the Explore label had, in the other tab.
+      // Label the dials now; otherwise the Map's dial has no label until
+      // Explore is rendered.
       syncGran();
-      // H.9: heading and lede are DERIVED. Every number below is computed from the data this page
-      // just loaded; only the version and date come from meta.json, written by browser_data.py from
-      // releases.csv. The previous hand-written copy said "version H.7 ... 11,450 classes" on a build
-      // of 11,656 - the stat row beside it was right the whole time, because it was computed.
-      const _v = META.v ? ` , version ${META.v}` : "";
+      // Heading and lede are computed from the loaded data; only version and
+      // date come from meta.json.
       let _dt = "";
       if (META.d) {
         const _p = META.d.split("-");
@@ -721,10 +663,8 @@
         return `${h}</li>`;
       }
 
-      // A definition with no stated source reads as authoritative whether it is or not. `ds` is the
-      // source tier's name from the vocabulary register, `dc` the citation text where there is one.
-      // 387 of the 672 terms come from a named authority (CPC 2.1, FAO, other UN agencies, OECD/EU
-      // and the CG centres, research centres, journals); 285 are self-authored and now say so.
+      // `ds` is the source tier of a definition from the vocabulary register,
+      // `dc` the citation where there is one.
       function defsrc(e) {
         if (!e || !e.ds)
           return '<span class="dsrc dsrc-none">source not recorded</span>';
@@ -759,9 +699,7 @@
           $("#q").value = "";
           shown = 60;
           closeTree();
-          // One call, not three hand-set properties: this block hid the map and set two tabs by hand,
-          // so adding a third view left the Explore pane on screen underneath a Registry tab that
-          // claimed to be selected. Every view change goes through show().
+          // Every view change goes through show().
           show("list");
           render();
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -832,20 +770,11 @@
       });
     }
 
-    // ---- synonym-aware search, per A28 section 3 -------------------------------------------------
-    // H.7 published a weighted label pool on every facet value - the preferred noun, the preferred
-    // adjectival form, the authored synonyms, the former names - and the browser searched none of it.
-    // So `index insurance` returned nothing although it is a published label of F6.2.2 Insurance
-    // services, which heads three families. Two things are wired here:
-    //
-    //   1. the pool is searched, and a hit is RANKED BY ITS BEST-MATCHING LABEL, never by the sum of
-    //      its labels: five weak synonym hits must not outrank one family name;
-    //   2. a term that matches and heads no family is reported as that, with the number of records
-    //      sitting under it. `index-based` is the case in point - Method M2.3.1 carries 5 records and
-    //      no family reaches the floor - and silence was indistinguishable from a typo.
-    //
-    // The haystack is built once per load, not per keystroke; the query is resolved against the
-    // taxonomies once per query and cached.
+    // Synonym-aware search. The label pool of every facet value (preferred
+    // labels, synonyms, former names) is searched, and a hit is ranked by its
+    // best-matching label, not by the sum of its labels. A matching term that
+    // heads no family is reported with its record count. The haystack is built
+    // once per load; a query is resolved once and cached.
     function buildHaystacks() {
       let n = 0;
       FAM.forEach(function (f) {
@@ -936,13 +865,9 @@
       QC = { q, val, terms };
       return QC;
     }
-    // H.9: `under` is the ONE descent test, and it exists because there were two hierarchies and one
-    // rule. Five facets notate hierarchy with dots (U1.2 -> U1.2.7); Application area is CPC and
-    // notates it by PREFIX with no dots at all (A021 -> A0211 -> A02111). The old pick filter tested
-    // only `x.indexOf(k+'.')===0`, so filtering on an Application area ANCESTOR silently matched
-    // nothing but the exact value - picking `A021 Live animals` showed its own 551 families and hid
-    // every one of its descendants'. Nothing reported it because an empty descendant set looks like a
-    // narrow filter working.
+    // `under` is the one descent test. Five facets notate hierarchy with dots
+    // (U1.2 -> U1.2.7); Application area is CPC and notates it by prefix (A021
+    // -> A0211).
     function under(val, anc) {
       if (val === anc) return true;
       if (val.indexOf(`${anc}.`) === 0) return true; // dotted facets
@@ -954,9 +879,8 @@
       );
     }
 
-    // H.9: query operators. Bare whitespace still means AND, so no query that worked before changes
-    // its meaning. Added: "quoted phrases", an explicit OR, and -exclusion. Asked for because "animal"
-    // matches 38 terms across five facets and there was no way to say which sense you meant.
+    // Query operators: whitespace means AND; also "quoted phrases", OR and
+    // -exclusion.
     let PQ = { q: null };
     function parseQ(q) {
       if (PQ.q === q) return PQ;
@@ -1139,10 +1063,6 @@
         if (state.sort === "az") return a.n.localeCompare(b.n);
         return a.k.localeCompare(b.k);
       });
-      let mem = 0;
-      out.forEach(function (f) {
-        if (f.nf === 1) mem += f.c;
-      });
       $("#count").textContent =
         num(out.length) + (out.length === 1 ? " family" : " families");
       $("#countsub").textContent =
@@ -1237,9 +1157,8 @@
     }
 
     function renderOrphanTerms() {
-      // The result that used to read as silence: a term the query matched which heads no family.
-      // That is a content gap or a value below its floor, not a failed search, so it is said out
-      // loud with the number of records under it and a route into the taxonomy tree.
+      // A term the query matched that heads no family: shown with its record
+      // count and a route into the taxonomy tree.
       const box = $("#noterm");
       if (!box) return;
       if (!state.q) {
@@ -1529,11 +1448,8 @@
       return h;
     }
 
-    // ---------------------------------------------------------------------------- the detail popup
-    // `detail()` already renders a family into any target, so the family popup is that function
-    // pointed at the modal rather than a second renderer. Terms had no detail view at all, which is
-    // the gap this fills: a term is the thing a reviewer actually approves, and until now the only
-    // way to see its definition was to expand it in the tree.
+    // The detail popup. `detail()` renders a family into any target, here the
+    // modal. Terms have their own detail view.
     let _mret = null;
     function closeModal() {
       const m = $("#modal");
@@ -1890,10 +1806,7 @@
       return s.length > n ? `${s.slice(0, n - 1)}…` : s;
     }
     function wrap2(s) {
-      // Two lines, and tighter than before: version H.7 raised the map label from 10.5px to 13px at
-      // the owner's request, so the same character count now occupies ~24% more width. The full name
-      // is always available on hover (an SVG <title> on the node), so truncating the drawn label
-      // costs nothing.
+      // Two short lines; the full name is in the SVG <title> of the node.
       const w = s.split(" ");
       let a = "";
       let b = "";
@@ -1906,10 +1819,7 @@
     function nodeStyle(f) {
       if (f.c === 0)
         return { fill: "none", stroke: "var(--cand)", w: 1.5, dash: "2 2" };
-      // A warrant-based band is drawn as a warrant-based band. `expert attested` used to fall past
-      // every branch here to the final return - the style reserved for `strongly attested` - so a
-      // class admitted on an expert's authority with no record count behind it was drawn as the most
-      // strongly evidenced thing on the map.
+      // A warrant-based band has its own style.
       if (WARRANT[f.s])
         return {
           fill: "var(--candbg)",
@@ -1990,33 +1900,10 @@
       return { par, kid, sib: sibs };
     }
 
-    // ===========================================================================================
-    // EXPLORE — the plain-language view.  Owner request, 11 November 2026.
-    //
-    // THE QUESTION IT ANSWERS, AND WHY IT IS A SECOND VIEW RATHER THAN A CHANGE TO THE FIRST
-    // The Map answers "what sits next to this family" and is a neighbourhood graph of a chosen class.
-    // That is the right tool for building the registry and the wrong one for using it. The question
-    // almost every reader actually arrives with is "show me everything about X" - the stated case being
-    // a livestock officer who wants every family where livestock is the need served OR the commodity.
-    // Answering it needs no graph: it needs ONE facet's tree, chosen for them, with the rest put away
-    // until asked for. The Map is left exactly as it was.
-    //
-    // WHY ONE FACET BY DEFAULT
-    // A word lands in several facets at once: `animal` matches 38 terms across five of them. Showing
-    // all five is what the Registry search already does, and it is why the search needed lineage chips
-    // in the first place. So this view picks one - the first of EXP_ORDER in which the word appears -
-    // and says plainly, in the sidebar, where else the word turned up and how to go there. The order
-    // is the owner's: the need served first, because that is the axis a subject specialist thinks in;
-    // the commodity late, because a commodity word on its own retrieves a whole division's output and
-    // says nothing about it.
-    //
-    // WHY `all` EXISTS, AND WHAT IT HAS TO DO WITH SUB-VOCABULARIES
-    // The stated case is cross-facet by nature: livestock-as-need OR livestock-as-commodity. No single
-    // anchor can express it, so `exp.all` renders one tree per facet and the union is the answer. That
-    // union IS the "livestock sub-vocabulary" of the alternative design, computed from the query rather
-    // than curated: a named area of interest is this view with its query saved. Nothing needs to be
-    // authored to get it, and nothing drifts out of date when the registry is rebuilt.
-    // ===========================================================================================
+    // EXPLORE: the plain-language view. It answers "show me everything about X"
+    // with one facet's tree, chosen from EXP_ORDER (the need served first, the
+    // commodity late), and says in the sidebar where else the word appears.
+    // `exp.all` shows one tree per facet for questions that span facets.
     const PLAIN = {
       u: "What it's for",
       f: "What kind of thing it is",
@@ -2043,49 +1930,20 @@
       more: {},
       gran: 3,
     };
-    // `gran` is the facet dial from registry_thinning_dials.csv, exposed as a control: show only
-    // families described by at most this many aspects. 1 is the broadest reading of the landscape
-    // (65 classes in all), 5 the most detailed (11,755). It is applied inside expFams(), which is the
-    // single place families are selected, so every count in this view moves with it - the alternative
-    // is a heading that says 963 above a list of 760, which this browser has already shipped once.
-    //
-    // GRAN_DEFAULT is 3, raised from 2 on 16 November 2026 by the owner, and the reasoning for the
-    // old value is kept because it is what the new value is answering.
-    //
-    // Form-Type is in every family, so a setting of N means "Form plus N-1 substantive facets".
-    //   2  2,224 of 12,107 classes - the shape a single mono-dimensional taxonomy could already
-    //      express, and the view a reader arriving from the old taxonomies recognises
-    //   3  8,926 classes, taking in the 6,702 that combine TWO substantive facets: the modal group,
-    //      and the thing this registry exists to hold
-    //
-    // Opening at 2 was chosen as the familiar view. In use it reads as an empty registry instead: at
-    // 2 a search for "livestock" reaches 58 of the 602 families whose name says livestock, and the
-    // map's neighbourhood of a two-facet family is mostly hidden, so the first impression of the
-    // Map tab is a sparse canvas that looks like missing data rather than a deliberate simplification.
-    // At 3 the same search reaches 397 and the combinations - the point of the whole registry - are
-    // visible on arrival. The reader can still move the dial left to get the old view.
-    //
-    // It is a real narrowing at every setting and the label says so. The dial is the one control on
-    // these tabs that silently changes what a count means, so it never states a number without
-    // stating the setting it was counted at.
-    //
-    // ONE DIAL, TWO TABS: `exp.gran` is shared by Map and Explore (see syncGran below), so this
-    // raises the opening position of BOTH. That is deliberate - two defaults that could disagree
-    // would be worse than one - but it is the reason this constant is not called MAP_GRAN_DEFAULT.
+    // `gran`: show only families described by at most this many facets.
+    // Form-Type is in every family, so a setting of N means Form plus N-1 other
+    // facets. It is applied in expFams(), the single place families are
+    // selected, so every count in the view follows it. The dial opens at 3,
+    // where combinations of two other facets are visible; `exp.gran` is shared
+    // by Map and Explore.
     var GRAN_DEFAULT = 3;
     // Derived from the data in the loader, like `#maxf`'s ceiling, and for the same reason: a
     // hard-coded 5 would hide any six-facet family a future release produced.
     var GRAN_MAX = 5;
-    // One dial, two sliders. Both tabs ask the same question - how detailed a reading of the registry
-    // am I taking - so they share `exp.gran` and each render pushes the value into both inputs. Two
-    // independent controls that could disagree would be worse than one in the wrong place.
+    // One dial, two sliders: both tabs share `exp.gran`.
     function syncGran() {
-      // The dial says what it is really doing. Form-Type is present in EVERY family at every level -
-      // 65 classes are Form alone, and every two-facet family is Form plus exactly one other - so the
-      // facet count is always one plus the number of SUBSTANTIVE facets, and that is the number a
-      // reader is choosing. Saying "up to two aspects" hid the one fact that makes the setting
-      // meaningful: at two you are looking at the shape a single taxonomy could already express, and
-      // at three you are looking at the first level only a faceted registry can produce.
+      // The label counts the facets other than Form-Type, which is in every
+      // family.
       const words = [
         "",
         "the kind of thing only",
@@ -2125,11 +1983,8 @@
       });
       return by;
     }
-    // The one-lineage default, applied to this view. WITHIN the facet being shown: if the selection
-    // names a head here, show only those heads; if it names none - which is exactly what happens the
-    // moment the reader switches facet in the sidebar, since the selection lives in one facet - show
-    // all of this facet's heads rather than an empty tree. Every number in this view goes through
-    // here, so the sidebar count, the section heading and the tree always describe the same set.
+    // Within the facet shown: the selected heads if the selection names any
+    // here, otherwise all heads of this facet.
     function expShown(d, by) {
       const all = by[d] || [];
       const sel = all.filter(function (h) {
@@ -2261,9 +2116,8 @@
         )} <span class="excount">${num(total)} families</span></h4>` +
         `<div class="exlead">Organised by ${esc(PLAINQ[d])}. Broader headings first; ` +
         `the number beside a heading counts everything beneath it.`;
-      // Say when the tree is narrower than the search, and say how many it is leaving out. The
-      // button clears the whole selection, which is also what the strip in the bar does - one piece
-      // of state, so the two can never show different things.
+      // Say how many lineages the tree leaves out; the button clears the
+      // selection.
       if (allHeads.length > heads.length)
         h +=
           ` Showing <b>${
@@ -2334,10 +2188,8 @@
         syncGran();
         return;
       }
-      // The anchor facet follows the chosen lineage, so all three tabs tell one story: if the default
-      // chose a Use-case lineage, this view opens on Use case. It is re-derived on every new query -
-      // a sticky anchor from the previous word is how this view came to show all senses while the
-      // strip in the bar said it was showing one. Within a query the reader's own click sticks.
+      // The anchor facet follows the chosen lineage and is re-derived on every
+      // new query; within a query the reader's click sticks.
       if (exp.asQ !== q) {
         exp.asQ = q;
         exp.as = null;
@@ -2396,10 +2248,7 @@
         });
       });
       $("#exptitle").innerHTML = `Everything about <strong>${esc(q)}</strong>`;
-      // Count only the parts that actually hold something AT THIS GRANULARITY. `present` comes from
-      // the lineage scan, which does not know about the dial, so at a broad setting a facet can be
-      // "present" and yet contribute nothing - and "across 3 parts" above two populated sections is
-      // the same defect as a heading that overstates the list beneath it.
+      // Count only the facets that hold something at this granularity.
       const live = present.filter(function (d) {
         return expUnion(d, expShown(d, by), q).length > 0;
       });
@@ -2414,9 +2263,8 @@
         })
         .join("");
     }
-    // The dial's own label states what it does to the WHOLE registry, not to the current query: the
-    // per-query figure is already in the heading, and showing both makes it clear that the dial is a
-    // property of the reading rather than of the search.
+    // The dial's label states its effect on the whole registry; the per-query
+    // figure is in the heading.
     function renderGran() {
       syncGran();
     }
@@ -2493,14 +2341,9 @@
       const f = BYK[mp.focus];
       const nb = neighbourhood(f);
       let s = "";
-      // The granularity dial, shared with the Explore tab. It thins the NEIGHBOURS only: the centred
-      // family is what the reader asked to see, so hiding it because it is more specific than the
-      // current setting would be a map that refuses to show you where you are.
-      // The ceiling is RELATIVE TO THE FOCUS, not absolute. A four-facet family's parents are
-      // three-facet and its siblings four, so an absolute dial at 2 or 3 hid every one of them and
-      // left the centred family alone on an empty canvas - the dial read as "the map is broken"
-      // rather than "the map is simplified". Lifting the ceiling to the focus's own arity keeps you
-      // connected to where you are while still hiding everything finer than where you are.
+      // The dial thins the neighbours only, never the centred family. The
+      // ceiling is relative to the focus: at least the focus's own number of
+      // facets.
       const ceil = Math.max(exp.gran, f.nf || 0);
       if (ceil < GRAN_MAX) {
         const ok = function (x) {
@@ -2552,9 +2395,7 @@
         const st = nodeStyle(f2);
         const r = rad(f2.c);
         let o = `<g class="nd" data-k="${esc(f2.k)}" tabindex="0" role="button" aria-label="${esc(f2.n)}, ${f2.c} innovations">`;
-        // The full name on hover (and on focus, for a keyboard user), because the drawn label is
-        // truncated to two short lines. A native SVG <title> needs no script and no positioning, and
-        // it reads out to a screen reader as the accessible name of the group.
+        // Full name on hover and focus through a native SVG <title>.
         o += `<title>${esc(f2.n)}\n${esc(f2.k)} \u00b7 ${f2.s}${
           f2.c === 0
             ? ` \u00b7 no KB members${f2.ew ? `, ${num(+f2.ew)} patents` : ""}`
@@ -2751,9 +2592,7 @@
         const b = e.target.closest("[data-go]");
         if (b) setFocus(b.dataset.go, true);
       });
-      // Three views now, so this is a switch rather than a boolean. The list-only controls are stood
-      // down on BOTH of the other views: Explore has no granularity or sort of its own, and leaving
-      // them live on a hidden list is the exact bug the comment in listOnlyControls describes.
+      // Three views. The list-only controls are stood down on the other two.
       show = function (which) {
         const onMap = which === "map";
         const onExp = which === "explore";
@@ -2773,14 +2612,8 @@
         if (onMap) {
           if (!mp.focus) setFocus(sel || mostConnected(), true);
           else drawMap();
-          // ONLY re-centre on the search when the map is still sitting where the search put it.
-          // Selecting a row in the registry list sets `mp.focus` to that family - and this line then
-          // threw it away, because `searchOnMap` re-centres on the BROADEST match for the query. So
-          // picking `F1-U1.6-A021` under the query "beekeeping" and switching to the map landed you
-          // back on `Beekeeping innovations` every time, which reads as the map ignoring the click.
-          // `mp.auto` is the key the search last chose; anything else is the reader's own choice and
-          // wins. Typing a new keyword still re-centres - that path goes through the `#q` handler,
-          // not through here.
+          // Re-centre on the search only while the map is where the search put
+          // it (`mp.auto`); a family the reader chose wins.
           if (state.q && (!mp.focus || mp.focus === mp.auto)) searchOnMap();
         }
         if (onExp) renderExplore();
@@ -2829,10 +2662,7 @@
             : `no family matches \u201c${q}\u201d`;
         return;
       }
-      // H.9: BROADER FIRST. The anchor is the broadest matched family, not the highest-weighted one,
-      // because on a lattice you want to land at the top of what you asked about and walk down. The
-      // old ranking ignored level, so "livestock" could centre you on `livestock monitoring`
-      // (7 families) instead of `livestock production` (315).
+      // Broader first: the anchor is the broadest matched family.
       hits.sort(function (a, b) {
         if (a.nf !== b.nf) return a.nf - b.nf; // fewer facets = broader
         const aw = qscore(a, q);
@@ -2878,10 +2708,8 @@
     }
 
     function listOnlyControls(onMap) {
-      // Three of the top-bar controls only shape the registry LIST. Leaving them live on the map is
-      // what made the search and the granularity slider look broken: they were working, on a hidden
-      // list. Search now works on both, so only these three are stood down - visibly, and with the
-      // reason, rather than silently doing nothing.
+      // Three controls of the top bar only shape the list; they are stood down
+      // on the other views, with the reason shown.
       [
         ["#maxf", "The number of facets"],
         ["#depth", "The depth of values"],

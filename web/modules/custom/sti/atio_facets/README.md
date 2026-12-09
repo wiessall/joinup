@@ -15,21 +15,14 @@ vocabularies, filled from the file ATIO publishes with each release.
 ## Updating to a new release
 
 ATIO publishes one file per release with all six facets, the vocabulary
-register (`vocabulary_register_v<release>.csv`, one row per term). That file is
-what is uploaded; nothing has to be converted by hand.
+register (`vocabulary_register_v<release>.csv`, one row per term). Nothing has
+to be converted by hand.
 
-1. Open **Content › ATIO facet vocabularies** (`/admin/atio/facets`,
-   permission "Upload and import ATIO facet vocabularies").
-2. Choose the register file and press **Check file**. The page shows the number
-   of terms per facet and what differs from the release now in the portal: new
-   terms, changed labels, newly retired terms.
-3. If the file has no errors, press **Import release …**. Every term is saved
-   again, so changes reach existing terms.
-
-The same import runs when a release is published in the family browser
-(module `atio_family_browser`), provided the release was uploaded with its
-vocabulary register. That is the usual way: one upload for the whole release.
-This page is for updating the vocabularies alone.
+The vocabularies are updated when a release is published in the family browser
+(module `atio_family_browser`, `/admin/atio/families`), provided the release
+was uploaded with its vocabulary register. The register is checked first; a
+file with errors is not imported. Every term is saved again, so changes reach
+existing terms.
 
 From the command line (paths are relative to `web/`):
 
@@ -104,15 +97,6 @@ display yet, so they are stored and can be used in Views, and are not shown on
 the innovation page until someone places them in Manage display. A retired
 term can still be referenced; listings that offer terms for selection must
 filter on `atio_retired`.
-
-## Assumptions to revisit
-
-- `/collection/atio/taxonomy` shows a plain overview (release, terms per facet,
-  top-level terms). The path and the page are placeholders for the taxonomy
-  dashboard.
-- The upload lives under Content. It could move into the ATIO collection's
-  management pages.
-- The upload permission is not granted to a role yet.
 
 ## Not done yet
 

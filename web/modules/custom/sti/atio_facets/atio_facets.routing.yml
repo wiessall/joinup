@@ -1,28 +1,9 @@
-# Upload of a release, for ATIO's curators.
-atio_facets.upload:
-  path: '/admin/atio/facets'
-  defaults:
-    _form: '\Drupal\atio_facets\Form\ReleaseUploadForm'
-    _title: 'ATIO facet vocabularies'
-  requirements:
-    _permission: 'administer atio facets'
-
-# Read-only overview of the vocabularies. The path is an assumption until the
-# place of the taxonomy dashboard in the ATIO space is decided.
-atio_facets.overview:
-  path: '/collection/atio/taxonomy'
-  defaults:
-    _controller: '\Drupal\atio_facets\Controller\OverviewController::overview'
-    _title: 'ATIO taxonomy'
-  requirements:
-    _permission: 'access content'
-
 # A facet term by its notation, for links from outside (the family browser):
 # /collection/atio/taxonomy/term/M1.4 leads to the page of that term.
 atio_facets.term_by_notation:
   path: '/collection/atio/taxonomy/term/{notation}'
   defaults:
-    _controller: '\Drupal\atio_facets\Controller\OverviewController::termByNotation'
+    _controller: '\Drupal\atio_facets\Controller\TermController::byNotation'
   requirements:
     _permission: 'access content'
     notation: '[A-Za-z][A-Za-z0-9.]*'
