@@ -89,6 +89,22 @@ of `TermDisplayHooks`; all of it can be rearranged in Manage display.
 notation. With `atio_family_browser` enabled, the page of a term that is not
 retired links to the registry browser filtered by the term.
 
+## Facet values on innovations
+
+The content type `atio_innovation` has one term reference field per facet:
+`atio_facet_form_type`, `atio_facet_method`, `atio_facet_approach`,
+`atio_facet_use_case`, `atio_facet_application_area` and
+`atio_facet_output_property`. Each takes any number of terms of its
+vocabulary. They are plain fields, not claims, as agreed for ATIO's
+innovations.
+
+The fields are configuration only (`config/optional`, installed when the
+content type exists, and `config/sync`). They are not placed in a form or view
+display yet, so they are stored and can be used in Views, and are not shown on
+the innovation page until someone places them in Manage display. A retired
+term can still be referenced; listings that offer terms for selection must
+filter on `atio_retired`.
+
 ## Assumptions to revisit
 
 - `/collection/atio/taxonomy` shows a plain overview (release, terms per facet,
@@ -106,5 +122,6 @@ retired links to the registry browser filtered by the term.
   headed) are stored but not shown, until the portal counts its own records.
 - No `rdf_sync` mapping on the vocabularies, so the terms are not published to
   the graph.
-- The families of the registry and their link to innovation records.
+- Filling the facet fields of the innovations and listing the portal's own
+  innovations under a family in the browser.
 - A way to import a file that removes a notation on purpose.

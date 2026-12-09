@@ -1,0 +1,23 @@
+uuid: 6f39b647-8614-43bd-a8aa-ef13d11fc7fe
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+  enforced:
+    module:
+      - atio_facets
+id: node.atio_facet_form_type
+field_name: atio_facet_form_type
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

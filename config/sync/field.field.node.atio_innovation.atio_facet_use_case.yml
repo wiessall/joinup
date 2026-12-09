@@ -1,0 +1,32 @@
+uuid: 92d6a12f-e15c-400f-afb2-b973be765558
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.atio_facet_use_case
+    - node.type.atio_innovation
+    - taxonomy.vocabulary.atio_facet_use_case
+  enforced:
+    module:
+      - atio_facets
+id: node.atio_innovation.atio_facet_use_case
+field_name: atio_facet_use_case
+entity_type: node
+bundle: atio_innovation
+label: 'Use case'
+description: 'Terms of the facet "Use case" of the ATIO innovation families registry that describe this innovation.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      atio_facet_use_case: atio_facet_use_case
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
