@@ -22,7 +22,7 @@ source:
   data_fetcher_plugin: file
   data_parser_plugin: json
   urls:
-    - ../migration_files/stf_schema2.json
+    - ../migration_files/std/stf_v02.json
   constants:
     COLLECTION_SHORT_ID: whh-stf
     DEFAULT_OWNER_TITLE: 'Seeding The Future Global Food System Innovation Database and Network'
