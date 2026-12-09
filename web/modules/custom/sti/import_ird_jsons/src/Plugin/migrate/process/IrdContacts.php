@@ -65,7 +65,7 @@ final class IrdContacts extends ProcessPluginBase implements ContainerFactoryPlu
       }
       $node = $this->find($parts) ?? $this->storage()->create([
         'type' => $this->configuration['bundle'],
-        'title' => $parts['name'] ?? $parts['email'] ?? $parts['url'],
+	'title' => mb_substr($parts['name'] ?? $parts['email'] ?? $parts['url'], 0, 255),
       ] + $this->configuration['default_values']);
       if ($this->fill($node, $parts) || $node->isNew()) {
         $node->save();

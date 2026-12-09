@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\sti_owner_review\Kernel;
 
+use Drupal\KernelTests\KernelTestBase;
 use Drupal\field\Entity\FieldConfig;
 use Drupal\field\Entity\FieldStorageConfig;
-use Drupal\KernelTests\KernelTestBase;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\node\NodeInterface;
@@ -31,10 +31,14 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 final class ProposalApplierTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'node', 'field', 'filter', 'text', 'link', 'file', 'taxonomy',
-    'entity_reference_revisions', 'paragraphs', 'sti_owner_review'];
+    'entity_reference_revisions', 'paragraphs', 'sti_owner_review',
+  ];
 
   private ProposalApplier $applier;
 
+  /**
+   *
+   */
   protected function setUp(): void {
     parent::setUp();
     $this->installEntitySchema('user');
@@ -49,8 +53,13 @@ final class ProposalApplierTest extends KernelTestBase {
       ProposalApplier::PARENT_FIELD => ['entity_reference', ['target_type' => 'node']],
     ] as $name => [$type, $settings]) {
       FieldStorageConfig::create(['field_name' => $name, 'entity_type' => 'node', 'type' => $type, 'settings' => $settings])->save();
-      FieldConfig::create(['field_name' => $name, 'entity_type' => 'node', 'bundle' => 'owner', 'label' => $name,
-        'required' => in_array($name, ['webpage', 'description'], TRUE)])->save();
+      FieldConfig::create([
+        'field_name' => $name,
+        'entity_type' => 'node',
+        'bundle' => 'owner',
+        'label' => $name,
+        'required' => in_array($name, ['webpage', 'description'], TRUE),
+      ])->save();
     }
     $this->installEntitySchema('paragraph');
     $this->installEntitySchema('taxonomy_term');
@@ -75,6 +84,9 @@ final class ProposalApplierTest extends KernelTestBase {
     $this->applier = $this->container->get('sti_owner_review.applier');
   }
 
+  /**
+   *
+   */
   private function owner(string $title, array $proposed = [], array $values = []): NodeInterface {
     $owner = Node::create(['type' => 'owner', 'title' => $title, 'status' => 0, 'field_state' => 'needs_update'] + $values);
     if ($proposed) {
@@ -84,6 +96,9 @@ final class ProposalApplierTest extends KernelTestBase {
     return $owner;
   }
 
+  /**
+   *
+   */
   private function reload(NodeInterface $node): NodeInterface {
     return $this->container->get('entity_type.manager')->getStorage('node')->loadUnchanged($node->id());
   }
@@ -210,6 +225,9 @@ final class ProposalApplierTest extends KernelTestBase {
     $this->assertSame(['ai' => FALSE, 'assessment' => QualityChecks::EDITED], $this->checks($owner)['webpage']);
   }
 
+  /**
+   *
+   */
   private function recordStatus(NodeInterface $owner): string {
     return (string) $this->reload($owner)->get(RecordStatus::FIELD)->entity?->label();
   }
@@ -265,10 +283,54 @@ final class ProposalApplierTest extends KernelTestBase {
     $this->assertFalse($this->reload($without)->isPublished());
   }
 
+  /**
+   *
+   */
   private function publishedOwner(string $title, array $values): NodeInterface {
     $owner = Node::create(['type' => 'owner', 'title' => $title, 'status' => 1, 'field_state' => 'published'] + $values);
     $owner->save();
     return $owner;
+  }
+
+  /**
+   * A proposed country is a code (ISO alpha-2, or M49 for a region): accepted, it sets that term; an unknown code
+   * saves nothing.
+   */
+  public function testCountryIsSetByIsoCode(): void {
+    Vocabulary::create(['vid' => 'fao_spatial', 'name' => 'Countries'])->save();
+    foreach (['iso_code_2', 'm49_code'] as $code_field) {
+      FieldStorageConfig::create(['field_name' => $code_field, 'entity_type' => 'taxonomy_term', 'type' => 'string'])->save();
+      FieldConfig::create(['field_name' => $code_field, 'entity_type' => 'taxonomy_term', 'bundle' => 'fao_spatial', 'label' => $code_field])->save();
+    }
+    FieldStorageConfig::create([
+      'field_name' => ProposalApplier::COUNTRY_FIELD,
+      'entity_type' => 'node',
+      'type' => 'entity_reference',
+      'settings' => ['target_type' => 'taxonomy_term'],
+    ])->save();
+    FieldConfig::create(['field_name' => ProposalApplier::COUNTRY_FIELD, 'entity_type' => 'node', 'bundle' => 'owner', 'label' => 'Country'])->save();
+    $malawi = Term::create(['vid' => 'fao_spatial', 'name' => 'Malawi', 'iso_code_2' => 'MW', 'm49_code' => '454']);
+    $malawi->save();
+    $eastern_africa = Term::create(['vid' => 'fao_spatial', 'name' => 'Eastern Africa', 'm49_code' => '014']);
+    $eastern_africa->save();
+
+    $owner = $this->owner('DAES', ['country' => 'mw']);
+    $this->applier->accept($owner, ['country']);
+    $this->assertSame((string) $malawi->id(), (string) $this->reload($owner)->get(ProposalApplier::COUNTRY_FIELD)->target_id);
+
+    $regional = $this->owner('ASARECA', ['country' => '014']);
+    $this->applier->accept($regional, ['country']);
+    $this->assertSame((string) $eastern_africa->id(), (string) $this->reload($regional)->get(ProposalApplier::COUNTRY_FIELD)->target_id);
+
+    $unknown = $this->owner('Somewhere', ['country' => 'XX']);
+    try {
+      $this->applier->accept($unknown, ['country']);
+      $this->fail('An unknown country code was accepted.');
+    }
+    catch (\InvalidArgumentException) {
+    }
+    $this->assertTrue($this->reload($unknown)->get(ProposalApplier::COUNTRY_FIELD)->isEmpty());
+    $this->assertTrue(ProposalApplier::isPending($this->reload($unknown)));
   }
 
 }

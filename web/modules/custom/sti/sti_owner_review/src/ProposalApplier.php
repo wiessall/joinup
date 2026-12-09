@@ -31,11 +31,19 @@ final class ProposalApplier {
 
   public const FIELD = 'field_ai_proposal';
   public const PARENT_FIELD = 'field_parent_organization';
+  public const COUNTRY_FIELD = 'field_country_origin';
+
+  /**
+   * A proposed country is a code: ISO 3166-1 alpha-2 for a country, UN M49 for a region or the world (001).
+   */
+  private const COUNTRY_VOCABULARY = 'fao_spatial';
+  private const COUNTRY_CODE_FIELD = 'iso_code_2';
+  private const REGION_CODE_FIELD = 'm49_code';
 
   /**
    * Proposal keys and the owner fields they fill.
    */
-  public const TARGETS = ['webpage' => 'webpage', 'description' => 'description', 'parent' => self::PARENT_FIELD];
+  public const TARGETS = ['webpage' => 'webpage', 'description' => 'description', 'parent' => self::PARENT_FIELD, 'country' => self::COUNTRY_FIELD];
 
   public function __construct(
     private readonly EntityTypeManagerInterface $entityTypeManager,
@@ -56,6 +64,9 @@ final class ProposalApplier {
     return is_array($proposal) && isset($proposal['fields']) && is_array($proposal['fields']) ? $proposal : NULL;
   }
 
+  /**
+   *
+   */
   public static function isPending(NodeInterface $owner): bool {
     return (self::proposal($owner)['status'] ?? NULL) === 'pending';
   }
@@ -92,6 +103,7 @@ final class ProposalApplier {
         'webpage' => ['uri' => $proposed, 'title' => ''],
         'description' => ['value' => $proposed, 'format' => 'plain_text'],
         'parent' => $createParent ? NULL : $parentId,
+        'country' => $this->countryId($proposed) ?? throw new \InvalidArgumentException("No country or region with the code '$proposed'."),
       };
     }
     if (in_array('parent', $keys, TRUE)) {
@@ -124,6 +136,26 @@ final class ProposalApplier {
   }
 
   /**
+   * The fao_spatial term with this code (two letters: ISO alpha-2; three digits: M49), or NULL.
+   */
+  public function countryId(string $code): ?string {
+    $code = strtoupper(trim($code));
+    $ids = $this->entityTypeManager->getStorage('taxonomy_term')->getQuery()->accessCheck(FALSE)
+      ->condition('vid', self::COUNTRY_VOCABULARY)
+      ->condition(ctype_digit($code) ? self::REGION_CODE_FIELD : self::COUNTRY_CODE_FIELD, $code)
+      ->range(0, 1)->execute();
+    return $ids ? (string) reset($ids) : NULL;
+  }
+
+  /**
+   * The name of the country with this code, or NULL.
+   */
+  public function countryName(string $code): ?string {
+    $id = $this->countryId($code);
+    return $id ? $this->entityTypeManager->getStorage('taxonomy_term')->load($id)?->label() : NULL;
+  }
+
+  /**
    * Rejects the whole proposal; with $delete, also requests the owner's deletion (junk).
    */
   public function reject(NodeInterface $owner, bool $delete = FALSE): void {
@@ -134,6 +166,9 @@ final class ProposalApplier {
     $this->finish($owner, $proposal, 'rejected', []);
   }
 
+  /**
+   *
+   */
   private function pending(NodeInterface $owner): array {
     $proposal = self::proposal($owner);
     if (($proposal['status'] ?? NULL) !== 'pending') {

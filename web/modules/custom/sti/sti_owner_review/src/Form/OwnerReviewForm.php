@@ -11,6 +11,7 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
 use Drupal\import_ird_jsons\Resolver\EntityCandidates;
 use Drupal\node\NodeInterface;
+use Drupal\sti_owner_review\Completeness;
 use Drupal\sti_owner_review\ProposalApplier;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
@@ -26,10 +27,16 @@ final class OwnerReviewForm extends FormBase {
     private readonly EntityCandidates $candidates,
   ) {}
 
+  /**
+   *
+   */
   public static function create(ContainerInterface $container): self {
     return new self($container->get('sti_owner_review.applier'), $container->get('import_ird_jsons.entity_candidates'));
   }
 
+  /**
+   *
+   */
   public function getFormId(): string {
     return 'sti_owner_review_form';
   }
@@ -41,6 +48,9 @@ final class OwnerReviewForm extends FormBase {
     return AccessResult::allowedIf($node->bundle() === 'owner' && ProposalApplier::isPending($node))->addCacheableDependency($node);
   }
 
+  /**
+   *
+   */
   public function buildForm(array $form, FormStateInterface $form_state, ?NodeInterface $node = NULL): array {
     $owner = $node;
     $form_state->set('owner', $owner);
@@ -50,12 +60,14 @@ final class OwnerReviewForm extends FormBase {
       return $form;
     }
     $searchOnly = ($proposal['source_type'] ?? '') === 'search_grounded';
+    // A proposal written by a later country round alone keeps its provenance under "added".
+    $source = $proposal + (array_slice($proposal['added'] ?? [], -1)[0] ?? []);
 
     $form['owner']['#markup'] = '<h2>' . $owner->toLink()->toString() . '</h2>';
     $form['meta'] = [
       '#theme' => 'item_list',
       '#items' => array_filter([
-        $this->t('Source: @s, @model, @date', ['@s' => $proposal['source_type'] ?? '?', '@model' => $proposal['model'] ?? '?', '@date' => $proposal['date'] ?? '?']),
+        $this->t('Source: @s, @model, @date', ['@s' => $source['source_type'] ?? '?', '@model' => $source['model'] ?? '?', '@date' => $source['date'] ?? '?']),
         isset($proposal['evidence_url']) ? ['#type' => 'link', '#title' => $this->t('Evidence: @url', ['@url' => $proposal['evidence_url']]), '#url' => Url::fromUri($proposal['evidence_url']), '#attributes' => ['target' => '_blank']] : NULL,
         $searchOnly ? $this->t('No page about this organisation was found and checked: the description comes from web search alone and may describe a namesake.') : NULL,
       ]),
@@ -75,16 +87,33 @@ final class OwnerReviewForm extends FormBase {
       '#type' => 'table',
       '#header' => [$this->t('Accept'), $this->t('Field'), $this->t('Current'), $this->t('Proposed')],
     ];
-    foreach ($proposal['fields'] as $key => $proposed) {
-      $field = ProposalApplier::TARGETS[$key] ?? NULL;
-      if ($field === NULL || !$owner->hasField($field)) {
+    // Every field a proposal can fill: proposed ones to accept, required ones shown so the curator sees what the
+    // owner already has and what stays missing after accepting.
+    $required = Completeness::requiredFields($owner);
+    $gaps = Completeness::gaps($owner);
+    foreach (ProposalApplier::TARGETS as $key => $field) {
+      $proposed = $proposal['fields'][$key] ?? NULL;
+      if (!$owner->hasField($field) || ($proposed === NULL && !in_array($field, $required, TRUE))) {
+        continue;
+      }
+      if ($proposed === NULL) {
+        $form['fields'][$key] = [
+          'accept' => ['#markup' => ''],
+          'field' => ['#plain_text' => (string) $owner->get($field)->getFieldDefinition()->getLabel()],
+          'current' => ['#plain_text' => $this->current($owner, $key) ?: '—'],
+          'proposed' => ['#markup' => in_array($field, $gaps, TRUE) ? '<strong>' . $this->t('Still missing: not in this proposal') . '</strong>' : $this->t('No change')],
+        ];
         continue;
       }
       $form['fields'][$key] = [
         'accept' => ['#type' => 'checkbox', '#default_value' => !($key === 'description' && $searchOnly)],
         'field' => ['#plain_text' => (string) $owner->get($field)->getFieldDefinition()->getLabel()],
         'current' => ['#plain_text' => $this->current($owner, $key) ?: '—'],
-        'proposed' => $key === 'parent' ? $this->parentChoice($owner, (string) $proposed) : ['#plain_text' => (string) $proposed],
+        'proposed' => match ($key) {
+          'parent' => $this->parentChoice($owner, (string) $proposed),
+          'country' => ['#plain_text' => $this->countryLabel((string) $proposed)],
+          default => ['#plain_text' => (string) $proposed],
+        },
       ];
       if ($key === 'parent') {
         $form['fields'][$key]['accept']['#default_value'] = isset($form['fields'][$key]['proposed']['#default_value']);
@@ -97,6 +126,14 @@ final class OwnerReviewForm extends FormBase {
     $form['actions']['none'] = ['#type' => 'submit', '#name' => 'none', '#value' => $this->t('Reject all')];
     $form['actions']['delete'] = ['#type' => 'submit', '#name' => 'delete', '#value' => $this->t('Reject and request deletion')];
     return $form;
+  }
+
+  /**
+   * A proposed country code with the name it stands for, or a warning that accepting it will fail.
+   */
+  private function countryLabel(string $code): string {
+    $name = $this->applier->countryName($code);
+    return $name ? "$name ($code)" : (string) $this->t('@code: not a known country or region code', ['@code' => $code]);
   }
 
   /**
@@ -119,12 +156,15 @@ final class OwnerReviewForm extends FormBase {
     ];
   }
 
+  /**
+   *
+   */
   private function current(NodeInterface $owner, string $key): string {
     $item = $owner->get(ProposalApplier::TARGETS[$key])->first();
     return match ($key) {
       'webpage' => (string) $item?->uri,
       'description' => (string) $item?->value,
-      'parent' => (string) $item?->entity?->label(),
+      'parent', 'country' => (string) $item?->entity?->label(),
     };
   }
 
@@ -136,18 +176,25 @@ final class OwnerReviewForm extends FormBase {
     $button = $form_state->getTriggeringElement()['#name'] ?? '';
     $rows = (array) $form_state->getValue('fields');
     return match ($button) {
+      // The applier keeps only proposed keys.
       'all' => array_keys($rows),
       'selected' => array_keys(array_filter($rows, fn($row) => !empty($row['accept']))),
       default => [],
     };
   }
 
+  /**
+   *
+   */
   public function validateForm(array &$form, FormStateInterface $form_state): void {
     if (in_array('parent', $this->acceptedKeys($form_state), TRUE) && !$form_state->getValue(['fields', 'parent', 'proposed'])) {
       $form_state->setErrorByName('fields][parent][proposed', $this->t('Choose which owner the parent is, or leave the parent unaccepted.'));
     }
   }
 
+  /**
+   *
+   */
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     /** @var \Drupal\node\NodeInterface $owner */
     $owner = $form_state->get('owner');
