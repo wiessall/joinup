@@ -6,10 +6,14 @@ dependencies:
     module:
       - atio_facets
 _core:
-  default_config_hash: TPDghBlx56IgpOmT9GM9jLhaJtYS8nA1MstbxHvCfgk
+  default_config_hash: yuDzbpf_QUFx1NNacN88_-QaAXHAmznCCCTFTKS-Guo
 id: atio_facets
 label: 'ATIO facet vocabularies'
-description: 'The six facet vocabularies of ATIO’s register, imported from an uploaded release.'
-source_type: JSON
+description: 'Imports of a release of ATIO’s registry. The release number and date are set here.'
+source_type: CSV
 module: null
-shared_configuration: {  }
+shared_configuration:
+  source:
+    constants:
+      release: '1.0'
+      release_date: '2026-11-15'

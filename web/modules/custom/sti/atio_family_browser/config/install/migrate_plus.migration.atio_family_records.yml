@@ -1,0 +1,40 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_family_browser
+id: atio_family_records
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - atio
+migration_group: atio_facets
+label: 'ATIO registry: records and their facet values'
+source:
+  # The records of ATIO's knowledge base with their facet values.
+  # ddev drush migrate:import atio_family_records --update --delete
+  plugin: csv
+  path: modules/custom/sti/atio_family_browser/data/innovation_facet_assignments.csv
+  ids:
+    - record_no
+process:
+  record_no: record_no
+  title: title
+  form_type: form_type
+  defining_methods: defining_methods
+  defining_ideological_approaches: defining_ideological_approaches
+  defining_output_properties: defining_output_properties
+  defining_use_cases: defining_use_cases
+  application_areas: application_areas
+destination:
+  plugin: table
+  table_name: atio_family_record
+  batch_size: 500
+  id_fields:
+    record_no:
+      type: integer
+migration_dependencies:
+  required: {  }
+  optional: {  }

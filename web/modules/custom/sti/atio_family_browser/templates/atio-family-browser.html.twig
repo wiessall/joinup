@@ -7,9 +7,6 @@
  * on it and moves the markup of the <template> inside, next to the browser's
  * own stylesheet. The markup is the ATIO team's prototype (release 1.0 preview
  * of 27 November 2026); ids are looked up by js/browser-app.js.
- *
- * Available variables:
- * - release: label, date and counts of the active release, or null.
  */
 #}
 <div class="atio-family-browser" data-atio-family-browser>
@@ -158,7 +155,7 @@
   <h2>The six facets and where their terms come from</h2>
   <p>Every facet value in this registry belongs to one of six facets, each answering a different question about an innovation. Three vocabularies are governed by other teams and the build reads a versioned clone of each — which from version H.4 may differ from its source in structure as well as in extent, every difference declared in <code>use_case_clone_edits.csv</code>; two were created for this scheme; one is an external classification.</p>
   <div class="wrapx"><table class="reftbl" id="reftbl"></table></div>
-  <p style="margin-top:12px">Source files ship with the release as <code>taxonomy_1_form_type.csv</code> … <code>taxonomy_5_output_property.csv</code>, one row per term with its notation, definition, synonyms, broader terms and recognition pattern. The commodity facet is <a href="https://unstats.un.org/unsd/classifications/Econ/cpc" target="_blank" rel="noopener">CPC 2.1</a>, sections 0 and 21–24.</p>
+  <p style="margin-top:12px">The terms are those of the six ATIO facet vocabularies of the portal, imported from the vocabulary register of the release. The commodity facet is <a href="https://unstats.un.org/unsd/classifications/Econ/cpc" target="_blank" rel="noopener">CPC 2.1</a>, sections 0 and 21–24.</p>
 </section>
   </template>
   {% endverbatim %}

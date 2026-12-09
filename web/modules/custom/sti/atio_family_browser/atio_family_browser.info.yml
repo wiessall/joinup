@@ -1,6 +1,9 @@
 name: ATIO Family Browser
-description: Browser of the ATIO innovation families registry and its six facet vocabularies, with a page for publishing a new registry release from its CSV files.
+description: "Browser of the ATIO innovation families registry and its six facet vocabularies. Read-only: the registry is imported by migrations."
 type: module
 core_version_requirement: ^11
 package: 'STI communities'
-configure: atio_family_browser.releases
+dependencies:
+  - atio_facets:atio_facets
+  - migrate_plus:migrate_plus
+  - migrate_source_csv:migrate_source_csv

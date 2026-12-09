@@ -4,58 +4,186 @@ declare(strict_types=1);
 
 namespace Drupal\atio_family_browser\Controller;
 
+use Drupal\Core\Cache\CacheableJsonResponse;
+use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Database\Connection;
 use Drupal\Core\Url;
-use Drupal\atio_family_browser\ReleaseManager;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
- * The family browser page.
+ * The family browser page and the data it reads.
  */
-class BrowserController extends ControllerBase {
+final class BrowserController extends ControllerBase {
 
   /**
-   * Constructs the controller.
+   * Cache tag of the registry tables; invalidate it after an import.
    */
-  public function __construct(protected ReleaseManager $releases) {}
+  public const CACHE_TAG = 'atio_family_browser';
+
+  /**
+   * Letter of each facet in the browser, by vocabulary id.
+   */
+  private const LETTERS = [
+    'atio_facet_form_type' => 'f',
+    'atio_facet_method' => 'm',
+    'atio_facet_approach' => 'p',
+    'atio_facet_output_property' => 'r',
+    'atio_facet_use_case' => 'u',
+    'atio_facet_application_area' => 'a',
+  ];
+
+  /**
+   * Weight of a synonym and of a former label in the browser's search.
+   */
+  private const WEIGHT_SYNONYM = 0.7;
+  private const WEIGHT_FORMER = 0.2;
+
+  /**
+   * Builds the controller.
+   *
+   * @param \Drupal\Core\Database\Connection $database
+   *   Holds the registry tables.
+   */
+  public function __construct(private readonly Connection $database) {}
 
   /**
    * {@inheritdoc}
    */
-  public static function create(ContainerInterface $container) {
-    return new static($container->get('atio_family_browser.release_manager'));
+  public static function create(ContainerInterface $container): self {
+    return new self($container->get('database'));
   }
 
   /**
-   * Renders the browser for the published release.
+   * Renders the browser.
    *
-   * The page itself is only the host element and a template; the browser
-   * fetches the data files of the release and draws itself (js/browser.js).
+   * The page is only the host element and a template; js/browser.js fetches
+   * the data and draws.
    *
    * @return array
    *   Render array.
    */
   public function page(): array {
-    $release = $this->releases->active();
     $module_path = $this->moduleHandler()->getModule('atio_family_browser')->getPath();
-    $settings = [
-      'cssUrl' => base_path() . $module_path . '/css/browser.css',
-      'dataUrl' => $release ? $this->releases->dataUrl($release['id']) : '',
-      'release' => $release ? ['label' => $release['label'], 'date' => $release['date']] : NULL,
-    ];
-    // With the facet vocabularies in the portal, a term in the browser links
-    // to its term page; NOTATION is replaced in the page.
-    if ($this->moduleHandler()->moduleExists('atio_facets')) {
-      $settings['termUrl'] = Url::fromRoute('atio_facets.term_by_notation', ['notation' => 'NOTATION'])->toString();
-    }
     return [
       '#theme' => 'atio_family_browser',
-      '#release' => $settings['release'],
       '#attached' => [
         'library' => ['atio_family_browser/browser'],
-        'drupalSettings' => ['atioFamilyBrowser' => $settings],
+        'drupalSettings' => [
+          'atioFamilyBrowser' => [
+            'cssUrl' => base_path() . $module_path . '/css/browser.css',
+            'dataUrl' => Url::fromRoute('atio_family_browser.browser')->toString() . '/api',
+            // NOTATION is replaced in the page.
+            'termUrl' => Url::fromRoute('atio_facets.term_by_notation', ['notation' => 'NOTATION'])->toString(),
+          ],
+        ],
       ],
-      '#cache' => ['tags' => [ReleaseManager::CACHE_TAG]],
+    ];
+  }
+
+  /**
+   * Returns one part of the browser's data as JSON.
+   *
+   * @param string $part
+   *   Which part: "terms", "families" or "records".
+   *
+   * @return \Drupal\Core\Cache\CacheableJsonResponse
+   *   The terms by facet and notation with the release, or a table as
+   *   columns and rows.
+   */
+  public function data(string $part): CacheableJsonResponse {
+    $tags = [self::CACHE_TAG];
+    if ($part === 'terms') {
+      $data = $this->terms();
+      $tags[] = 'config:migrate_plus.migration_group.atio_facets';
+      foreach (array_keys(self::LETTERS) as $vid) {
+        $tags[] = 'taxonomy_term_list:' . $vid;
+      }
+    }
+    else {
+      $data = $this->table($part === 'families' ? 'atio_family' : 'atio_family_record');
+    }
+    $response = new CacheableJsonResponse($data);
+    return $response->addCacheableDependency((new CacheableMetadata())->setCacheTags($tags));
+  }
+
+  /**
+   * All rows of a registry table.
+   *
+   * @param string $table
+   *   Table name.
+   *
+   * @return array{columns: string[], rows: array[]}
+   *   Column names and the rows as lists, in the order of the import.
+   */
+  private function table(string $table): array {
+    $rows = $this->database->select($table, 't')->fields('t')->execute()->fetchAll(\PDO::FETCH_ASSOC);
+    return [
+      'columns' => array_keys($rows[0] ?? []),
+      'rows' => array_map('array_values', $rows),
+    ];
+  }
+
+  /**
+   * The terms of the six facet vocabularies and the release they belong to.
+   *
+   * @return array{release: array{v: string, d: string}, taxonomies: array}
+   *   Per facet letter and notation: label (n), broader notations (b),
+   *   definition (d), retired (ret), other labels with a search weight (sy),
+   *   former labels (fm), records in ATIO's knowledge base (rc), AGROVOC
+   *   concept (ag) and up to 24 narrower notations (nw).
+   */
+  private function terms(): array {
+    $storage = $this->entityTypeManager()->getStorage('taxonomy_term');
+    $ids = $storage->getQuery()->accessCheck(TRUE)->condition('vid', array_keys(self::LETTERS), 'IN')->sort('tid')->execute();
+    $terms = $storage->loadMultiple($ids);
+    $notations = array_map(fn($term): string => (string) $term->get('atio_notation')->value, $terms);
+    $values = fn($term, string $field): array => array_column($term->get($field)->getValue(), 'value');
+
+    $taxonomies = array_fill_keys(self::LETTERS, []);
+    $narrower = [];
+    foreach ($terms as $tid => $term) {
+      $letter = self::LETTERS[$term->bundle()];
+      $broader = array_filter(array_map(fn(array $item): ?string => $notations[$item['target_id']] ?? NULL, $term->get('parent')->getValue()));
+      $broader = [...$broader, ...$values($term, 'atio_other_broader')];
+      foreach ($broader as $parent) {
+        $narrower[$letter][$parent][] = $notations[$tid];
+      }
+      $former = $values($term, 'atio_former_labels');
+      $entry = [
+        'n' => $term->get('atio_label_full')->value ?: $term->label(),
+        'b' => $broader,
+        'd' => (string) $term->get('atio_definition')->value,
+        'sy' => [
+          ...array_map(fn(string $label): array => [$label, self::WEIGHT_SYNONYM], $values($term, 'atio_synonyms')),
+          ...array_map(fn(string $label): array => [$label, self::WEIGHT_FORMER], $former),
+        ],
+        'rc' => (int) $term->get('atio_records_in_kb')->value,
+        'fm' => $former,
+        'ag' => $term->get('atio_agrovoc_uri')->value,
+        'ret' => (bool) $term->get('atio_retired')->value,
+      ];
+      // The browser expects an absent key, not an empty value.
+      foreach (['sy', 'fm', 'ag', 'ret'] as $optional) {
+        if (!$entry[$optional]) {
+          unset($entry[$optional]);
+        }
+      }
+      $taxonomies[$letter][$notations[$tid]] = $entry;
+    }
+    foreach ($narrower as $letter => $by_parent) {
+      foreach ($by_parent as $parent => $children) {
+        if (isset($taxonomies[$letter][$parent])) {
+          sort($children, SORT_STRING);
+          $taxonomies[$letter][$parent]['nw'] = array_slice($children, 0, 24);
+        }
+      }
+    }
+
+    $release = $this->config('migrate_plus.migration_group.atio_facets')->get('shared_configuration.source.constants') ?? [];
+    return [
+      'release' => ['v' => (string) ($release['release'] ?? ''), 'd' => (string) ($release['release_date'] ?? '')],
+      'taxonomies' => $taxonomies,
     ];
   }
 

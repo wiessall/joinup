@@ -1,36 +1,31 @@
 /**
- * @param root
  * @file
  * ATIO family browser: loader.
  *
  * Mounts the browser on its host element: creates a shadow root (so the
  * browser's styles and the portal theme do not affect each other), puts the
- * stylesheet and the markup of the <template> inside it, fetches the data
- * files of the active release and starts the application (browser-app.js).
- *
- * Works with or without Drupal: on a portal page the behaviour below mounts
- * every [data-atio-family-browser] element with the settings the controller
- * passes in drupalSettings.atioFamilyBrowser; a plain page calls
- * AtioFamilyBrowser.mount(host, settings) itself (tests/standalone).
+ * stylesheet and the markup of the <template> inside it, fetches the terms,
+ * families and records from the portal and starts the application
+ * (browser-app.js) with the data registry-data.js builds from them.
  */
 
 (function (root) {
-  const DATA_FILES = ["families", "taxonomies", "members", "records", "meta"];
+  const PARTS = ["terms", "families", "records"];
 
   /**
-   * Fetch one data file of a release as JSON.
+   * Fetch one part of the data as JSON.
    *
    * @param {string} base
-   *   URL of the release folder, without trailing slash.
+   *   URL of the data, without trailing slash.
    * @param {string} name
-   *   File name without extension.
+   *   "terms", "families" or "records".
    * @return {Promise<*>}
    */
   function fetchJson(base, name) {
     return root
-      .fetch(`${base}/${name}.json`, { credentials: "same-origin" })
+      .fetch(`${base}/${name}`, { credentials: "same-origin" })
       .then(function (res) {
-        if (!res.ok) throw new Error(`${name}.json: HTTP ${res.status}`);
+        if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
         return res.json();
       });
   }
@@ -61,7 +56,7 @@
    * @param {HTMLElement} host
    *   Element that contains a <template> with the browser markup.
    * @param {{dataUrl: string, cssUrl: string, syncUrl: boolean}} settings
-   *   dataUrl: folder of the active release; cssUrl: css/browser.css.
+   *   dataUrl: address of the data; cssUrl: css/browser.css.
    * @return {Promise<Object|null>}
    *   Resolves to the application handle, or null when it could not start.
    */
@@ -77,20 +72,20 @@
       shadow.appendChild(link);
     }
     if (!template || !settings.dataUrl) {
-      message(shadow, "The family browser has no published release yet.");
+      message(shadow, "The family browser is not set up.");
       return Promise.resolve(null);
     }
     message(shadow, "Loading the registry…");
     return Promise.all(
-      DATA_FILES.map(function (name) {
+      PARTS.map(function (name) {
         return fetchJson(settings.dataUrl, name);
       }),
     )
       .then(function (parts) {
-        const data = {};
-        DATA_FILES.forEach(function (name, i) {
-          data[name] = parts[i];
-        });
+        const [terms, families, records] = parts;
+        if (!families.rows.length)
+          throw new Error("no release has been imported yet");
+        const data = root.AtioRegistryData.assemble(terms, families, records);
         message(shadow, "");
         shadow.appendChild(template.content.cloneNode(true));
         return root.AtioFamilyBrowserApp.start(shadow, data, {

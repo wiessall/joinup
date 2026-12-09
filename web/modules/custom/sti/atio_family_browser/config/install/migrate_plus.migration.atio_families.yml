@@ -1,0 +1,76 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_family_browser
+id: atio_families
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - atio
+migration_group: atio_facets
+label: 'ATIO registry: innovation families'
+source:
+  # ATIO's registry, one row per family. Only the columns the browser shows.
+  # ddev drush migrate:import atio_families --update --delete
+  plugin: csv
+  path: modules/custom/sti/atio_family_browser/data/innovation_families.csv
+  ids:
+    - notation
+process:
+  notation: notation
+  name: name
+  definition: definition
+  broader_notation: broader_notation
+  n_facets: n_facets
+  form_type: form_type
+  form_type_name: form_type_name
+  use_case: use_case
+  use_case_name: use_case_name
+  method: method
+  method_name: method_name
+  ideological_approach: ideological_approach
+  ideological_approach_name: ideological_approach_name
+  output_property: output_property
+  output_property_name: output_property_name
+  application_area: application_area
+  application_area_name: application_area_name
+  innovations_in_kb: innovations_in_kb
+  innovations_direct: innovations_direct
+  ess_nodes: ess_nodes
+  status: status
+  size_floor: size_floor
+  specialization_factor: specialization_factor
+  redundant_with: redundant_with
+  extension_overlap: extension_overlap
+  facet_path: facet_path
+  provenance: provenance
+  ess_role: ess_role
+  ess_original_labels: ess_original_labels
+  ess_external_weight: ess_external_weight
+  kb_gap: kb_gap
+  floor_waived: floor_waived
+  hierarchy_completion: hierarchy_completion
+  kind: kind
+  admission_route: admission_route
+  nomination_reason: nomination_reason
+  combined_facet: combined_facet
+  combined_value_1: combined_value_1
+  combined_value_1_name: combined_value_1_name
+  combined_value_2: combined_value_2
+  combined_value_2_name: combined_value_2_name
+  gate_lift: gate_lift
+  r6_curator_decision: r6_curator_decision
+  r6_decision_reason: r6_decision_reason
+destination:
+  plugin: table
+  table_name: atio_family
+  batch_size: 500
+  id_fields:
+    notation:
+      type: string
+migration_dependencies:
+  required: {  }
+  optional: {  }

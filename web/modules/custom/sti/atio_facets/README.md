@@ -15,52 +15,30 @@ vocabularies, filled from the file ATIO publishes with each release.
 ## Updating to a new release
 
 ATIO publishes one file per release with all six facets, the vocabulary
-register (`vocabulary_register_v<release>.csv`, one row per term). Nothing has
-to be converted by hand.
+register (`vocabulary_register_v<release>.csv`, one row per term, broader
+terms before narrower ones). ATIO curates and checks it; the portal loads it
+as it is.
 
-The vocabularies are updated when a release is published in the family browser
-(module `atio_family_browser`, `/admin/atio/families`), provided the release
-was uploaded with its vocabulary register. The register is checked first; a
-file with errors is not imported. Every term is saved again, so changes reach
-existing terms.
+1. Put the file in `data/`.
+2. Set its name in `migrate_plus.migration.atio_facet_terms` and the release
+   number and date in `migrate_plus.migration_group.atio_facets`.
+3. After deployment (the path in the migration is relative to `web/`):
 
-From the command line (paths are relative to `web/`):
+       drush migrate:import atio_facet_terms --update
 
-    drush atio-facets:check  modules/custom/sti/atio_facets/data/vocabulary_register_v1.0.csv
-    drush atio-facets:import modules/custom/sti/atio_facets/data/vocabulary_register_v1.0.csv
-    drush atio-facets:status
-
-Release 1.0 (15 November 2026, 672 terms) is shipped in `data/` for the first
-import after the module is enabled.
-
-## What the check refuses
-
-- a file that is not the register (required columns missing), an unknown facet,
-  a notation that does not start with the letter of its facet;
-- a notation that appears twice, a term without a label;
-- a broader term that is not in the file, belongs to another facet or forms a
-  loop;
-- a facet without any term;
-- a notation that is in the portal and not in the file. ATIO does not remove or
-  reassign a notation after release 1.0; a term that is no longer used is
-  marked retired in the register.
+Every term is saved again, so changes reach existing terms. Release 1.0
+(15 November 2026, 672 terms) is shipped in `data/`.
 
 ## How it works
 
-- `RegisterConverter` reads and checks the CSV and builds one list of terms per
-  vocabulary, parents first. It does not use Drupal and is covered by
-  `tests/src/Unit/RegisterConverterTest.php`.
-- `ReleaseStore` writes the lists as JSON to
-  `public://atio_facets/releases/<release>/` (with the uploaded CSV) and to
-  `public://atio_facets/current/`, and keeps the current release and the list of
-  imports in State.
-- Six `migrate_plus` migrations (`atio_facet_*_terms`, group `atio_facets`)
-  read `current/<vocabulary>.json`, the same mechanism as the other
-  vocabularies of the portal. The notation is the source id, so a term keeps its
-  term id across releases. `FacetImporter` runs them with update.
-- A retired term stays published with `atio_retired` set and is shown with a
-  "Retired" badge; it is not deleted, so links and references to it stay
-  valid. Listings that offer terms for selection must filter on the flag.
+- One `migrate_plus` migration, `atio_facet_terms`, reads the CSV and puts
+  each row in the vocabulary of its facet. The notation is the source id, so
+  a term keeps its term id across releases.
+- ATIO does not remove or reassign a notation after release 1.0; a term that
+  is no longer used is marked retired in the register. A retired term stays
+  published with `atio_retired` set and is shown with a "Retired" badge; it
+  is not deleted, so links and references to it stay valid. Listings that
+  offer terms for selection must filter on the flag.
 - A label longer than 255 characters is shortened in the term name; the full
   label is in `atio_label_full`.
 
@@ -108,4 +86,4 @@ filter on `atio_retired`.
   the graph.
 - Filling the facet fields of the innovations and listing the portal's own
   innovations under a family in the browser.
-- A way to import a file that removes a notation on purpose.
+- A term whose notation is no longer in the register stays as it is.

@@ -6,7 +6,7 @@ namespace Drupal\atio_facets\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
-use Drupal\atio_facets\RegisterConverter;
+use Drupal\atio_facets\Facets;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
@@ -31,7 +31,7 @@ final class TermController extends ControllerBase {
   public function byNotation(string $notation): RedirectResponse {
     $ids = $this->entityTypeManager()->getStorage('taxonomy_term')->getQuery()
       ->accessCheck(TRUE)
-      ->condition('vid', array_column(RegisterConverter::FACETS, 0), 'IN')
+      ->condition('vid', array_keys(Facets::VOCABULARIES), 'IN')
       ->condition('atio_notation', $notation)
       ->range(0, 1)
       ->execute();

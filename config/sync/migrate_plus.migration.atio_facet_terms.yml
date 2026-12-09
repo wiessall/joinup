@@ -1,0 +1,82 @@
+uuid: e97b06c1-961d-41f2-a665-2d6f23d901dc
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: GcWBUFxwTa5KEpYk-D1AQIojElvP3yVFuvAtX3PJJCk
+id: atio_facet_terms
+class: null
+idMap: {  }
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - vocabulary
+  - atio
+  - hierarchical
+migration_group: atio_facets
+label: 'ATIO facets: terms of the six vocabularies'
+source:
+  plugin: csv
+  path: modules/custom/sti/atio_facets/data/vocabulary_register_v1.0.csv
+  ids:
+    - notation
+process:
+  vid:
+    plugin: static_map
+    source: facet
+    map:
+      Form-Type: atio_facet_form_type
+      Method: atio_facet_method
+      'Ideological approach': atio_facet_approach
+      'Use case': atio_facet_use_case
+      'Application area': atio_facet_application_area
+      'Output property': atio_facet_output_property
+  name:
+    plugin: substr
+    source: preferred_label
+    length: 255
+  parent:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: broader_notation
+    -
+      plugin: migration_lookup
+      migration: atio_facet_terms
+      no_stub: true
+  atio_notation: notation
+  atio_label_full: preferred_label
+  atio_definition: definition
+  atio_synonyms:
+    plugin: explode
+    source: synonyms
+    delimiter: ;;
+  atio_former_labels:
+    plugin: explode
+    source: former_labels
+    delimiter: ;;
+  atio_other_broader:
+    plugin: explode
+    source: other_broader_notations
+    delimiter: '|'
+  atio_part_of_speech: part_of_speech
+  atio_source_status: status
+  atio_family_plural: family_name_plural
+  atio_release: constants/release
+  atio_agrovoc_uri: agrovoc_uri
+  atio_retired:
+    plugin: static_map
+    source: retired
+    map:
+      'yes': 1
+    default_value: 0
+  atio_records_in_kb: records_in_kb
+  atio_families_headed: families_headed
+destination:
+  plugin: 'entity:taxonomy_term'
+migration_dependencies:
+  required: {  }
+  optional: {  }

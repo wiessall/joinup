@@ -1,4 +1,0 @@
-publish atio family browser releases:
-  title: 'Publish ATIO family browser releases'
-  description: 'Upload the CSV files of a registry release, publish a release in the family browser, return to an earlier one and delete old ones.'
-  restrict access: true

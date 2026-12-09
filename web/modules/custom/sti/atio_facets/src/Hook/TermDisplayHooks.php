@@ -12,7 +12,7 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\Url;
-use Drupal\atio_facets\RegisterConverter;
+use Drupal\atio_facets\Facets;
 use Drupal\taxonomy\TermInterface;
 
 /**
@@ -50,7 +50,7 @@ final class TermDisplayHooks {
   #[Hook('entity_extra_field_info')]
   public function entityExtraFieldInfo(): array {
     $extra = [];
-    foreach (RegisterConverter::FACETS as [$vid]) {
+    foreach (array_keys(Facets::VOCABULARIES) as $vid) {
       $extra['taxonomy_term'][$vid]['display'][self::HIERARCHY] = [
         'label' => $this->t('Place in the facet'),
         'description' => $this->t('The facet, the path from its top-level term and the narrower terms.'),
@@ -72,7 +72,7 @@ final class TermDisplayHooks {
    */
   #[Hook('taxonomy_term_view')]
   public function termView(array &$build, EntityInterface $term, EntityViewDisplayInterface $display, string $view_mode): void {
-    $facet = $this->facetOf($term->bundle());
+    $facet = Facets::VOCABULARIES[$term->bundle()] ?? NULL;
     if ($facet === NULL || !$term instanceof TermInterface) {
       return;
     }
@@ -82,24 +82,6 @@ final class TermDisplayHooks {
     if ($display->getComponent(self::OTHER_BROADER) && !$term->get('atio_other_broader')->isEmpty()) {
       $build[self::OTHER_BROADER] = $this->otherBroader($term);
     }
-  }
-
-  /**
-   * The facet a vocabulary holds.
-   *
-   * @param string $vid
-   *   Vocabulary id.
-   *
-   * @return string|null
-   *   Name of the facet, or NULL for any other vocabulary.
-   */
-  private function facetOf(string $vid): ?string {
-    foreach (RegisterConverter::FACETS as $facet => [$facet_vid]) {
-      if ($facet_vid === $vid) {
-        return $facet;
-      }
-    }
-    return NULL;
   }
 
   /**

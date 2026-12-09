@@ -2,20 +2,83 @@
 
 /**
  * @file
- * ATIO family browser: uninstall.
+ * ATIO family browser: tables of the registry.
  */
 
 declare(strict_types=1);
 
 /**
- * Implements hook_uninstall().
+ * Implements hook_schema().
  *
- * Removes the release list and the stored data files.
+ * Two tables filled by the migrations atio_families and atio_family_records.
+ * The columns have the names of ATIO's CSV files and hold the cells as text.
  */
-function atio_family_browser_uninstall(): void {
-  \Drupal::state()->deleteMultiple([
-    'atio_family_browser.releases',
-    'atio_family_browser.active',
-  ]);
-  \Drupal::service('file_system')->deleteRecursive('public://atio_family_browser');
+function atio_family_browser_schema(): array {
+  $family = [
+    'name',
+    'definition',
+    'broader_notation',
+    'n_facets',
+    'form_type',
+    'form_type_name',
+    'use_case',
+    'use_case_name',
+    'method',
+    'method_name',
+    'ideological_approach',
+    'ideological_approach_name',
+    'output_property',
+    'output_property_name',
+    'application_area',
+    'application_area_name',
+    'innovations_in_kb',
+    'innovations_direct',
+    'ess_nodes',
+    'status',
+    'size_floor',
+    'specialization_factor',
+    'redundant_with',
+    'extension_overlap',
+    'facet_path',
+    'provenance',
+    'ess_role',
+    'ess_original_labels',
+    'ess_external_weight',
+    'kb_gap',
+    'floor_waived',
+    'hierarchy_completion',
+    'kind',
+    'admission_route',
+    'nomination_reason',
+    'combined_facet',
+    'combined_value_1',
+    'combined_value_1_name',
+    'combined_value_2',
+    'combined_value_2_name',
+    'gate_lift',
+    'r6_curator_decision',
+    'r6_decision_reason',
+  ];
+  $record = [
+    'title',
+    'form_type',
+    'defining_methods',
+    'defining_ideological_approaches',
+    'defining_output_properties',
+    'defining_use_cases',
+    'application_areas',
+  ];
+  $text = fn(array $columns): array => array_fill_keys($columns, ['type' => 'text', 'size' => 'medium']);
+  return [
+    'atio_family' => [
+      'description' => 'Innovation families of ATIO\'s registry, replaced with every release.',
+      'fields' => ['notation' => ['type' => 'varchar_ascii', 'length' => 191, 'not null' => TRUE]] + $text($family),
+      'primary key' => ['notation'],
+    ],
+    'atio_family_record' => [
+      'description' => 'Records of ATIO\'s knowledge base with their facet values.',
+      'fields' => ['record_no' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE]] + $text($record),
+      'primary key' => ['record_no'],
+    ],
+  ];
 }
