@@ -1,5 +1,5 @@
 atio_family_browser.browser:
-  path: '/atiokb/families'
+  path: '/collection/atio/families'
   defaults:
     _controller: '\Drupal\atio_family_browser\Controller\BrowserController::page'
     _title: 'Innovation families'
@@ -7,7 +7,7 @@ atio_family_browser.browser:
     _permission: 'access content'
 
 atio_family_browser.releases:
-  path: '/admin/content/atio-family-browser'
+  path: '/admin/atio/families'
   defaults:
     _controller: '\Drupal\atio_family_browser\Controller\ReleaseAdminController::overview'
     _title: 'ATIO family browser: releases'
@@ -15,7 +15,7 @@ atio_family_browser.releases:
     _permission: 'publish atio family browser releases'
 
 atio_family_browser.release_activate:
-  path: '/admin/content/atio-family-browser/{release}/publish'
+  path: '/admin/atio/families/{release}/publish'
   defaults:
     _form: '\Drupal\atio_family_browser\Form\ReleaseActivateForm'
     _title: 'Publish release'
@@ -24,7 +24,7 @@ atio_family_browser.release_activate:
     release: '[A-Za-z0-9\-]+'
 
 atio_family_browser.release_delete:
-  path: '/admin/content/atio-family-browser/{release}/delete'
+  path: '/admin/atio/families/{release}/delete'
   defaults:
     _form: '\Drupal\atio_family_browser\Form\ReleaseDeleteForm'
     _title: 'Delete release'
@@ -35,7 +35,7 @@ atio_family_browser.release_delete:
 # Upload API used by js/release-admin.js. The CSV files are converted in the
 # curator's browser; these routes only store the resulting data files.
 atio_family_browser.api_begin:
-  path: '/admin/content/atio-family-browser/api/begin'
+  path: '/admin/atio/families/api/begin'
   defaults:
     _controller: '\Drupal\atio_family_browser\Controller\ReleaseAdminController::apiBegin'
   methods: [POST]
@@ -44,7 +44,7 @@ atio_family_browser.api_begin:
     _csrf_request_header_token: 'TRUE'
 
 atio_family_browser.api_file:
-  path: '/admin/content/atio-family-browser/api/{release}/file/{name}'
+  path: '/admin/atio/families/api/{release}/file/{name}'
   defaults:
     _controller: '\Drupal\atio_family_browser\Controller\ReleaseAdminController::apiFile'
   methods: [POST]
@@ -55,7 +55,7 @@ atio_family_browser.api_file:
     name: '[a-z]+'
 
 atio_family_browser.api_finish:
-  path: '/admin/content/atio-family-browser/api/{release}/finish'
+  path: '/admin/atio/families/api/{release}/finish'
   defaults:
     _controller: '\Drupal\atio_family_browser\Controller\ReleaseAdminController::apiFinish'
   methods: [POST]
@@ -67,7 +67,7 @@ atio_family_browser.api_finish:
 # The vocabulary register of the release, kept as uploaded. Publishing the
 # release imports it into the facet vocabularies when atio_facets is enabled.
 atio_family_browser.api_register:
-  path: '/admin/content/atio-family-browser/api/{release}/register'
+  path: '/admin/atio/families/api/{release}/register'
   defaults:
     _controller: '\Drupal\atio_family_browser\Controller\ReleaseAdminController::apiRegister'
   methods: [POST]

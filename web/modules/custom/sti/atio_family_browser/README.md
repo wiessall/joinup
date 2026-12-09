@@ -14,16 +14,16 @@ page with its three views, the upload API and publishing a release.
 
 | Path | What | Access |
 |---|---|---|
-| `/atiokb/families` | The browser: Registry, Explore a topic, Map, taxonomy tree and term / family pop-ups | `access content` |
-| `/admin/content/atio-family-browser` | Releases: list, upload, publish, delete | `publish atio family browser releases` |
+| `/collection/atio/families` | The browser: Registry, Explore a topic, Map, taxonomy tree and term / family pop-ups | `access content` |
+| `/admin/atio/families` | Releases: list, upload, publish, delete | `publish atio family browser releases` |
 
 The route of the view and the selected family are kept in the URL fragment
-(`/atiokb/families#view=map&family=F1-U1.1.2-M1.4.10`), so a family can be
+(`/collection/atio/families#view=map&family=F1-U1.1.2-M1.4.10`), so a family can be
 linked. The notation is the identifier; names are derived and can change
 between releases.
 
 `#term=<notation>` opens the registry filtered by one facet term
-(`/atiokb/families#view=list&term=M1.4`). With `atio_facets` enabled, a term
+(`/collection/atio/families#view=list&term=M1.4`). With `atio_facets` enabled, a term
 pop-up links to the term's page in the portal, and that page links back here
 with the filter set.
 

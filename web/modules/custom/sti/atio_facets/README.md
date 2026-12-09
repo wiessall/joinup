@@ -18,7 +18,7 @@ ATIO publishes one file per release with all six facets, the vocabulary
 register (`vocabulary_register_v<release>.csv`, one row per term). That file is
 what is uploaded; nothing has to be converted by hand.
 
-1. Open **Content › ATIO facet vocabularies** (`/admin/content/atio-facets`,
+1. Open **Content › ATIO facet vocabularies** (`/admin/atio/facets`,
    permission "Upload and import ATIO facet vocabularies").
 2. Choose the register file and press **Check file**. The page shows the number
    of terms per facet and what differs from the release now in the portal: new
@@ -85,13 +85,13 @@ former labels, other broader terms as links, the AGROVOC concept and the
 release. The place in the facet and the other broader terms are pseudo-fields
 of `TermDisplayHooks`; all of it can be rearranged in Manage display.
 
-`/atiokb/taxonomy/term/<notation>` leads to the page of the term with that
+`/collection/atio/taxonomy/term/<notation>` leads to the page of the term with that
 notation. With `atio_family_browser` enabled, the page of a term that is not
 retired links to the registry browser filtered by the term.
 
 ## Assumptions to revisit
 
-- `/atiokb/taxonomy` shows a plain overview (release, terms per facet,
+- `/collection/atio/taxonomy` shows a plain overview (release, terms per facet,
   top-level terms). The path and the page are placeholders for the taxonomy
   dashboard.
 - The upload lives under Content. It could move into the ATIO collection's

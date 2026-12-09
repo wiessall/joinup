@@ -69,7 +69,7 @@ class ReleaseActivateForm extends ConfirmFormBase {
    * {@inheritdoc}
    */
   public function getDescription() {
-    return $this->t('The browser at /atiokb/families will show this release at once. The release shown now stays in the list and can be published again.');
+    return $this->t('The browser at /collection/atio/families will show this release at once. The release shown now stays in the list and can be published again.');
   }
 
   /**

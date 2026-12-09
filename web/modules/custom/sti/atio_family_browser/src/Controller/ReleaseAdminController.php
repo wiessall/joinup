@@ -87,7 +87,7 @@ class ReleaseAdminController extends ControllerBase {
     $active = $this->releases->active();
     return [
       'intro' => [
-        '#markup' => '<p>' . $this->t('The family browser at <a href=":url">/atiokb/families</a> shows one release of the registry at a time. Upload the CSV files of a new release below, check the summary, then publish it. Earlier releases stay here, so a published release can be taken back by publishing the previous one again.', [':url' => Url::fromRoute('atio_family_browser.browser')->toString()]) . '</p>',
+        '#markup' => '<p>' . $this->t('The family browser at <a href=":url">/collection/atio/families</a> shows one release of the registry at a time. Upload the CSV files of a new release below, check the summary, then publish it. Earlier releases stay here, so a published release can be taken back by publishing the previous one again.', [':url' => Url::fromRoute('atio_family_browser.browser')->toString()]) . '</p>',
       ],
       'table' => [
         '#type' => 'table',
