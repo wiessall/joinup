@@ -22,39 +22,44 @@ const terms = () => ({
     a: { A0: { n: "Agriculture", b: [] }, A01: { n: "Crops", b: ["A0"] } },
   },
 });
-const families = {
-  columns: [
-    "notation",
-    "name",
-    "n_facets",
-    "form_type",
-    "form_type_name",
-    "use_case",
-    "method",
-    "innovations_in_kb",
-    "combined_facet",
-    "combined_value_1",
-    "combined_value_2",
-  ],
-  rows: [
-    ["F1-U1", "Production innovations", "2", "F1", "Innovation", "U1", "", "3"],
-    ["F1-U1.1-M1.4.10", "Crop drones", "3", "F1", "", "U1.1", "M1.4.10", "1"],
-    ["F1-M1", "Technological innovations", "2", "F1", "", "", "M1", "1"],
-    [
-      "F1-M1.4&M1.4.10",
-      "Both",
-      "2",
-      "F1",
-      "",
-      "",
-      "",
-      "1",
-      "method",
-      "M1.4",
-      "M1.4.10",
-    ],
-  ],
-};
+const families = [
+  {
+    notation: "F1-U1",
+    name: "Production innovations",
+    n_facets: "2",
+    form_type: "F1",
+    form_type_name: "Innovation",
+    use_case: "U1",
+    innovations_in_kb: "3",
+  },
+  {
+    notation: "F1-U1.1-M1.4.10",
+    name: "Crop drones",
+    n_facets: "3",
+    form_type: "F1",
+    use_case: "U1.1",
+    method: "M1.4.10",
+    innovations_in_kb: "1",
+  },
+  {
+    notation: "F1-M1",
+    name: "Technological innovations",
+    n_facets: "2",
+    form_type: "F1",
+    method: "M1",
+    innovations_in_kb: "1",
+  },
+  {
+    notation: "F1-M1.4&M1.4.10",
+    name: "Both",
+    n_facets: "2",
+    form_type: "F1",
+    innovations_in_kb: "1",
+    combined_facet: "method",
+    combined_value_1: "M1.4",
+    combined_value_2: "M1.4.10",
+  },
+];
 const records = {
   columns: [
     "record_no",

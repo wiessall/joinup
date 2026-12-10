@@ -292,8 +292,8 @@
    *
    * @param {{release: Object, taxonomies: Object}} terms
    *   Terms by facet letter and notation, and the release.
-   * @param {{columns: string[], rows: Array[]}} families
-   *   The registry, columns as in innovation_families.csv.
+   * @param {Object[]} families
+   *   The registry, one object per family keyed as innovation_families.csv.
    * @param {{columns: string[], rows: Array[]}} records
    *   Records with their facet values, as in innovation_facet_assignments.csv.
    * @return {{families: Object[], taxonomies: Object, members: Object, records: Object, meta: Object}}
@@ -310,7 +310,7 @@
       });
     });
     const members = {};
-    const list = rowsOf(families).map(function (r) {
+    const list = families.map(function (r) {
       const built = buildFamily(r);
       members[built.family.k] = (membersOf(built.expr, byTerm) || []).slice(
         0,

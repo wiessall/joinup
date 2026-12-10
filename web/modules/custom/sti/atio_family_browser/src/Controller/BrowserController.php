@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 final class BrowserController extends ControllerBase {
 
   /**
-   * Cache tag of the registry tables; invalidate it after an import.
+   * Cache tag of the records table; invalidate it after an import.
    */
   public const CACHE_TAG = 'atio_family_browser';
 
@@ -34,6 +34,18 @@ final class BrowserController extends ControllerBase {
   ];
 
   /**
+   * Column of each facet in ATIO's registry file, by vocabulary id.
+   */
+  private const COLUMNS = [
+    'atio_facet_form_type' => 'form_type',
+    'atio_facet_method' => 'method',
+    'atio_facet_approach' => 'ideological_approach',
+    'atio_facet_output_property' => 'output_property',
+    'atio_facet_use_case' => 'use_case',
+    'atio_facet_application_area' => 'application_area',
+  ];
+
+  /**
    * Weight of a synonym and of a former label in the browser's search.
    */
   private const WEIGHT_SYNONYM = 0.7;
@@ -43,7 +55,7 @@ final class BrowserController extends ControllerBase {
    * Builds the controller.
    *
    * @param \Drupal\Core\Database\Connection $database
-   *   Holds the registry tables.
+   *   Holds the table of the records.
    */
   public function __construct(private readonly Connection $database) {}
 
@@ -88,8 +100,8 @@ final class BrowserController extends ControllerBase {
    *   Which part: "terms", "families" or "records".
    *
    * @return \Drupal\Core\Cache\CacheableJsonResponse
-   *   The terms by facet and notation with the release, or a table as
-   *   columns and rows.
+   *   The terms by facet and notation with the release, the families as a
+   *   list, or the records as columns and rows.
    */
   public function data(string $part): CacheableJsonResponse {
     $tags = [self::CACHE_TAG];
@@ -100,15 +112,61 @@ final class BrowserController extends ControllerBase {
         $tags[] = 'taxonomy_term_list:' . $vid;
       }
     }
+    elseif ($part === 'families') {
+      $data = $this->families();
+      $tags[] = 'taxonomy_term_list:atio_family';
+    }
     else {
-      $data = $this->table($part === 'families' ? 'atio_family' : 'atio_family_record');
+      $data = $this->table('atio_family_record');
     }
     $response = new CacheableJsonResponse($data);
     return $response->addCacheableDependency((new CacheableMetadata())->setCacheTags($tags));
   }
 
   /**
-   * All rows of a registry table.
+   * The families of the vocabulary "atio_family".
+   *
+   * @return array[]
+   *   One entry per family, sorted by notation, keyed by the column names of
+   *   ATIO's registry file: notation, name, definition, broader_notation
+   *   (notations joined by "|"), the notation of the term of each facet, and
+   *   the columns kept in "atio_registry_data". The facet of a combined
+   *   family has no column of its own; its two terms are in combined_value_1
+   *   and combined_value_2.
+   */
+  private function families(): array {
+    $storage = $this->entityTypeManager()->getStorage('taxonomy_term');
+    $ids = $storage->getQuery()->accessCheck(TRUE)->condition('vid', 'atio_family')->execute();
+    $families = [];
+    $parents = [];
+    // In parts, so that 12,000 terms are not held in memory at once.
+    foreach (array_chunk($ids, 500) as $chunk) {
+      foreach ($storage->loadMultiple($chunk) as $tid => $term) {
+        $family = json_decode((string) $term->get('atio_registry_data')->value, TRUE) ?: [];
+        $family['notation'] = (string) $term->get('atio_notation')->value;
+        $family['name'] = $term->label();
+        $family['definition'] = (string) $term->get('atio_definition')->value;
+        foreach (self::COLUMNS as $field => $column) {
+          $facet_term = $term->get($field)->entity;
+          if ($facet_term && ($family['combined_facet'] ?? '') !== $column) {
+            $family[$column] = (string) $facet_term->get('atio_notation')->value;
+          }
+        }
+        $parents[$tid] = array_column($term->get('parent')->getValue(), 'target_id');
+        $families[$tid] = $family;
+      }
+      $storage->resetCache($chunk);
+    }
+    foreach ($parents as $tid => $broader) {
+      $notations = array_map(fn($parent): string => $families[$parent]['notation'] ?? '', $broader);
+      $families[$tid]['broader_notation'] = implode('|', array_filter($notations));
+    }
+    usort($families, fn(array $a, array $b): int => strcmp($a['notation'], $b['notation']));
+    return $families;
+  }
+
+  /**
+   * All rows of a table.
    *
    * @param string $table
    *   Table name.

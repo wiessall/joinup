@@ -1,0 +1,31 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_facet_output_property
+    - taxonomy.vocabulary.atio_family
+    - taxonomy.vocabulary.atio_facet_output_property
+  enforced:
+    module:
+      - atio_family_browser
+id: taxonomy_term.atio_family.atio_facet_output_property
+field_name: atio_facet_output_property
+entity_type: taxonomy_term
+bundle: atio_family
+label: 'Output property'
+description: 'Term of the facet "Output property" that defines this family; two terms for a combined family.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      atio_facet_output_property: atio_facet_output_property
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

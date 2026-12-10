@@ -1,0 +1,22 @@
+uuid: 7b225035-394b-4f0f-925f-6f11c554dfd9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_notation
+    - taxonomy.vocabulary.atio_family
+  enforced:
+    module:
+      - atio_family_browser
+id: taxonomy_term.atio_family.atio_notation
+field_name: atio_notation
+entity_type: taxonomy_term
+bundle: atio_family
+label: Notation
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_family_browser
+name: 'ATIO innovation families'
+vid: atio_family
+description: 'The innovation families of ATIO’s registry. Imported from ATIO’s release files; do not edit terms by hand.'
+weight: 0
+new_revision: false

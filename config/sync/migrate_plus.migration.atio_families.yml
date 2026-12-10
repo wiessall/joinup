@@ -5,15 +5,14 @@ dependencies:
   enforced:
     module:
       - atio_family_browser
-_core:
-  default_config_hash: K3iPg8V0_SSc1Koh0ODm9WTHfDwRmufaYc6k0xUaFCI
 id: atio_families
 class: null
-idMap: {  }
 field_plugin_method: null
 cck_plugin_method: null
 migration_tags:
+  - vocabulary
   - atio
+  - hierarchical
 migration_group: atio_facets
 label: 'ATIO registry: innovation families'
 source:
@@ -22,57 +21,119 @@ source:
   ids:
     - notation
 process:
-  notation: notation
-  name: name
-  definition: definition
-  broader_notation: broader_notation
-  n_facets: n_facets
-  form_type: form_type
-  form_type_name: form_type_name
-  use_case: use_case
-  use_case_name: use_case_name
-  method: method
-  method_name: method_name
-  ideological_approach: ideological_approach
-  ideological_approach_name: ideological_approach_name
-  output_property: output_property
-  output_property_name: output_property_name
-  application_area: application_area
-  application_area_name: application_area_name
-  innovations_in_kb: innovations_in_kb
-  innovations_direct: innovations_direct
-  ess_nodes: ess_nodes
-  status: status
-  size_floor: size_floor
-  specialization_factor: specialization_factor
-  redundant_with: redundant_with
-  extension_overlap: extension_overlap
-  facet_path: facet_path
-  provenance: provenance
-  ess_role: ess_role
-  ess_original_labels: ess_original_labels
-  ess_external_weight: ess_external_weight
-  kb_gap: kb_gap
-  floor_waived: floor_waived
-  hierarchy_completion: hierarchy_completion
-  kind: kind
-  admission_route: admission_route
-  nomination_reason: nomination_reason
-  combined_facet: combined_facet
-  combined_value_1: combined_value_1
-  combined_value_1_name: combined_value_1_name
-  combined_value_2: combined_value_2
-  combined_value_2_name: combined_value_2_name
-  gate_lift: gate_lift
-  r6_curator_decision: r6_curator_decision
-  r6_decision_reason: r6_decision_reason
+  vid:
+    plugin: default_value
+    default_value: atio_family
+  name:
+    -
+      plugin: default_value
+      source: name
+      default_value: 'Family not imported yet'
+    -
+      plugin: substr
+      length: 255
+  parent:
+    -
+      plugin: explode
+      source: broader_notation
+      delimiter: '|'
+      strict: false
+    -
+      plugin: migration_lookup
+      migration: atio_families
+  atio_notation: notation
+  atio_definition: definition
+  atio_release: constants/release
+  atio_facet_form_type:
+    -
+      plugin: atio_family_facet_terms
+      facet: form_type
+    -
+      plugin: migration_lookup
+      migration: atio_facet_terms
+      no_stub: true
+  atio_facet_method:
+    -
+      plugin: atio_family_facet_terms
+      facet: method
+    -
+      plugin: migration_lookup
+      migration: atio_facet_terms
+      no_stub: true
+  atio_facet_approach:
+    -
+      plugin: atio_family_facet_terms
+      facet: ideological_approach
+    -
+      plugin: migration_lookup
+      migration: atio_facet_terms
+      no_stub: true
+  atio_facet_use_case:
+    -
+      plugin: atio_family_facet_terms
+      facet: use_case
+    -
+      plugin: migration_lookup
+      migration: atio_facet_terms
+      no_stub: true
+  atio_facet_application_area:
+    -
+      plugin: atio_family_facet_terms
+      facet: application_area
+    -
+      plugin: migration_lookup
+      migration: atio_facet_terms
+      no_stub: true
+  atio_facet_output_property:
+    -
+      plugin: atio_family_facet_terms
+      facet: output_property
+    -
+      plugin: migration_lookup
+      migration: atio_facet_terms
+      no_stub: true
+  atio_registry_data:
+    plugin: atio_row_json
+    columns:
+      - n_facets
+      - form_type_name
+      - use_case_name
+      - method_name
+      - ideological_approach_name
+      - output_property_name
+      - application_area_name
+      - innovations_in_kb
+      - innovations_direct
+      - ess_nodes
+      - status
+      - size_floor
+      - specialization_factor
+      - redundant_with
+      - extension_overlap
+      - facet_path
+      - provenance
+      - ess_role
+      - ess_original_labels
+      - ess_external_weight
+      - kb_gap
+      - floor_waived
+      - hierarchy_completion
+      - kind
+      - admission_route
+      - nomination_reason
+      - combined_facet
+      - combined_value_1
+      - combined_value_1_name
+      - combined_value_2
+      - combined_value_2_name
+      - gate_lift
+      - r6_curator_decision
+      - r6_decision_reason
 destination:
-  plugin: table
-  table_name: atio_family
-  batch_size: 500
-  id_fields:
-    notation:
-      type: string
+  plugin: 'entity:taxonomy_term'
+  default_bundle: atio_family
+idMap: {  }
 migration_dependencies:
-  required: {  }
+  required:
+    - atio_facet_terms
   optional: {  }
