@@ -1,0 +1,42 @@
+uuid: 866cd942-609a-47da-bb51-2cbc38e0d4dd
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_family_browser
+_core:
+  default_config_hash: pySSCDt49TR_Agy6G9JLhzUKWDzexJDJ0Tce08Q0Ay8
+id: atio_family_records
+class: null
+idMap: {  }
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - atio
+migration_group: atio_facets
+label: 'ATIO registry: records and their facet values'
+source:
+  plugin: csv
+  path: modules/custom/sti/atio_family_browser/data/innovation_facet_assignments.csv
+  ids:
+    - record_no
+process:
+  record_no: record_no
+  title: title
+  form_type: form_type
+  defining_methods: defining_methods
+  defining_ideological_approaches: defining_ideological_approaches
+  defining_output_properties: defining_output_properties
+  defining_use_cases: defining_use_cases
+  application_areas: application_areas
+destination:
+  plugin: table
+  table_name: atio_family_record
+  batch_size: 500
+  id_fields:
+    record_no:
+      type: integer
+migration_dependencies:
+  required: {  }
+  optional: {  }

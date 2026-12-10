@@ -1,0 +1,17 @@
+atio_family_browser.browser:
+  path: '/collection/atio/families'
+  defaults:
+    _controller: '\Drupal\atio_family_browser\Controller\BrowserController::page'
+    _title: 'Innovation families'
+  requirements:
+    _permission: 'access content'
+
+# What the browser reads: terms, families or records, as JSON.
+atio_family_browser.data:
+  path: '/collection/atio/families/api/{part}'
+  methods: [GET]
+  defaults:
+    _controller: '\Drupal\atio_family_browser\Controller\BrowserController::data'
+  requirements:
+    _permission: 'access content'
+    part: 'terms|families|records'

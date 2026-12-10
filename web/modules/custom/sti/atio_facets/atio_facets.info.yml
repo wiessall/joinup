@@ -1,0 +1,10 @@
+name: 'ATIO facet vocabularies'
+type: module
+description: "The six facet vocabularies of ATIO's register, imported from the vocabulary register of a release."
+package: 'STI communities'
+core_version_requirement: ^11
+dependencies:
+  - drupal:taxonomy
+  - drupal:migrate
+  - migrate_plus:migrate_plus
+  - migrate_source_csv:migrate_source_csv

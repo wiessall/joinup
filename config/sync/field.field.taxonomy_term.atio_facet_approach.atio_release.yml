@@ -1,0 +1,24 @@
+uuid: 1caf2887-6e7d-42dc-9d6b-d178cf89502c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_release
+    - taxonomy.vocabulary.atio_facet_approach
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: 9eMV8J5Ny9RyAkdlWAaihiJni39sW5zkf6g44oC3pYk
+id: taxonomy_term.atio_facet_approach.atio_release
+field_name: atio_release
+entity_type: taxonomy_term
+bundle: atio_facet_approach
+label: Release
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

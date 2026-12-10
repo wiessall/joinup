@@ -1,0 +1,16 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+id: atio_facets
+label: 'ATIO facet vocabularies'
+description: 'Imports of a release of ATIO’s registry. The release number and date are set here.'
+source_type: CSV
+module: null
+shared_configuration:
+  source:
+    constants:
+      release: '1.0'
+      release_date: '2026-11-15'

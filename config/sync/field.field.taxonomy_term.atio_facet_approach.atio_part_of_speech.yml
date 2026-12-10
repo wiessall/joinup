@@ -1,0 +1,24 @@
+uuid: e301b42e-c95d-4d6b-b28d-fcd53e3f42bd
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_part_of_speech
+    - taxonomy.vocabulary.atio_facet_approach
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: BDNyoG1-xnMvxsO5sKvzOpAZ-Ek1wMCHEzpOrkD2o5Q
+id: taxonomy_term.atio_facet_approach.atio_part_of_speech
+field_name: atio_part_of_speech
+entity_type: taxonomy_term
+bundle: atio_facet_approach
+label: 'Part of speech'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

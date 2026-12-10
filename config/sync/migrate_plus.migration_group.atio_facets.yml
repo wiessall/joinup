@@ -1,0 +1,19 @@
+uuid: 4b790ae2-e229-49d6-a556-24a43d539284
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: yuDzbpf_QUFx1NNacN88_-QaAXHAmznCCCTFTKS-Guo
+id: atio_facets
+label: 'ATIO facet vocabularies'
+description: 'Imports of a release of ATIO’s registry. The release number and date are set here.'
+source_type: CSV
+module: null
+shared_configuration:
+  source:
+    constants:
+      release: '1.0'
+      release_date: '2026-11-15'

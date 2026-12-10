@@ -1,0 +1,14 @@
+uuid: f9694171-2cb3-49c3-ab86-fb9643cf14f9
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: GNNYbd0sm6Qe29koIFq2UA4vQ6uAd5Bnb7P1bJqT22U
+name: 'ATIO facet: Application area'
+vid: atio_facet_application_area
+description: 'The commodity or product area the innovation applies to. Imported from ATIO’s vocabulary register; do not edit terms by hand.'
+weight: 0
+new_revision: false

@@ -1,0 +1,24 @@
+uuid: 5c23c0f6-0dee-41a3-bdf0-a9d84ef89c06
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_agrovoc_uri
+    - taxonomy.vocabulary.atio_facet_application_area
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: w-9d_DHfCVO1yfn_Q6w34Z2n86dN5FHX-6fFTgYg4mw
+id: taxonomy_term.atio_facet_application_area.atio_agrovoc_uri
+field_name: atio_agrovoc_uri
+entity_type: taxonomy_term
+bundle: atio_facet_application_area
+label: 'AGROVOC concept'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: uri

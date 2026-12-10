@@ -1,0 +1,34 @@
+<?php
+
+/**
+ * @file
+ * ATIO family browser: table of the records of ATIO's knowledge base.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_schema().
+ *
+ * One table, filled by the migration atio_family_records. The columns have
+ * the names of ATIO's CSV file and hold the cells as text.
+ */
+function atio_family_browser_schema(): array {
+  $record = [
+    'title',
+    'form_type',
+    'defining_methods',
+    'defining_ideological_approaches',
+    'defining_output_properties',
+    'defining_use_cases',
+    'application_areas',
+  ];
+  $text = fn(array $columns): array => array_fill_keys($columns, ['type' => 'text', 'size' => 'medium']);
+  return [
+    'atio_family_record' => [
+      'description' => 'Records of ATIO\'s knowledge base with their facet values.',
+      'fields' => ['record_no' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE]] + $text($record),
+      'primary key' => ['record_no'],
+    ],
+  ];
+}

@@ -1,0 +1,22 @@
+uuid: 669c47e6-9421-4bfd-bdae-b53fb2c845cf
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_registry_data
+    - taxonomy.vocabulary.atio_family
+  enforced:
+    module:
+      - atio_family_browser
+id: taxonomy_term.atio_family.atio_registry_data
+field_name: atio_registry_data
+entity_type: taxonomy_term
+bundle: atio_family
+label: 'Registry data'
+description: 'The other columns of the family in ATIO’s registry file, as JSON. Read by the family browser.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

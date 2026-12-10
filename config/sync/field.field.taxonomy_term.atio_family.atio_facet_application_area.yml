@@ -1,0 +1,32 @@
+uuid: f9f2c5d2-46b6-4b17-bedf-7b0204848fc9
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_facet_application_area
+    - taxonomy.vocabulary.atio_family
+    - taxonomy.vocabulary.atio_facet_application_area
+  enforced:
+    module:
+      - atio_family_browser
+id: taxonomy_term.atio_family.atio_facet_application_area
+field_name: atio_facet_application_area
+entity_type: taxonomy_term
+bundle: atio_family
+label: 'Application area'
+description: 'Term of the facet "Application area" that defines this family; two terms for a combined family.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      atio_facet_application_area: atio_facet_application_area
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
