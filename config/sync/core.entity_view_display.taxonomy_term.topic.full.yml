@@ -1,0 +1,73 @@
+uuid: 541ae19d-521b-488e-bcc4-2e7d23a71e90
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.topic
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          3cc63f49-1843-4cd9-b1a2-0bd9681c838d:
+            uuid: 3cc63f49-1843-4cd9-b1a2-0bd9681c838d
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:topic:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          a31fba76-16be-43f0-8d41-790e6bc7bc8d:
+            uuid: a31fba76-16be-43f0-8d41-790e6bc7bc8d
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.topic.full
+targetEntityType: taxonomy_term
+bundle: topic
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  topic: true
+  uuid: true

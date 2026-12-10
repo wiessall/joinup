@@ -1,0 +1,79 @@
+uuid: fab94640-62b8-4d6f-965f-8ddb446644b2
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.countries.iso_code
+    - field.field.taxonomy_term.countries.iso_code_2
+    - field.field.taxonomy_term.countries.m49_code
+    - taxonomy.vocabulary.countries
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          448de3c4-3669-4902-aab6-0d86801b45e1:
+            uuid: 448de3c4-3669-4902-aab6-0d86801b45e1
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:countries:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          aa1a4c82-683b-4996-a2db-1f8c0af300b1:
+            uuid: aa1a4c82-683b-4996-a2db-1f8c0af300b1
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.countries.full
+targetEntityType: taxonomy_term
+bundle: countries
+mode: full
+content: {  }
+hidden:
+  description: true
+  iso_code: true
+  iso_code_2: true
+  langcode: true
+  m49_code: true
+  search_api_excerpt: true
+  term_uri: true
+  uuid: true

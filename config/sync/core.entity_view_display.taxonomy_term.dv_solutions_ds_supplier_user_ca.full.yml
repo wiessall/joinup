@@ -1,0 +1,72 @@
+uuid: 6b886c43-4f33-4df5-930a-bf6966f7599f
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.dv_solutions_ds_supplier_user_ca
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          c3119b47-d139-4e98-b729-2e28ff20a43a:
+            uuid: c3119b47-d139-4e98-b729-2e28ff20a43a
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:dv_solutions_ds_supplier_user_ca:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          e22ce7f4-3c4c-4470-a2ca-e75930b93586:
+            uuid: e22ce7f4-3c4c-4470-a2ca-e75930b93586
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.dv_solutions_ds_supplier_user_ca.full
+targetEntityType: taxonomy_term
+bundle: dv_solutions_ds_supplier_user_ca
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true

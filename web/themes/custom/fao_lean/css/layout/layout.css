@@ -11,6 +11,76 @@
   min-width: 0;
 }
 
+/* Column sections share g-3 (1rem) horizontally.
+   .row > * { margin-top: 1rem } is the vertical gutter. Zeroing only the
+   first child left the second column of a two-column section 1rem lower. */
+.layout--onecol,
+.layout--twocol-section,
+.layout--threecol-section,
+.layout--fourcol-section,
+.joinup-layout--twocol-50-50 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.layout--onecol.row > .layout__region {
+  margin-top: 0;
+}
+
+/* Same left bar as .d-list.d-list-article:before. The d-list-content class
+   itself also forces a percentage width, which would break these columns. */
+.fao-section-left-bar {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.fao-section-left-bar::before {
+  background-color: #c9c9c9;
+  border-radius: 20px;
+  content: "";
+  height: 100%;
+  left: 0;
+  position: absolute;
+  top: 0;
+  width: 7px;
+}
+
+@media (min-width: 350px) {
+  .fao-section-left-bar {
+    padding-left: 2rem;
+  }
+
+  .fao-section-left-bar::before {
+    width: 12px;
+  }
+}
+
+.layout--onecol > .col-12 :is(h2, h4, h5),
+.layout--twocol-section > .col-12 :is(h2, h4, h5),
+.layout--threecol-section > .col-12 :is(h2, h4, h5),
+.layout--fourcol-section > .col-12 :is(h2, h4, h5),
+.joinup-layout--twocol-50-50 > .col-12 :is(h2, h4, h5) {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .layout--twocol-section.row > .layout__region,
+  .layout--threecol-section.row > .layout__region,
+  .layout--fourcol-section.row > .layout__region,
+  .joinup-layout--twocol-50-50.row > .layout__region--first,
+  .joinup-layout--twocol-50-50.row > .layout__region--second {
+    margin-top: 0;
+  }
+
+  .layout--onecol.row > .col-12,
+  .layout--twocol-section.row > .col-12,
+  .layout--threecol-section.row > .col-12,
+  .layout--fourcol-section.row > .col-12,
+  .joinup-layout--twocol-50-50.row > .col-12 {
+    margin-bottom: 1rem;
+  }
+}
+
 .layout__region :is(select, input, textarea, .form-select, .form-control) {
   max-width: 100%;
 }
@@ -94,6 +164,12 @@
   .joinup-layout--twocol-60-40 > .layout__region--second {
     flex: 0 0 auto;
     width: 41.667%;
+  }
+
+  .joinup-layout--twocol-50-50 > .layout__region--first,
+  .joinup-layout--twocol-50-50 > .layout__region--second {
+    flex: 0 0 auto;
+    width: 50%;
   }
 }
 

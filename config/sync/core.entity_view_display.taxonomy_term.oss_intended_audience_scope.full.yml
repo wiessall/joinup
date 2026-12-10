@@ -1,0 +1,72 @@
+uuid: d3229c51-ec5b-41d6-b7ee-01673ad2de0a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.oss_intended_audience_scope
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          bea7ec62-ceed-4915-a4a0-1e3db6b0d80a:
+            uuid: bea7ec62-ceed-4915-a4a0-1e3db6b0d80a
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:oss_intended_audience_scope:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          5dda8dd9-4215-4fa4-8c47-7e38bb5ed8a8:
+            uuid: 5dda8dd9-4215-4fa4-8c47-7e38bb5ed8a8
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.oss_intended_audience_scope.full
+targetEntityType: taxonomy_term
+bundle: oss_intended_audience_scope
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true

@@ -1,0 +1,72 @@
+uuid: aa6c06e1-01a1-4878-b353-8526d0c3e21a
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.dv_solutions_name_of_digital_vil
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          814bd203-b022-4a1b-8a6b-774cd2d52369:
+            uuid: 814bd203-b022-4a1b-8a6b-774cd2d52369
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:dv_solutions_name_of_digital_vil:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          646da482-f7dd-41f5-9b10-2a0aae8f70a8:
+            uuid: 646da482-f7dd-41f5-9b10-2a0aae8f70a8
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.dv_solutions_name_of_digital_vil.full
+targetEntityType: taxonomy_term
+bundle: dv_solutions_name_of_digital_vil
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true

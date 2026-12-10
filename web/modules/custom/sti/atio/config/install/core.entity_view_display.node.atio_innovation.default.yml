@@ -46,6 +46,7 @@ dependencies:
   - custom_markup_block
   - datetime
   - entity_reference_revisions
+  - fao_design_system
   - field_delimiter
   - joinup_layout
   - layout_builder
@@ -1963,7 +1964,7 @@ third_party_settings:
               entity: layout_builder.entity
               view_mode: view_mode
             formatter:
-              type: entity_reference_revisions_entity_view
+              type: fao_accordion
               label: hidden
               settings:
                 view_mode: claims

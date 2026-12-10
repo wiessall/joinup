@@ -23,6 +23,7 @@
 
 {% if content %}
   <div{{ attributes.addClass('row', 'g-3') }}>
+    {% include '@fao_lean/templates/layout/section-title.html.twig' %}
 
     {% if content.first %}
       <div {{ region_attributes.first.addClass('layout__region', 'layout__region--first', first_col, 'd-flex', 'flex-column') }}>

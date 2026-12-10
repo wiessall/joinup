@@ -1,0 +1,75 @@
+uuid: b57adfac-c434-4cca-a037-afc956108fe9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.atio_readiness_levels.level_no
+    - taxonomy.vocabulary.atio_readiness_levels
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          51375471-e7be-492b-8e3f-abee4e2f43d1:
+            uuid: 51375471-e7be-492b-8e3f-abee4e2f43d1
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:atio_readiness_levels:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          73a09152-8e74-41ba-9c32-3a7211d15fef:
+            uuid: 73a09152-8e74-41ba-9c32-3a7211d15fef
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.atio_readiness_levels.full
+targetEntityType: taxonomy_term
+bundle: atio_readiness_levels
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  level_no: true
+  search_api_excerpt: true
+  term_uri: true
+  uuid: true

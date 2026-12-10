@@ -1,0 +1,78 @@
+uuid: 80b1bb2e-3ee2-4bac-9487-d127f26747cf
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.quality_assessment.field_qa_value
+    - field.field.taxonomy_term.quality_assessment.field_tax_hierarchical_depth
+    - field.field.taxonomy_term.quality_assessment.field_tax_hierarchical_weight
+    - taxonomy.vocabulary.quality_assessment
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          fd98a730-19cf-4af3-aa57-d5953a58916c:
+            uuid: fd98a730-19cf-4af3-aa57-d5953a58916c
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:quality_assessment:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          d4662bc1-7d85-4401-b475-83e317dbc76b:
+            uuid: d4662bc1-7d85-4401-b475-83e317dbc76b
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.quality_assessment.full
+targetEntityType: taxonomy_term
+bundle: quality_assessment
+mode: full
+content: {  }
+hidden:
+  description: true
+  field_qa_value: true
+  field_tax_hierarchical_depth: true
+  field_tax_hierarchical_weight: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true

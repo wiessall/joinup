@@ -1,0 +1,72 @@
+uuid: 1fd13375-4f6a-4103-b687-85cecd453677
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.dv_solutions_number_of_users_or_
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          4759c3be-3c80-48b0-8db2-08336c619b27:
+            uuid: 4759c3be-3c80-48b0-8db2-08336c619b27
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:dv_solutions_number_of_users_or_:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          00c7b81b-5538-4eab-96be-31fbb9a5bcb0:
+            uuid: 00c7b81b-5538-4eab-96be-31fbb9a5bcb0
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.dv_solutions_number_of_users_or_.full
+targetEntityType: taxonomy_term
+bundle: dv_solutions_number_of_users_or_
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true

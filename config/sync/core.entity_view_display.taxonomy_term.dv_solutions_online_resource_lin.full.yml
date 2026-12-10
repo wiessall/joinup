@@ -1,0 +1,72 @@
+uuid: 1d889aec-a296-4f53-a3da-3055d8423213
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.dv_solutions_online_resource_lin
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          d7189b9d-0ed7-4a80-a3ea-7abc9a14c8ff:
+            uuid: d7189b9d-0ed7-4a80-a3ea-7abc9a14c8ff
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:dv_solutions_online_resource_lin:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          41325d7c-3017-449b-9a5a-73543ab752fc:
+            uuid: 41325d7c-3017-449b-9a5a-73543ab752fc
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.dv_solutions_online_resource_lin.full
+targetEntityType: taxonomy_term
+bundle: dv_solutions_online_resource_lin
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true

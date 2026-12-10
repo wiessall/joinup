@@ -1,0 +1,4 @@
+level_bar:
+  css:
+    component:
+      css/level-bar.css: {}

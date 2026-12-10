@@ -1,0 +1,77 @@
+uuid: c4b104a8-161c-4537-a810-064638549ce4
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.file_type.extension
+    - field.field.taxonomy_term.file_type.mime_type
+    - taxonomy.vocabulary.file_type
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          1623defb-e188-46e2-b3f6-d7d9a28f55d7:
+            uuid: 1623defb-e188-46e2-b3f6-d7d9a28f55d7
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:file_type:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          40f1264a-c755-4a1f-acda-55f2fdf9e8c6:
+            uuid: 40f1264a-c755-4a1f-acda-55f2fdf9e8c6
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.file_type.full
+targetEntityType: taxonomy_term
+bundle: file_type
+mode: full
+content: {  }
+hidden:
+  description: true
+  extension: true
+  langcode: true
+  mime_type: true
+  search_api_excerpt: true
+  uri: true
+  uuid: true
