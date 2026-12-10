@@ -1,0 +1,73 @@
+uuid: 34f0ea4e-5187-48f4-9bed-3d5d866ae8e6
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.sti_record_status
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          0f2418cf-25ce-4ec3-9324-8c3a16cd0817:
+            uuid: 0f2418cf-25ce-4ec3-9324-8c3a16cd0817
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:sti_record_status:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          a07197c1-2f70-472e-99ae-ed1b7c8a5489:
+            uuid: a07197c1-2f70-472e-99ae-ed1b7c8a5489
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.sti_record_status.full
+targetEntityType: taxonomy_term
+bundle: sti_record_status
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  term_uri: true
+  uuid: true

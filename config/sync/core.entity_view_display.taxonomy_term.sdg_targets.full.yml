@@ -1,0 +1,75 @@
+uuid: ef9a8c93-a282-4941-83bf-ddd582851516
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.sdg_targets.variant
+    - taxonomy.vocabulary.sdg_targets
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          28f884f9-230c-4c8d-97b8-6fab857ff0e9:
+            uuid: 28f884f9-230c-4c8d-97b8-6fab857ff0e9
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:sdg_targets:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          4249b73a-6ba3-4a16-98b8-022815beefb9:
+            uuid: 4249b73a-6ba3-4a16-98b8-022815beefb9
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.sdg_targets.full
+targetEntityType: taxonomy_term
+bundle: sdg_targets
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  term_uri: true
+  uuid: true
+  variant: true

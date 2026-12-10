@@ -40,7 +40,7 @@ class EntityReferenceTagPillsFormatter extends EntityReferenceLabelFormatter {
       // class never landed, so FAO .tags-list .badge styles did not apply.
       if (($element['#type'] ?? '') === 'link') {
         $element['#attributes']['class'][] = 'badge fw-bold';
-        $element['#attributes']['class'][] = 'bg-secondary';
+        $element['#attributes']['class'][] = 'text-bg-secondary';
         $pills[] = $element;
         continue;
       }
@@ -48,7 +48,7 @@ class EntityReferenceTagPillsFormatter extends EntityReferenceLabelFormatter {
         '#type' => 'html_tag',
         '#tag' => 'span',
         '#value' => $element['#plain_text'] ?? $element['#markup'] ?? '',
-        '#attributes' => ['class' => ['badge', 'bg-secondary', 'fw-bold']],
+        '#attributes' => ['class' => ['badge', 'text-bg-secondary', 'fw-bold']],
       ];
     }
 

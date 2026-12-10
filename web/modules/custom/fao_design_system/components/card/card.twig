@@ -43,8 +43,8 @@
       <div class="card-extra">{{ card_extra }}</div>
     {% endif %}
     {% block card_extra %}{% endblock %}
-    {% if url %}
-      <a class="card-link link-icon" href="{{ url }}">{{ link_title|default('Read more') }}<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
-    {% endif %}
+    {# {% if url %}
+      <a class="card-link link-icon" href="{{ url }}">{{ link_title }}<i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+    {% endif %} #}
   </div>
 </div>

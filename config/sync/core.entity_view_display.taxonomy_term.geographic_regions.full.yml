@@ -1,0 +1,75 @@
+uuid: 34551a12-bc07-43d6-9d8e-d4b4abc7ddc9
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.geographic_regions.variant
+    - taxonomy.vocabulary.geographic_regions
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          29c282b4-4a42-42af-8010-109bddb6b468:
+            uuid: 29c282b4-4a42-42af-8010-109bddb6b468
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:geographic_regions:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          6495003c-3012-4a18-a08f-8aec3e5f1d19:
+            uuid: 6495003c-3012-4a18-a08f-8aec3e5f1d19
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.geographic_regions.full
+targetEntityType: taxonomy_term
+bundle: geographic_regions
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  term_uri: true
+  uuid: true
+  variant: true

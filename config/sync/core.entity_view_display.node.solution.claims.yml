@@ -4,6 +4,7 @@ status: true
 dependencies:
   config:
     - core.entity_view_mode.node.claims
+    - core.entity_view_mode.paragraph.claim_row
     - field.field.node.solution.contact
     - field.field.node.solution.description
     - field.field.node.solution.domain

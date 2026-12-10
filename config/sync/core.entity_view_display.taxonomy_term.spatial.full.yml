@@ -1,0 +1,78 @@
+uuid: 6763f985-07ef-4c1f-9837-ee9620672cf3
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.base_field_override.taxonomy_term.spatial.description
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.spatial.code
+    - field.field.taxonomy_term.spatial.eu_member
+    - taxonomy.vocabulary.spatial
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          9045776c-18ef-48c7-bd6e-296a1d1e99ad:
+            uuid: 9045776c-18ef-48c7-bd6e-296a1d1e99ad
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:spatial:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          cea5dfdf-0650-437b-824b-3291495b67fa:
+            uuid: cea5dfdf-0650-437b-824b-3291495b67fa
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.spatial.full
+targetEntityType: taxonomy_term
+bundle: spatial
+mode: full
+content: {  }
+hidden:
+  code: true
+  description: true
+  eu_member: true
+  langcode: true
+  search_api_excerpt: true
+  uri: true
+  uuid: true

@@ -6,6 +6,7 @@
 #}
 {% if content %}
   <div{{ attributes.addClass('layout', 'layout--onecol', 'row', 'g-3') }}>
+    {% include '@fao_lean/templates/layout/section-title.html.twig' %}
     <div {{ region_attributes.content.addClass('layout__region', 'layout__region--content', 'col-12') }}>
       {{ content.content }}
     </div>

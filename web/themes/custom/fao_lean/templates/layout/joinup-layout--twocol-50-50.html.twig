@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Two-column 50/50 layout with the FAO design-system gutter.
+ */
+#}
+{% if content %}
+  <div{{ attributes.addClass('joinup-layout', 'joinup-layout--twocol-50-50', 'row', 'g-3') }}>
+    {% include '@fao_lean/templates/layout/section-title.html.twig' %}
+    {% if content.top %}
+      <div {{ region_attributes.top.addClass('layout__region', 'layout__region--top', 'col-12') }}>
+        {{ content.top }}
+      </div>
+    {% endif %}
+
+    {% if content.first %}
+      <div {{ region_attributes.first.addClass('layout__region', 'layout__region--first', 'col-md-6', 'd-flex', 'flex-column') }}>
+        {{ content.first }}
+      </div>
+    {% endif %}
+
+    {% if content.second %}
+      <div {{ region_attributes.second.addClass('layout__region', 'layout__region--second', 'col-md-6', 'd-flex', 'flex-column') }}>
+        {{ content.second }}
+      </div>
+    {% endif %}
+
+    {% if content.bottom %}
+      <div {{ region_attributes.bottom.addClass('layout__region', 'layout__region--bottom', 'col-12') }}>
+        {{ content.bottom }}
+      </div>
+    {% endif %}
+  </div>
+{% endif %}

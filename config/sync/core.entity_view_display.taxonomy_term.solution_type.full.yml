@@ -1,0 +1,77 @@
+uuid: 44896012-cb8a-4ae0-92d5-aee4bae54a0e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.solution_type.extra_properties
+    - field.field.taxonomy_term.solution_type.field_taxonomy_related_term
+    - taxonomy.vocabulary.solution_type
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          7b5f48bb-d65c-4fa4-847b-2e369b18c4df:
+            uuid: 7b5f48bb-d65c-4fa4-847b-2e369b18c4df
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:solution_type:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          2a4dba4f-d5db-4c79-8ea8-07027da22f4b:
+            uuid: 2a4dba4f-d5db-4c79-8ea8-07027da22f4b
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.solution_type.full
+targetEntityType: taxonomy_term
+bundle: solution_type
+mode: full
+content: {  }
+hidden:
+  description: true
+  extra_properties: true
+  field_taxonomy_related_term: true
+  langcode: true
+  search_api_excerpt: true
+  uri: true
+  uuid: true

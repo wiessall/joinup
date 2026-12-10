@@ -1,0 +1,77 @@
+uuid: 1bf40069-1eaf-4212-8724-0f5dcd80b60b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.egovera.extra_properties
+    - field.field.taxonomy_term.egovera.field_taxonomy_related_term
+    - taxonomy.vocabulary.egovera
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          6fae974a-63af-4a31-afd1-5e6fb5d3b7f7:
+            uuid: 6fae974a-63af-4a31-afd1-5e6fb5d3b7f7
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:egovera:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          61c11e10-b489-4e6b-bbca-df0d82fbf7e1:
+            uuid: 61c11e10-b489-4e6b-bbca-df0d82fbf7e1
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.egovera.full
+targetEntityType: taxonomy_term
+bundle: egovera
+mode: full
+content: {  }
+hidden:
+  description: true
+  extra_properties: true
+  field_taxonomy_related_term: true
+  langcode: true
+  search_api_excerpt: true
+  uri: true
+  uuid: true

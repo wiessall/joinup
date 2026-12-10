@@ -1,0 +1,73 @@
+uuid: 2de931b0-f6f1-4c9b-9323-4f046349680e
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.claim_properties
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          c85e8721-8216-4321-bd30-88b5dd14bee1:
+            uuid: c85e8721-8216-4321-bd30-88b5dd14bee1
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:claim_properties:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          6c1c0c15-6bfd-43f0-85e6-eb28b9e5a8cf:
+            uuid: 6c1c0c15-6bfd-43f0-85e6-eb28b9e5a8cf
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.claim_properties.full
+targetEntityType: taxonomy_term
+bundle: claim_properties
+mode: full
+content: {  }
+hidden:
+  claim_property_uri: true
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true
