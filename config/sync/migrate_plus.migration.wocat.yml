@@ -119,8 +119,11 @@ process:
     -
       plugin: entity_fuzzy_lookup
       entity_type: taxonomy_term
+      llm_model: gemini-2.5-flash
+      llm_url: 'https://generativelanguage.googleapis.com/v1beta/openai'
+      llm_think: false
+      llm_timeout: 30
       bundle: fao_spatial
-      llm_model: 'qwen2.5:3b'
   _time:
     plugin: callback
     callable: time
@@ -172,7 +175,8 @@ process:
       plugin: entity_fuzzy_lookup
       entity_type: node
       bundle: owner
-      llm_model: 'qwen2.5:3b'
+      llm_model: gemini-2.5-flash
+      llm_url: 'https://generativelanguage.googleapis.com/v1beta/openai'
       llm_think: false
       llm_timeout: 30
       on_miss: generate
