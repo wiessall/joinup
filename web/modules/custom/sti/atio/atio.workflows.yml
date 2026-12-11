@@ -1,0 +1,65 @@
+# ATIO innovation workflow: the solution workflow's states and transitions
+# (joinup_solution.workflows.yml), copied rather than shared so that changes to
+# the solution workflow do not silently change innovations.
+#
+# Nothing syncs the node's published flag from these states for atio_innovation
+# yet (Joinup's WorkflowHelper only acts on its own bundle classes): the
+# migration sets status explicitly.
+atio_workflow:
+  id: atio_workflow
+  label: 'ATIO innovation'
+  group: atio_innovation
+  states:
+    draft:
+      label: Draft
+    proposed:
+      label: Proposed
+    published:
+      label: Published
+      published: true
+    draft_after_published:
+      label: 'Draft (published version live)'
+    needs_update:
+      label: 'Needs update'
+    blacklisted:
+      label: Blacklisted
+    archived:
+      label: Archived
+      published: true
+  transitions:
+    draft:
+      label: 'Save as draft'
+      from: [draft, proposed, needs_update, blacklisted]
+      to: draft
+    draft_after_published:
+      label: 'Save as draft'
+      from: [draft_after_published, published]
+      to: draft_after_published
+    propose:
+      label: Propose
+      from: [draft, proposed, published, needs_update, blacklisted]
+      to: proposed
+    validate:
+      label: Publish
+      from: [draft, proposed, needs_update, blacklisted]
+      to: published
+    update_validated:
+      label: Publish
+      from: [draft_after_published, published]
+      to: published
+    needs_update:
+      label: 'Request changes'
+      from: [proposed, published]
+      to: needs_update
+    blacklist:
+      label: Blacklist
+      from: [published]
+      to: blacklisted
+    archive:
+      label: Archive
+      from: [published]
+      to: archived
+    unarchive:
+      label: Unarchive
+      from: [archived]
+      to: published

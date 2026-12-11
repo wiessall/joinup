@@ -3,3 +3,12 @@ services:
     class: Drupal\atio\AtioDisplaySwitch
     autowire: true
   Drupal\atio\AtioDisplaySwitch: '@atio.display_switch'
+
+  atio.claim_facet_join_subscriber:
+    class: Drupal\atio\EventSubscriber\ClaimFacetJoinSubscriber
+    arguments: ['@logger.channel.atio']
+    tags:
+      - { name: event_subscriber }
+  logger.channel.atio:
+    parent: logger.channel_base
+    arguments: ['atio']
