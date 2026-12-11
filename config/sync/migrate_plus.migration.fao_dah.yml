@@ -141,8 +141,6 @@ process:
       method: process
       source: language
     -
-      plugin: machine_name
-    -
       plugin: entity_lookup
       entity_type: taxonomy_term
       bundle_key: vid

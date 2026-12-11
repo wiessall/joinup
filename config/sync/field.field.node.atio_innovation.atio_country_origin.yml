@@ -5,13 +5,15 @@ dependencies:
   config:
     - field.storage.node.atio_country_origin
     - node.type.atio_innovation
-    - taxonomy.vocabulary.countries
+    - taxonomy.vocabulary.fao_spatial
   module:
-    - rdf_sync
     - tmgmt_content
   enforced:
     module:
       - atio
+third_party_settings:
+  tmgmt_content:
+    excluded: false
 id: node.atio_innovation.atio_country_origin
 field_name: atio_country_origin
 entity_type: node
@@ -26,10 +28,10 @@ settings:
   handler: 'default:taxonomy_term'
   handler_settings:
     target_bundles:
-      countries: countries
+      fao_spatial: fao_spatial
     sort:
       field: name
       direction: ASC
     auto_create: false
-    auto_create_bundle: ''
+    auto_create_bundle: countries
 field_type: entity_reference

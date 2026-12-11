@@ -1,0 +1,28 @@
+uuid: c7004f9b-befd-400e-a0a3-59f28b006ec2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_state
+    - node.type.atio_innovation
+  module:
+    - state_machine
+  enforced:
+    module:
+      - atio
+id: node.atio_innovation.field_state
+field_name: field_state
+entity_type: node
+bundle: atio_innovation
+label: State
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  workflow: atio_workflow
+  workflow_callback: ''
+  always_allow_default: false
+  current_state_first: true
+field_type: state

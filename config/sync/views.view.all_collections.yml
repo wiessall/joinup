@@ -6,6 +6,7 @@ dependencies:
     - search_api.index.published
     - system.menu.main
   module:
+    - joinup_tiles
     - search_api
     - user
 id: all_collections
@@ -472,37 +473,27 @@ display:
         groups:
           1: AND
       style:
-        type: grid_responsive
+        type: tiles
         options:
+          row_class: ''
+          default_row_class: true
           uses_fields: false
-          columns: 4
-          cell_min_width: 100
-          grid_gutter: 10
-          alignment: horizontal
       row:
         type: search_api
         options:
           view_modes:
             'entity:node':
-              ':default': default
-              assessment_report: ':default'
-              atio_innovation: ':default'
-              collection: card
+              collection: view_mode_tile
               custom_page: default
               discussion: default
+              distribution: default
               document: default
               event: default
+              licence: default
               news: default
-              owner: ':default'
               release: default
               solution: view_mode_tile
-            'entity:taxonomy_term':
-              ':default': default
-              oss_category: ':default'
-              topic: ':default'
-            'entity:user':
-              ':default': default
-              user: ':default'
+              video: default
       query:
         type: search_api_query
         options:
