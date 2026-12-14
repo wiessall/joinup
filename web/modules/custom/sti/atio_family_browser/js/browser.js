@@ -83,7 +83,7 @@
     )
       .then(function (parts) {
         const [terms, families, records] = parts;
-        if (!families.rows.length)
+        if (!families.length)
           throw new Error("no release has been imported yet");
         const data = root.AtioRegistryData.assemble(terms, families, records);
         message(shadow, "");
