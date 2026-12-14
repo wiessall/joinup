@@ -554,6 +554,38 @@
       return best || SCORE_SCATTERED;
     }
 
+    /**
+     * Whether the status filter lets a family through.
+     *
+     * @param {Object} f
+     *   A family.
+     * @param {Object} s
+     *   Filter state; st maps a band to on/off, with "empty" for families
+     *   without a record, whatever their band.
+     * @return {boolean}
+     *   True when the family's band is not switched off.
+     */
+    function inBand(f, s) {
+      return s.st[f.c > 0 ? f.s : NO_CONTENT] !== false;
+    }
+
+    /**
+     * Whether the filters of the bar let a family through.
+     *
+     * @param {Object} f
+     *   A family.
+     * @param {Object} s
+     *   Filter state: maxf (most facets), depth (deepest level of a value),
+     *   fac (facet letter to on/off) and st (bands).
+     * @return {boolean}
+     *   True when the family passes all four.
+     */
+    function allows(f, s) {
+      if (f.nf > s.maxf || info.get(f).depth > s.depth) return false;
+      if (Object.keys(f.fx).some((d) => s.fac[d] === false)) return false;
+      return inBand(f, s);
+    }
+
     const SORTS = {
       n: (x, y) => y.c - x.c || x.n.localeCompare(y.n),
       nf: (x, y) => x.nf - y.nf || y.c - x.c,
@@ -575,10 +607,7 @@
     function registry(s) {
       const pq = s.q ? search(s.q).pq : null;
       const out = families.filter(function (f) {
-        const i = info.get(f);
-        if (f.nf > s.maxf || i.depth > s.depth) return false;
-        if (Object.keys(f.fx).some((d) => s.fac[d] === false)) return false;
-        if (s.st[f.c > 0 ? f.s : NO_CONTENT] === false) return false;
+        if (!allows(f, s)) return false;
         if (!s.picks.every((p) => carries(f, p.d, p.k))) return false;
         return !pq || (matches(f, pq) && inLineages(f, s.lin));
       });
@@ -631,16 +660,18 @@
      * @param {Object} on
      *   Facet letter to on/off: relations along a facet that is off are left
      *   out.
-     * @param {number} detail
-     *   Most facets a neighbour may combine; the focus's own number of
-     *   facets is always allowed.
+     * @param {Object} s
+     *   Filter state. Of it apply: maxf, the most facets a neighbour may
+     *   combine (the focus's own number is always allowed), and st, the
+     *   attestation bands.
      * @return {{parents: Object[], children: Object[], siblings: Object[]}}
      *   Each entry is {f, e} with the family and its edge; at most 6 broader,
      *   10 narrower and 4 sibling families, largest first.
      */
-    function neighbourhood(focus, on, detail) {
-      const ceiling = Math.max(detail, focus.nf);
-      const fits = (x) => x.f.nf <= ceiling && on[x.e.d] !== false;
+    function neighbourhood(focus, on, s) {
+      const ceiling = Math.max(s.maxf, focus.nf);
+      const fits = (x) =>
+        x.f.nf <= ceiling && on[x.e.d] !== false && inBand(x.f, s);
       const broader = (focus.b || []).map((k) => byKey.get(k)).filter(Boolean);
       const parents = broader
         .map((p) => ({ f: p, e: edge(p, focus) }))
@@ -656,10 +687,10 @@
       const seen = new Set([focus.k]);
       const siblings = [];
       broader.forEach(function (p) {
-        (narrower.get(p.k) || []).forEach(function (s) {
-          if (seen.has(s.k) || s.nf !== focus.nf) return;
-          seen.add(s.k);
-          siblings.push({ f: s, e: edge(from, s) });
+        (narrower.get(p.k) || []).forEach(function (other) {
+          if (seen.has(other.k) || other.nf !== focus.nf) return;
+          seen.add(other.k);
+          siblings.push({ f: other, e: edge(from, other) });
         });
       });
       return {
@@ -698,17 +729,17 @@
      *   Facet letter.
      * @param {string} head
      *   Notation of the term.
-     * @param {number} detail
-     *   Most facets a family may combine.
+     * @param {Object} s
+     *   Filter state; its filters of the bar apply (see allows()).
      * @param {Object} pq
      *   The parsed query.
      * @return {Object[]}
-     *   Families at or below the term that match the query, in registry
-     *   order.
+     *   Families at or below the term that pass the filters and match the
+     *   query, in registry order.
      */
-    function topicFamilies(d, head, detail, pq) {
+    function topicFamilies(d, head, s, pq) {
       return families.filter(
-        (f) => f.nf <= detail && carries(f, d, head) && matches(f, pq),
+        (f) => allows(f, s) && carries(f, d, head) && matches(f, pq),
       );
     }
 

@@ -38,9 +38,6 @@
           <h3>Group the families by</h3>
           <p class="hint">Adds a second level inside the tree, so you can see the same families cut another way.</p>
           <div class="stack" id="explore-groups"></div>
-          <h3>How detailed?</h3>
-          <p class="hint">A family can describe an innovation in as few as one aspect or as many as five. Drag left for the broad shape of the landscape, right for the specific cases.</p>
-          ${ctx.detailDial("How many aspects a family may combine")}
         </aside>
         <section class="panel stage">
           <p class="stage__title"><span id="explore-title"></span><span id="explore-count" class="muted"></span></p>
@@ -65,7 +62,7 @@
       const seen = new Set();
       heads.forEach(function (h) {
         model
-          .topicFamilies(d, h.k, state.detail, pq)
+          .topicFamilies(d, h.k, state.filter, pq)
           .forEach((f) => seen.add(f));
       });
       return Array.from(seen);
@@ -141,7 +138,7 @@
       const children = below.filter(
         (t) => !below.some((o) => o !== t && model.under(d, t.k, o.k)),
       );
-      const families = model.topicFamilies(d, term.k, state.detail, pq);
+      const families = model.topicFamilies(d, term.k, state.filter, pq);
       const id = `${d}|${term.k}`;
       const open = x.open[id] !== undefined ? x.open[id] : depth < OPEN_DEPTH;
       let mark = "·";
@@ -267,11 +264,8 @@
             const pool = found.terms.filter((t) => t.d === d && t.fam > 0);
             body = shown[d].map((h) => node(h, pool, 0, found.pq)).join("");
           } else {
-            body = `<p class="muted">Nothing at this level of detail. ${
-              state.detail < model.maxFacets
-                ? "Move <em>How detailed?</em> to the right to include families that combine more aspects."
-                : "The word appears in this part of the description, but no published family uses it that way."
-            }</p>`;
+            body =
+              '<p class="muted">No family with the filters above. Raise <em>Facets combined</em> or switch a status back on; if nothing appears, no published family uses the word in this part of the description.</p>';
           }
           return `<section class="topic__facet">
               <h3><span class="swatch" style="background:${FACET[d].color}"></span>${esc(

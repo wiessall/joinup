@@ -126,8 +126,12 @@ Rules worth knowing:
   them; `-word` excludes; a quoted phrase is one word.
 - A word that names terms in several places ("lineages") is narrowed to one
   meaning by default, the largest in the Use case facet.
-- On the Map the registry filters do not apply; only the search and the
-  chosen lineages do.
+- The filters of the bar apply where they make sense. Registry: all.
+  Explore: all but Sort. Map: "Facets combined" and "Status" only, because
+  removing neighbours by depth or facet would show a hierarchy with holes; the
+  family in the centre is always drawn. A filter that does not apply to the
+  view is greyed out. The facet values picked in the left column of the
+  Registry apply to the Registry only.
 
 Facet letters in the data: `f` Form, `m` Method, `p` Ideological approach,
 `r` Output property, `u` Use case, `a` Application area.

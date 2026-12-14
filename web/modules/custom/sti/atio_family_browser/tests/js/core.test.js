@@ -199,12 +199,12 @@ assert.deepStrictEqual(model.edge(get("F1"), get("F1-U1")), {
   label: "Food",
 });
 assert.strictEqual(model.edge(get("F1-U1"), get("F1-U1.1")).kind, "term");
-const near = model.neighbourhood(get("F1-U1"), {}, 2);
+const near = model.neighbourhood(get("F1-U1"), {}, state({}));
 assert.deepStrictEqual(
   [near.parents.length, near.children.length, near.siblings.length],
   [1, 1, 2],
 );
-const noUse = model.neighbourhood(get("F1-U1"), { u: false }, 2);
+const noUse = model.neighbourhood(get("F1-U1"), { u: false }, state({}));
 assert.deepStrictEqual(
   [noUse.parents.length, noUse.children.length, noUse.siblings.length],
   [0, 0, 1],
@@ -213,7 +213,27 @@ assert.strictEqual(model.mostConnected().k, "F1-U1");
 
 // Explore: families of a term at a level of detail.
 const pq = core.parseQuery("rice");
-assert.strictEqual(model.topicFamilies("u", "U1.1", 2, pq).length, 1);
-assert.strictEqual(model.topicFamilies("u", "U1.1", 1, pq).length, 0);
+assert.strictEqual(model.topicFamilies("u", "U1.1", state({}), pq).length, 1);
+assert.strictEqual(
+  model.topicFamilies("u", "U1.1", state({ maxf: 1 }), pq).length,
+  0,
+);
+assert.strictEqual(
+  model.topicFamilies(
+    "u",
+    "U1.1",
+    state({ st: { "thinly attested": false } }),
+    pq,
+  ).length,
+  0,
+);
+
+// Map: a band that is switched off leaves the neighbourhood.
+const noThin = model.neighbourhood(
+  get("F1-U1"),
+  {},
+  state({ st: { "thinly attested": false } }),
+);
+assert.strictEqual(noThin.children.length, 0);
 
 console.log("ok");

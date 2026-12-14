@@ -289,7 +289,7 @@ code {
   gap: 6px 18px;
 }
 
-.filters[inert] {
+.control[inert] {
   opacity: 0.42;
 }
 
@@ -307,8 +307,7 @@ code {
   font-size: 11px;
 }
 
-.control input[type="range"],
-.dial {
+.control input[type="range"] {
   accent-color: var(--orange);
 }
 
@@ -791,10 +790,6 @@ code {
   justify-content: space-between;
   gap: 4px 12px;
   margin-bottom: 8px;
-}
-
-.dial {
-  width: 100%;
 }
 
 .topic__facet {

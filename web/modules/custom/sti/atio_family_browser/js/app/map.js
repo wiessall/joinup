@@ -151,9 +151,6 @@
 
     const markup = `<div class="view view--map" id="view-map" hidden>
         <aside class="panel side">
-          <h3>How detailed?</h3>
-          <p class="hint">Hides neighbours that combine more aspects than this, to thin a crowded map. The centred family and neighbours at its own level are always shown. Shared with the Explore tab.</p>
-          ${ctx.detailDial("How many aspects a neighbouring family may combine")}
           <h3>Exploration trail</h3>
           <ol class="trail" id="trail"></ol>
           <h3>Facets</h3>
@@ -311,7 +308,7 @@
         $("map-count").textContent = "";
         return;
       }
-      const near = model.neighbourhood(focus, m.on, state.detail);
+      const near = model.neighbourhood(focus, m.on, state.filter);
       const crowded = near.children.length > CROWDED;
       const px = spread(near.parents.length, 840);
       const cx = spread(near.children.length, 940);
@@ -378,8 +375,8 @@
     /**
      * Centre the map on the best answer to the query and say what was found.
      *
-     * The filters of the registry list do not apply here, only the query and
-     * the selected lineages.
+     * Of the filters, the number of facets and the status apply, with the
+     * query and the selected lineages.
      */
     function search() {
       const { q } = state.filter;
@@ -392,10 +389,10 @@
       const hits = model
         .registry({
           q,
-          maxf: model.maxFacets,
+          maxf: state.filter.maxf,
           depth: model.maxDepth,
           fac: {},
-          st: {},
+          st: state.filter.st,
           picks: [],
           lin: state.filter.lin,
           sort: "n",

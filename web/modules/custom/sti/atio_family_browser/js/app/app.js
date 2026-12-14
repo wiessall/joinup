@@ -28,7 +28,6 @@
     "November",
     "December",
   ];
-  const COUNT_WORDS = ["", "one", "two", "three", "four", "five", "six"];
 
   /**
    * A date as "13 December 2026".
@@ -70,7 +69,6 @@
       view: "list",
       sel: null,
       trail: [],
-      detail: Math.min(3, model.maxFacets),
       railOpen: {},
       filter: {
         q: "",
@@ -108,19 +106,6 @@
     const { $ } = ctx;
     const s = state.filter;
     let applyingUrl = false;
-
-    /**
-     * The dial that sets how many facets a family may combine in the Map and
-     * in Explore.
-     *
-     * @param {string} label
-     *   Accessible name of the dial.
-     * @return {string}
-     *   HTML of the dial and its caption.
-     */
-    ctx.detailDial = (label) =>
-      `<input type="range" class="dial" data-detail min="1" max="${model.maxFacets}" step="1" value="${state.detail}" aria-label="${esc(label)}">
-       <p class="hint" data-detail-label></p>`;
 
     const views = {
       list: parts.registry(ctx),
@@ -204,7 +189,7 @@
         </div>
         <div class="lineages" id="lineages" aria-label="Matched lineages" hidden></div>
         <div class="filters" id="filters">
-          <div class="control"><span class="control__label">Defined by</span>
+          <div class="control" data-applies="list explore"><span class="control__label">Defined by</span>
             <div class="toggles" id="filter-facets" title="Show only families that are defined by the chosen facets">${FACETS.map(
               (facet) =>
                 `<button type="button" class="toggle" data-facet-on="${facet.d}" aria-pressed="true"${
@@ -213,13 +198,13 @@
                     : ""
                 }>${esc(facet.label)}</button>`,
             ).join("")}</div></div>
-          <div class="control"><label class="control__label" for="filter-facet-count" title="How many facets a family may combine">Facets combined</label>
+          <div class="control" data-applies="list explore map"><label class="control__label" for="filter-facet-count" title="How many facets a family may combine">Facets combined</label>
             <input type="range" id="filter-facet-count" min="1" max="${model.maxFacets}" step="1" value="${model.maxFacets}">
             <span id="filter-facet-count-label"></span></div>
-          <div class="control"><label class="control__label" for="filter-depth" title="How far down its hierarchy a facet value may go">Depth of values</label>
+          <div class="control" data-applies="list explore"><label class="control__label" for="filter-depth" title="How far down its hierarchy a facet value may go">Depth of values</label>
             <input type="range" id="filter-depth" min="1" max="${model.maxDepth}" step="1" value="${model.maxDepth}">
             <span id="filter-depth-label"></span></div>
-          <div class="control"><span class="control__label">Status</span>
+          <div class="control" data-applies="list explore map"><span class="control__label">Status</span>
             <div class="toggles" id="filter-status">${bands
               .concat(NO_CONTENT)
               .map(function (id) {
@@ -228,7 +213,7 @@
                 return `<button type="button" class="toggle" data-status="${esc(id)}" aria-pressed="true">${esc(label)}</button>`;
               })
               .join("")}</div></div>
-          <div class="control"><label class="control__label" for="filter-sort">Sort</label>
+          <div class="control" data-applies="list"><label class="control__label" for="filter-sort">Sort</label>
             <select id="filter-sort">
               <option value="n">Members, most first</option>
               <option value="nf">Fewest facets first</option>
@@ -363,7 +348,10 @@
       }
       views.list.render();
       renderLineages();
-      if (state.view === "map") views.map.search();
+      if (state.view === "map") {
+        views.map.render();
+        views.map.search();
+      }
       if (state.view === "explore") views.explore.render();
       writeUrl();
     };
@@ -406,26 +394,6 @@
     };
 
     /**
-     * Write the caption of the detail dials.
-     */
-    function labelDetail() {
-      const g = state.detail;
-      let words = `${COUNT_WORDS[g - 1] || g - 1} aspects combined`;
-      if (g === 1) words = "the kind of thing only";
-      if (g === 2) words = "one aspect besides the kind of thing";
-      const shown = model.families.filter((f) => f.nf <= g).length;
-      const text = `<strong>${words}</strong>: ${fmt(shown)} of ${fmt(n)} families${
-        g < model.maxFacets ? ". Finer ones are hidden, not removed." : "."
-      }`;
-      shadow.querySelectorAll("[data-detail]").forEach(function (dial) {
-        dial.value = g;
-      });
-      shadow.querySelectorAll("[data-detail-label]").forEach(function (label) {
-        label.innerHTML = text;
-      });
-    }
-
-    /**
      * Switch to a view.
      *
      * @param {string} view
@@ -442,11 +410,13 @@
           String(tab.dataset.view === state.view),
         );
       });
-      const listOnly = state.view !== "list";
-      $("filters").inert = listOnly;
-      $("filters").title = listOnly
-        ? "These filters apply to the registry list"
-        : "";
+      // A filter that does not apply to the view is shown but cannot be
+      // used: depth, facets and sort say nothing about a neighbourhood.
+      shadow.querySelectorAll("[data-applies]").forEach(function (control) {
+        const applies = control.dataset.applies.split(" ").includes(state.view);
+        control.inert = !applies;
+        control.title = applies ? "" : "Does not apply to this view";
+      });
       $("search-note").hidden = state.view !== "map";
       if (state.view === "map") {
         const fresh = !state.sel;
@@ -536,19 +506,9 @@
       s.sort = event.target.value;
       ctx.refresh();
     });
-    wrapper.addEventListener("input", function (event) {
-      if (!event.target.matches("[data-detail]")) return;
-      state.detail = Number(event.target.value) || model.maxFacets;
-      state.explore.more = {};
-      labelDetail();
-      if (state.view === "explore") views.explore.render();
-      if (state.view === "map") views.map.render();
-    });
-
     VIEWS.forEach((v) => views[v].bind());
     dialogs.bind();
     labelSliders();
-    labelDetail();
     // The first drawing must not overwrite the address the page was opened
     // with; it is read right after.
     applyingUrl = true;
