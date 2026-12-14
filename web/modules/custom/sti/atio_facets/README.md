@@ -5,7 +5,7 @@ vocabularies, filled from the file ATIO publishes with each release.
 
 | Facet | Vocabulary | Notations |
 |---|---|---|
-| Form-Type | `atio_facet_form_type` | F… |
+| Form (Form-Type up to release 1.0) | `atio_facet_form_type` | F… |
 | Method | `atio_facet_method` | M… |
 | Ideological approach | `atio_facet_approach` | V… |
 | Use case | `atio_facet_use_case` | U… |
@@ -26,8 +26,8 @@ as it is.
 
        drush migrate:import atio_facet_terms --update
 
-Every term is saved again, so changes reach existing terms. Release 1.0
-(15 November 2026, 672 terms) is shipped in `data/`.
+Every term is saved again, so changes reach existing terms. Release 1.1
+(13 December 2026, 676 terms, 45 of them retired) is shipped in `data/`.
 
 ## How it works
 
@@ -38,14 +38,17 @@ Every term is saved again, so changes reach existing terms. Release 1.0
   is no longer used is marked retired in the register. A retired term stays
   published with `atio_retired` set and is shown with a "Retired" badge; it
   is not deleted, so links and references to it stay valid. Listings that
-  offer terms for selection must filter on the flag.
+  offer terms for selection must filter on the flag. `atio_replaced_by` has
+  the notation of the term that replaces it, where there is exactly one, and
+  `atio_retired_note` says what to use instead.
 - A label longer than 255 characters is shortened in the term name; the full
   label is in `atio_label_full`.
 
 Fields on the terms: `atio_notation`, `atio_label_full`, `atio_definition`,
 `atio_synonyms`, `atio_former_labels`, `atio_other_broader` (notations),
 `atio_part_of_speech`, `atio_source_status`, `atio_family_plural`,
-`atio_release`, `atio_agrovoc_uri`, `atio_retired`, `atio_records_in_kb`,
+`atio_release`, `atio_agrovoc_uri`, `atio_retired`, `atio_replaced_by`,
+`atio_retired_note`, `atio_records_in_kb`,
 `atio_families_headed`.
 
 ## The term page

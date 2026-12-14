@@ -12,8 +12,8 @@ id: taxonomy_term.atio_family.atio_facet_form_type
 field_name: atio_facet_form_type
 entity_type: taxonomy_term
 bundle: atio_family
-label: 'Form-Type'
-description: 'Term of the facet "Form-Type" that defines this family; two terms for a combined family.'
+label: 'Form'
+description: 'Term of the facet "Form" that defines this family; two terms for a combined family.'
 required: false
 translatable: false
 default_value: {  }

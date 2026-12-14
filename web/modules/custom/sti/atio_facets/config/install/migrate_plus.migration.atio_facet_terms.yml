@@ -18,7 +18,7 @@ source:
   # ATIO's vocabulary register, one row per term, parents before children.
   # ddev drush migrate:import atio_facet_terms --update
   plugin: csv
-  path: modules/custom/sti/atio_facets/data/vocabulary_register_v1.0.csv
+  path: modules/custom/sti/atio_facets/data/vocabulary_register_v1.1.csv
   ids:
     - notation
 process:
@@ -26,6 +26,8 @@ process:
     plugin: static_map
     source: facet
     map:
+      # Called Form-Type up to release 1.0.
+      Form: atio_facet_form_type
       Form-Type: atio_facet_form_type
       Method: atio_facet_method
       'Ideological approach': atio_facet_approach
@@ -71,6 +73,8 @@ process:
     map:
       'yes': 1
     default_value: 0
+  atio_replaced_by: replaced_by_notation
+  atio_retired_note: retired_note
   atio_records_in_kb: records_in_kb
   atio_families_headed: families_headed
 destination:

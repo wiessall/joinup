@@ -9,7 +9,6 @@ _core:
   default_config_hash: GcWBUFxwTa5KEpYk-D1AQIojElvP3yVFuvAtX3PJJCk
 id: atio_facet_terms
 class: null
-idMap: {  }
 field_plugin_method: null
 cck_plugin_method: null
 migration_tags:
@@ -20,7 +19,7 @@ migration_group: atio_facets
 label: 'ATIO facets: terms of the six vocabularies'
 source:
   plugin: csv
-  path: modules/custom/sti/atio_facets/data/vocabulary_register_v1.0.csv
+  path: modules/custom/sti/atio_facets/data/vocabulary_register_v1.1.csv
   ids:
     - notation
 process:
@@ -28,6 +27,7 @@ process:
     plugin: static_map
     source: facet
     map:
+      Form: atio_facet_form_type
       Form-Type: atio_facet_form_type
       Method: atio_facet_method
       'Ideological approach': atio_facet_approach
@@ -73,10 +73,13 @@ process:
     map:
       'yes': 1
     default_value: 0
+  atio_replaced_by: replaced_by_notation
+  atio_retired_note: retired_note
   atio_records_in_kb: records_in_kb
   atio_families_headed: families_headed
 destination:
   plugin: 'entity:taxonomy_term'
+idMap: {  }
 migration_dependencies:
   required: {  }
   optional: {  }

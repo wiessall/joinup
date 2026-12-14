@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_replaced_by
+    - taxonomy.vocabulary.atio_facet_output_property
+  enforced:
+    module:
+      - atio_facets
+id: taxonomy_term.atio_facet_output_property.atio_replaced_by
+field_name: atio_replaced_by
+entity_type: taxonomy_term
+bundle: atio_facet_output_property
+label: 'Replaced by'
+description: 'Notation of the term that replaces this retired term, where there is exactly one.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

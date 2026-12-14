@@ -12,8 +12,8 @@ id: node.atio_innovation.atio_facet_form_type
 field_name: atio_facet_form_type
 entity_type: node
 bundle: atio_innovation
-label: 'Form-Type'
-description: 'Terms of the facet "Form-Type" of the ATIO innovation families registry that describe this innovation.'
+label: 'Form'
+description: 'Terms of the facet "Form" of the ATIO innovation families registry that describe this innovation.'
 required: false
 translatable: false
 default_value: {  }

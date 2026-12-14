@@ -1,0 +1,22 @@
+uuid: bc9b6dc5-f54a-4b4a-aefb-357459b9aea2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_replaced_by
+    - taxonomy.vocabulary.atio_facet_application_area
+  enforced:
+    module:
+      - atio_facets
+id: taxonomy_term.atio_facet_application_area.atio_replaced_by
+field_name: atio_replaced_by
+entity_type: taxonomy_term
+bundle: atio_facet_application_area
+label: 'Replaced by'
+description: 'Notation of the term that replaces this retired term, where there is exactly one.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

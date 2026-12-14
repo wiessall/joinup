@@ -7,7 +7,9 @@ dependencies:
     - field.field.taxonomy_term.atio_facet_output_property.atio_former_labels
     - field.field.taxonomy_term.atio_facet_output_property.atio_notation
     - field.field.taxonomy_term.atio_facet_output_property.atio_release
+    - field.field.taxonomy_term.atio_facet_output_property.atio_replaced_by
     - field.field.taxonomy_term.atio_facet_output_property.atio_retired
+    - field.field.taxonomy_term.atio_facet_output_property.atio_retired_note
     - field.field.taxonomy_term.atio_facet_output_property.atio_synonyms
     - taxonomy.vocabulary.atio_facet_output_property
   enforced:
@@ -33,6 +35,21 @@ content:
       format: custom
       format_custom_false: ''
       format_custom_true: Retired
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  atio_retired_note:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  atio_replaced_by:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
     third_party_settings: {  }
     weight: 1
     region: content

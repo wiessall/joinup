@@ -1931,7 +1931,7 @@
       gran: 3,
     };
     // `gran`: show only families described by at most this many facets.
-    // Form-Type is in every family, so a setting of N means Form plus N-1 other
+    // Form is in every family, so a setting of N means Form plus N-1 other
     // facets. It is applied in expFams(), the single place families are
     // selected, so every count in the view follows it. The dial opens at 3,
     // where combinations of two other facets are visible; `exp.gran` is shared
@@ -1942,7 +1942,7 @@
     var GRAN_MAX = 5;
     // One dial, two sliders: both tabs share `exp.gran`.
     function syncGran() {
-      // The label counts the facets other than Form-Type, which is in every
+      // The label counts the facets other than Form, which is in every
       // family.
       const words = [
         "",
