@@ -1,12 +1,13 @@
 /**
+ * @param root
  * @file
  * ATIO family browser: loader.
  *
  * Mounts the browser on its host element: creates a shadow root (so the
- * browser's styles and the portal theme do not affect each other), puts the
- * stylesheet and the markup of the <template> inside it, fetches the terms,
- * families and records from the portal and starts the application
- * (browser-app.js) with the data registry-data.js builds from them.
+ * browser's styles and the portal theme do not affect each other), loads the
+ * stylesheet into it, fetches the terms, families and records from the
+ * portal and starts the application (js/app/app.js) with the data
+ * registry-data.js builds from them.
  */
 
 (function (root) {
@@ -54,7 +55,7 @@
    * Mount the browser on a host element.
    *
    * @param {HTMLElement} host
-   *   Element that contains a <template> with the browser markup.
+   *   Element the browser is drawn in.
    * @param {{dataUrl: string, cssUrl: string, syncUrl: boolean}} settings
    *   dataUrl: address of the data; cssUrl: css/browser.css.
    * @return {Promise<Object|null>}
@@ -63,7 +64,6 @@
   function mount(host, settings) {
     if (!host || host.shadowRoot) return Promise.resolve(null);
     settings = settings || {};
-    const template = host.querySelector("template");
     const shadow = host.attachShadow({ mode: "open" });
     if (settings.cssUrl) {
       const link = document.createElement("link");
@@ -71,7 +71,7 @@
       link.href = settings.cssUrl;
       shadow.appendChild(link);
     }
-    if (!template || !settings.dataUrl) {
+    if (!settings.dataUrl) {
       message(shadow, "The family browser is not set up.");
       return Promise.resolve(null);
     }
@@ -87,7 +87,6 @@
           throw new Error("no release has been imported yet");
         const data = root.AtioRegistryData.assemble(terms, families, records);
         message(shadow, "");
-        shadow.appendChild(template.content.cloneNode(true));
         return root.AtioFamilyBrowserApp.start(shadow, data, {
           syncUrl: settings.syncUrl !== false,
           termUrl: settings.termUrl || "",

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\atio_family_browser\Controller;
 
+use Drupal\Core\Asset\AssetQueryStringInterface;
 use Drupal\Core\Cache\CacheableJsonResponse;
 use Drupal\Core\Cache\CacheableMetadata;
 use Drupal\Core\Controller\ControllerBase;
@@ -56,14 +57,20 @@ final class BrowserController extends ControllerBase {
    *
    * @param \Drupal\Core\Database\Connection $database
    *   Holds the table of the records.
+   * @param \Drupal\Core\Asset\AssetQueryStringInterface $assetQueryString
+   *   Changes when caches are cleared, so that browsers fetch the stylesheet
+   *   again after a deployment.
    */
-  public function __construct(private readonly Connection $database) {}
+  public function __construct(
+    private readonly Connection $database,
+    private readonly AssetQueryStringInterface $assetQueryString,
+  ) {}
 
   /**
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container): self {
-    return new self($container->get('database'));
+    return new self($container->get('database'), $container->get('asset.query_string'));
   }
 
   /**
@@ -83,7 +90,7 @@ final class BrowserController extends ControllerBase {
         'library' => ['atio_family_browser/browser'],
         'drupalSettings' => [
           'atioFamilyBrowser' => [
-            'cssUrl' => base_path() . $module_path . '/css/browser.css',
+            'cssUrl' => base_path() . $module_path . '/css/browser.css?' . $this->assetQueryString->get(),
             'dataUrl' => Url::fromRoute('atio_family_browser.browser')->toString() . '/api',
             // NOTATION is replaced in the page.
             'termUrl' => Url::fromRoute('atio_facets.term_by_notation', ['notation' => 'NOTATION'])->toString(),

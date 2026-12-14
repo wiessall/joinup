@@ -5,8 +5,10 @@ Browser of ATIO's innovation families registry and its six facet vocabularies
 area). Read-only: the registry is imported into the portal by migrations, and
 the browser shows what the portal holds.
 
-The browser is the ATIO team's prototype (release 1.0 preview, 27 November
-2026) made to run inside a portal page.
+The views and what they show follow the ATIO team's prototype of the registry
+browser (27 November 2026). The code is the portal's own, written from a
+description of the prototype's behaviour; none of the prototype's code is in
+the module.
 
 ## Pages
 
@@ -29,14 +31,14 @@ term's page in the portal, and that page links back here with the filter set.
 ATIO's note on the size of the registry (29 November 2026) names three ways to
 thin the view. All three are filters on the registry list and combine:
 
-| Control | What it does | Release 1.0 |
+| Control | What it does | Release 1.1 |
 |---|---|---|
-| Defined by | Leaves out families that use a facet that is switched off. Form cannot be switched off: it is part of every family | Form alone 65; Form, Method and Use case 4,862 |
-| Depth of values | Leaves out families with a facet value deeper than the chosen level, counted in segments of the notation (F1.7 is level 2) | Level 1: 466, level 2: 6,567, level 3: 11,130 |
-| Status | Attestation bands, as in the prototype | |
+| Defined by | Leaves out families that use a facet that is switched off. Form cannot be switched off: it is part of every family | Form alone 65; Form, Method and Use case 4,898 |
+| Depth of values | Leaves out families with a facet value deeper than the chosen level, counted in segments of the notation (F1.7 is level 2) | Level 1: 465, level 2: 6,514, level 3: 11,098 |
+| Status | Attestation bands; a band the browser does not know is listed under its own name | |
 
-"Facets combined" is the prototype's slider: how many facets a family may
-combine. The counts include the 194 combined families, which the table in
+"Facets combined" sets how many facets a family may combine. The counts
+include the 185 combined families, which the table in
 ATIO's note leaves out; without them "Defined by" gives the note's numbers.
 "Depth of values" shows families of the registry only. The note's table counts
 the groups that arise when values are cut at a level, some of which are not
@@ -94,22 +96,45 @@ not part of the portal at present.
 
 ## How it works
 
-- **Page** (`js/browser.js`, `css/browser.css`,
-  `templates/atio-family-browser.html.twig`). The page is a host element and a
-  `<template>`. The loader creates a shadow root on the host, so the browser's
-  styles and the theme's Bootstrap do not affect each other, fetches the three
-  parts of the data and starts the application. No framework, no build step.
+- **Page** (`js/browser.js`, `css/browser.css`). The page is one empty host
+  element. The loader creates a shadow root on it, so the browser's styles
+  and the theme's Bootstrap do not affect each other, fetches the three parts
+  of the data and starts the application. No framework, no build step.
   `css/host.css` lets the host use the full window width.
 - **Data** (`src/Controller/BrowserController.php`). Fixed endpoints without
   parameters, as in `sti_graph_explorer`. Terms and families are read from
   the vocabularies; the records are returned as columns and rows.
-- **Application** (`js/browser-app.js`). ATIO's prototype.
+- **Application** (`js/app/`), one file per part:
+
+  | File | Part |
+  |---|---|
+  | `core.js` | Logic without a page: indexes, search, filters, lineages, the neighbourhood of a family. Runs in Node for the tests |
+  | `detail.js` | Description of a family and of a term |
+  | `registry.js` | Registry view: list, facet values, selected family |
+  | `explore.js` | Explore a topic |
+  | `map.js` | Map |
+  | `dialogs.js` | Pop-up and taxonomy tree (native `<dialog>`) |
+  | `app.js` | Header, filter bar, tabs, address of the page |
+
+Rules worth knowing:
+
+- A term is "under" another when the other is among its broader terms in the
+  vocabulary, through every broader term a term has. Notations are not
+  compared as text.
+- A search word matches at the start of a word: "rice" finds "rice
+  production", not "price". Words are all required; `a or b` needs one of
+  them; `-word` excludes; a quoted phrase is one word.
+- A word that names terms in several places ("lineages") is narrowed to one
+  meaning by default, the largest in the Use case facet.
+- On the Map the registry filters do not apply; only the search and the
+  chosen lineages do.
 
 Facet letters in the data: `f` Form, `m` Method, `p` Ideological approach,
 `r` Output property, `u` Use case, `a` Application area.
 
 ## Tests
 
+    node tests/js/core.test.js
     node tests/js/registry-data.test.js
 
 ## Open points
@@ -119,8 +144,10 @@ Facet letters in the data: `f` Form, `m` Method, `p` Ideological approach,
 - The families answer is about 9 MB; the web server should compress
   `application/json`.
 - The search labels of a term are its synonyms and former labels from the
-  vocabulary register. The prototype also used the noun and adjective forms
-  of ATIO's per-facet files, which the register does not carry.
+  vocabulary register. ATIO's per-facet files also carry noun and adjective
+  forms, which the register does not.
+- The views are tested by hand; only the logic in `core.js` and
+  `registry-data.js` has automated tests.
 - The innovations of the portal are not listed under a family yet, and
   there is no field on the innovation that refers to a family.
 - The page of a family term shows its fields only; it does not list broader
