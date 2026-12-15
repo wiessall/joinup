@@ -24,7 +24,6 @@ dependencies:
     - field.field.node.collection.webpage
     - node.type.collection
   module:
-    - facets_block
     - layout_builder
     - layout_discovery
     - link
@@ -435,7 +434,7 @@ third_party_settings:
                 type: entity_reference_entity_view
                 label: hidden
                 settings:
-                  view_mode: default
+                  view_mode: listing_content
                 third_party_settings:
                   entity_form_field_label:
                     new_label: ''
@@ -443,22 +442,6 @@ third_party_settings:
                   template_suggestion:
                     template_suggestion: ''
             weight: 3
-            additional: {  }
-          2567adcd-8462-43ef-9c51-f1282cd07420:
-            uuid: 2567adcd-8462-43ef-9c51-f1282cd07420
-            region: content
-            configuration:
-              id: facets_block
-              label: 'Facets Block'
-              label_display: visible
-              provider: facets_block
-              context_mapping: {  }
-              show_title: true
-              exclude_empty_facets: true
-              hide_empty_block: false
-              facets_to_include: {  }
-              add_js_classes: false
-            weight: 4
             additional: {  }
         third_party_settings: {  }
 id: node.collection.default
