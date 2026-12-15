@@ -1,0 +1,32 @@
+uuid: 0accbf8a-0aa7-4841-b5a1-435bf466a806
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.atio_facet_output_property
+    - node.type.atio_innovation
+    - taxonomy.vocabulary.atio_facet_output_property
+  enforced:
+    module:
+      - atio_facets
+id: node.atio_innovation.atio_facet_output_property
+field_name: atio_facet_output_property
+entity_type: node
+bundle: atio_innovation
+label: 'Output property'
+description: 'Terms of the facet "Output property" of the ATIO innovation families registry that describe this innovation.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      atio_facet_output_property: atio_facet_output_property
+    sort:
+      field: name
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,24 @@
+uuid: e722100f-6679-417f-90ce-611b2653145f
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_other_broader
+    - taxonomy.vocabulary.atio_facet_method
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: gC7DZKd6yX4jqBqqHp6mBW44EsgyNusqOt6eAVa4750
+id: taxonomy_term.atio_facet_method.atio_other_broader
+field_name: atio_other_broader
+entity_type: taxonomy_term
+bundle: atio_facet_method
+label: 'Other broader terms (notations)'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

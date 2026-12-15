@@ -1,0 +1,7 @@
+name: ATIO Family Browser
+description: "Browser of the ATIO innovation families registry and its six facet vocabularies. Read-only: it serves the release files of the registry from data/."
+type: module
+core_version_requirement: ^11
+package: 'STI communities'
+dependencies:
+  - atio_facets:atio_facets

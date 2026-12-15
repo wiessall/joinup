@@ -1,0 +1,8 @@
+# Entry of the browser in the site's main menu. A placeholder: its place is in
+# the menu of the ATIO collection once that exists.
+atio_family_browser.browser:
+  title: 'Innovation families'
+  description: 'Browse the innovation families registry and its facets.'
+  route_name: atio_family_browser.browser
+  menu_name: main
+  weight: 10

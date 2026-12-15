@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+name: 'ATIO facet: Method'
+vid: atio_facet_method
+description: 'How the innovation works. Imported from ATIO’s vocabulary register; do not edit terms by hand.'
+weight: 0
+new_revision: false

@@ -1,0 +1,24 @@
+uuid: 659f874b-7838-4132-bd5d-8f223e492ca2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_notation
+    - taxonomy.vocabulary.atio_facet_form_type
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: XtER6MXGaEgSpiY94IvAhWlb98MkbSEcyU2JFYjaTxw
+id: taxonomy_term.atio_facet_form_type.atio_notation
+field_name: atio_notation
+entity_type: taxonomy_term
+bundle: atio_facet_form_type
+label: Notation
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,14 @@
+uuid: 796a8d1e-6f12-4ea0-a8d9-36076b6db8ea
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: j3wYAn3Tc8TEZ8L2WZ0FzI9kzX3dBYjnqOXvMuJrctw
+name: 'ATIO facet: Output property'
+vid: atio_facet_output_property
+description: 'A property of what the innovation produces. Imported from ATIO’s vocabulary register; do not edit terms by hand.'
+weight: 0
+new_revision: false

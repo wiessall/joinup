@@ -1,0 +1,14 @@
+uuid: 4ab46df7-d6c8-4571-bf9c-d9e3fea0f9a4
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: x2jgjhnTzOZdxIKluiDHS9jM2eGzzXVINuBmfPJwh8M
+name: 'ATIO facet: Method'
+vid: atio_facet_method
+description: 'How the innovation works. Imported from ATIO’s vocabulary register; do not edit terms by hand.'
+weight: 0
+new_revision: false

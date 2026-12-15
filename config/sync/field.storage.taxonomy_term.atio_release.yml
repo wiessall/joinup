@@ -1,0 +1,26 @@
+uuid: d84e1af8-ff3e-46fb-8173-c30c7a7e1542
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: _KXbncjQtIHJteD7HY3GrRWQ9_hyuyW8WTeqyYFNwXg
+id: taxonomy_term.atio_release
+field_name: atio_release
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 64
+  is_ascii: false
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

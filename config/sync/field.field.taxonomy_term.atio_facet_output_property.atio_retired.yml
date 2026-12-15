@@ -1,0 +1,28 @@
+uuid: c58614cb-fa5e-403b-b74e-db4a70436f24
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_retired
+    - taxonomy.vocabulary.atio_facet_output_property
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: DGmWLiI_SCb30-3LlweYo9RmNV--MhNpS6kai9pKodw
+id: taxonomy_term.atio_facet_output_property.atio_retired
+field_name: atio_retired
+entity_type: taxonomy_term
+bundle: atio_facet_output_property
+label: Retired
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: 'Yes'
+  off_label: 'No'
+field_type: boolean

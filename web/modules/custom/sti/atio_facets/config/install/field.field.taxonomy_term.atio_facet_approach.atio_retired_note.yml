@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_retired_note
+    - taxonomy.vocabulary.atio_facet_approach
+  enforced:
+    module:
+      - atio_facets
+id: taxonomy_term.atio_facet_approach.atio_retired_note
+field_name: atio_retired_note
+entity_type: taxonomy_term
+bundle: atio_facet_approach
+label: 'Note on the retirement'
+description: 'What to use instead of this retired term.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long
