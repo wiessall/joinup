@@ -68,9 +68,14 @@ retired links to the registry browser filtered by the term.
 The content type `atio_innovation` has one term reference field per facet:
 `atio_facet_form_type`, `atio_facet_method`, `atio_facet_approach`,
 `atio_facet_use_case`, `atio_facet_application_area` and
-`atio_facet_output_property`. Each takes any number of terms of its
-vocabulary. They are plain fields, not claims, as agreed for ATIO's
-innovations.
+`atio_facet_output_property`. Form takes one term, as in the register; the
+others take any number of terms of their vocabulary. They are plain fields,
+not claims, as agreed for ATIO's innovations.
+
+Do not uninstall this module once innovations carry facet values. Uninstalling
+deletes the six vocabularies with their terms, so every facet value on an
+innovation would point to a term that no longer exists, wherever the fields
+themselves are kept.
 
 The fields are configuration only (`config/optional`, installed when the
 content type exists, and `config/sync`). They are not placed in a form or view
