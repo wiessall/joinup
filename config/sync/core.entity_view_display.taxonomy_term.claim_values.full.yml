@@ -1,0 +1,75 @@
+uuid: cbbec2ba-200d-4e3f-81b2-104a2849c617
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - field.field.taxonomy_term.claim_values.value_uri
+    - taxonomy.vocabulary.claim_values
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          d50e2409-f29b-4a83-b1eb-122733ff0500:
+            uuid: d50e2409-f29b-4a83-b1eb-122733ff0500
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:claim_values:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          299e2c2e-55af-410d-b8cb-76c020859651:
+            uuid: 299e2c2e-55af-410d-b8cb-76c020859651
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.claim_values.full
+targetEntityType: taxonomy_term
+bundle: claim_values
+mode: full
+content: {  }
+hidden:
+  claim_value_uri: true
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  uuid: true
+  value_uri: true

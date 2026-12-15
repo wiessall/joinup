@@ -8,11 +8,17 @@ dependencies:
     - field.field.node.atio_innovation.atio_adoption_description
     - field.field.node.atio_innovation.atio_adoption_level
     - field.field.node.atio_innovation.atio_ai_enriched_description
+    - field.field.node.atio_innovation.atio_ai_quality
+    - field.field.node.atio_innovation.atio_allow_ai_if_empty
+    - field.field.node.atio_innovation.atio_allow_ai_update
+    - field.field.node.atio_innovation.atio_allow_overwrite_by_origin
+    - field.field.node.atio_innovation.atio_allow_overwrite_if_empty
     - field.field.node.atio_innovation.atio_bib_citation
     - field.field.node.atio_innovation.atio_challenges_addressed
     - field.field.node.atio_innovation.atio_city
     - field.field.node.atio_innovation.atio_countries_adoption
     - field.field.node.atio_innovation.atio_country_origin
+    - field.field.node.atio_innovation.atio_curation_notes
     - field.field.node.atio_innovation.atio_derived_from
     - field.field.node.atio_innovation.atio_form_of_innovation
     - field.field.node.atio_innovation.atio_geo_scale
@@ -30,8 +36,11 @@ dependencies:
     - field.field.node.atio_innovation.atio_owner
     - field.field.node.atio_innovation.atio_partners
     - field.field.node.atio_innovation.atio_prospective_users
+    - field.field.node.atio_innovation.atio_quality
+    - field.field.node.atio_innovation.atio_quality_notes
     - field.field.node.atio_innovation.atio_readiness_description
     - field.field.node.atio_innovation.atio_readiness_level
+    - field.field.node.atio_innovation.atio_record_status
     - field.field.node.atio_innovation.atio_region
     - field.field.node.atio_innovation.atio_sdg_targets
     - field.field.node.atio_innovation.atio_shorter_description
@@ -39,21 +48,18 @@ dependencies:
     - field.field.node.atio_innovation.atio_start_date
     - field.field.node.atio_innovation.atio_start_year
     - field.field.node.atio_innovation.atio_thematic_area
+    - field.field.node.atio_innovation.atio_use_case_image
     - field.field.node.atio_innovation.atio_use_cases
     - field.field.node.atio_innovation.atio_use_cases_description
     - field.field.node.atio_innovation.body
+    - field.field.node.atio_innovation.og_audience
     - node.type.atio_innovation
   module:
-    - custom_markup_block
-    - datetime
-    - entity_reference_revisions
-    - field_delimiter
     - joinup_layout
     - layout_builder
-    - layout_builder_component_attributes
-    - layout_custom_section_classes
     - layout_discovery
-    - text
+    - link
+    - user
   enforced:
     module:
       - atio
@@ -63,17 +69,72 @@ third_party_settings:
     allow_custom: false
     sections:
       -
-        layout_id: joinup_layout_group_heading
+        layout_id: layout_twocol_section
         layout_settings:
-          label: 'Heading section'
+          label: ''
           context_mapping: {  }
+          column_widths: 75-25
+          custom_id: null
+          custom_classes: ''
+          custom_class_choose: null
+          custom_styles: null
+          custom_data_attributes: null
+          regions:
+            first:
+              region_id: null
+              region_class_choose: null
+              region_classes: ''
+              region_styles: null
+              region_data: null
+            second:
+              region_id: null
+              region_class_choose: null
+              region_classes: ''
+              region_styles: null
+              region_data: null
+          title_display: false
+          title_variant: default
+          left_bar: false
         components:
-          2bf74426-255f-556b-a8b2-c00309a92770:
-            uuid: 2bf74426-255f-556b-a8b2-c00309a92770
-            region: main
+          7c2bba3a-8713-4006-adf4-d51d2c13f33e:
+            uuid: 7c2bba3a-8713-4006-adf4-d51d2c13f33e
+            region: first
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_innovation_type'
+              label: 'Innovation type'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_tag_pills
+                label: above
+                settings:
+                  link: 1
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: 'Innovation type'
+                    rewrite_label: 1
+                  field_delimiter:
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 0
+            additional: {  }
+          f80b673f-b43e-4966-be77-3ea37066ed94:
+            uuid: f80b673f-b43e-4966-be77-3ea37066ed94
+            region: first
             configuration:
               id: 'field_block:node:atio_innovation:atio_shorter_description'
-              label: atio_shorter_description
+              label: 'Short description'
               label_display: '0'
               provider: layout_builder
               context_mapping:
@@ -81,169 +142,55 @@ third_party_settings:
                 view_mode: view_mode
               formatter:
                 type: text_default
-                label: hidden
+                label: above
                 settings: {  }
-                third_party_settings: {  }
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: fs-4
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          a9076996-3f1c-5fc5-a2d2-a9cb3bccd601:
-            uuid: a9076996-3f1c-5fc5-a2d2-a9cb3bccd601
-            region: main
-            configuration:
-              id: 'extra_field_block:node:atio_innovation:atio_view_switch'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-            weight: 5
-            additional: {  }
-          645336ee-8809-502e-be4c-872256af05ad:
-            uuid: 645336ee-8809-502e-be4c-872256af05ad
-            region: left
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_owner'
-              label: atio_owner
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
                 third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 0
-            additional: {  }
-          7c81c38f-5ea4-5c0b-b5b0-15f26f1858b8:
-            uuid: 7c81c38f-5ea4-5c0b-b5b0-15f26f1858b8
-            region: right
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_partners'
-              label: atio_partners
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 0
-            additional: {  }
-          c43a8b98-ce5f-5bb9-9efe-53c651efe9ef:
-            uuid: c43a8b98-ce5f-5bb9-9efe-53c651efe9ef
-            region: aside
-            configuration:
-              id: custom_markup
-              label: 'Custom Markup'
-              label_display: '0'
-              provider: custom_markup_block
-              context_mapping: {  }
-              markup:
-                value: '<h2>Key facts</h2>'
-                format: content_editor
-            weight: 0
-            additional: {  }
-          79020e80-ea1f-52df-94ee-72307b074bf5:
-            uuid: 79020e80-ea1f-52df-94ee-72307b074bf5
-            region: aside
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_innovation_stage'
-              label: atio_innovation_stage
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-3
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          12ad48a5-2067-50d6-92b3-31568f590eb4:
-            uuid: 12ad48a5-2067-50d6-92b3-31568f590eb4
-            region: aside
+            additional: {  }
+          34e7e93b-5420-4e57-8961-7fd2ea12a7df:
+            uuid: 34e7e93b-5420-4e57-8961-7fd2ea12a7df
+            region: second
             configuration:
-              id: 'field_block:node:atio_innovation:atio_readiness_level'
-              label: atio_readiness_level
+              id: 'field_block:node:atio_innovation:atio_sdg_targets'
+              label: 'Impact: SDGs'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
-                label: above
+                type: entity_reference_sdg_goals
+                label: inline
                 settings:
-                  link: true
-                third_party_settings: {  }
+                  icon_style: small
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  field_delimiter:
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 2
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-3
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          397f1afd-bce0-5448-a795-e3e3a7a251dd:
-            uuid: 397f1afd-bce0-5448-a795-e3e3a7a251dd
-            region: aside
+            additional: {  }
+          20e4ab8e-3f38-4323-a241-6425ae4726dc:
+            uuid: 20e4ab8e-3f38-4323-a241-6425ae4726dc
+            region: second
             configuration:
-              id: 'field_block:node:atio_innovation:atio_adoption_level'
-              label: atio_adoption_level
+              id: 'field_block:node:atio_innovation:atio_form_of_innovation'
+              label: 'Form of innovation'
               label_display: '0'
               provider: layout_builder
               context_mapping:
@@ -254,31 +201,20 @@ third_party_settings:
                 label: above
                 settings:
                   link: true
-                third_party_settings: {  }
-            weight: 3
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-3
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          166afdcd-0e8f-521e-9717-5d4c843de1ba:
-            uuid: 166afdcd-0e8f-521e-9717-5d4c843de1ba
-            region: aside
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 0
+            additional: {  }
+          aa761241-db5c-40ef-b414-34251a1f08e6:
+            uuid: aa761241-db5c-40ef-b414-34251a1f08e6
+            region: second
             configuration:
               id: 'field_block:node:atio_innovation:atio_country_origin'
-              label: atio_country_origin
+              label: 'Country (origin)'
               label_display: '0'
               provider: layout_builder
               context_mapping:
@@ -289,86 +225,42 @@ third_party_settings:
                 label: above
                 settings:
                   link: true
-                third_party_settings: {  }
-            weight: 4
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-3
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          954bacc7-79b0-5b94-b0d1-210d76d35697:
-            uuid: 954bacc7-79b0-5b94-b0d1-210d76d35697
-            region: aside
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 1
+            additional: {  }
+          a221b7ab-48d9-42bf-befe-d7aca8f84a45:
+            uuid: a221b7ab-48d9-42bf-befe-d7aca8f84a45
+            region: second
             configuration:
-              id: 'field_block:node:atio_innovation:atio_start_year'
-              label: atio_start_year
+              id: 'field_block:node:atio_innovation:atio_is_grassroots'
+              label: 'Grassroots innovation'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: number_integer
+                type: fao_grassroot_indicator
                 label: above
-                settings:
-                  thousand_separator: ''
-                  prefix_suffix: true
-                third_party_settings: {  }
-            weight: 5
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-3
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          90553f10-2b6b-4320-9829-27f3ab2a3f59:
-            uuid: 90553f10-2b6b-4320-9829-27f3ab2a3f59
-            region: main
-            configuration:
-              id: 'field_block:node:atio_innovation:report'
-              label_display: '0'
-              context_mapping:
-                entity: layout_builder.entity
-              formatter:
-                type: link
-                label: hidden
-                settings:
-                  trim_length: 80
-                  url_only: false
-                  url_plain: false
-                  rel: ''
-                  target: ''
-                third_party_settings: {  }
-            weight: 6
+                settings: {  }
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 3
             additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
         layout_settings:
-          label: 'Description section'
+          label: 'Full description'
           context_mapping: {  }
           custom_id: null
           custom_classes: ''
@@ -379,50 +271,46 @@ third_party_settings:
             content:
               region_id: null
               region_class_choose: null
-              region_classes: joinup-group--description
+              region_classes: 'card card-body border-0'
               region_styles: null
               region_data: null
+          title_display: true
+          title_variant: subtitle
+          left_bar: false
         components:
-          c35f4aed-6676-5bc4-98b8-73923cdc2ca2:
-            uuid: c35f4aed-6676-5bc4-98b8-73923cdc2ca2
+          b7fc303c-bcfe-43f6-92b8-d0024c993502:
+            uuid: b7fc303c-bcfe-43f6-92b8-d0024c993502
             region: content
             configuration:
               id: 'field_block:node:atio_innovation:body'
-              label: body
+              label: 'Long description'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: text_default
+                type: expand_collapse_formatter
                 label: hidden
-                settings: {  }
-                third_party_settings: {  }
+                settings:
+                  trim_length: 500
+                  default_state: collapsed
+                  link_text_open: 'Show more'
+                  link_text_close: 'Show less'
+                  link_class_open: ecf-open
+                  link_class_close: ecf-close
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 0
-            additional: {  }
-          b2ceb3f4-3ec2-5aa0-a461-955234e267e9:
-            uuid: b2ceb3f4-3ec2-5aa0-a461-955234e267e9
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_identifying_feature'
-              label: atio_identifying_feature
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 1
             additional:
               component_attributes:
                 block_attributes:
                   id: ''
-                  class: mt-3
+                  class: ''
                   style: ''
                   data: ''
                 block_title_attributes:
@@ -439,7 +327,7 @@ third_party_settings:
       -
         layout_id: layout_onecol
         layout_settings:
-          label: 'Detailed header'
+          label: 'Use Cases'
           context_mapping: {  }
           custom_id: null
           custom_classes: ''
@@ -453,600 +341,110 @@ third_party_settings:
               region_classes: ''
               region_styles: null
               region_data: null
+          title_display: true
+          title_variant: subtitle
+          left_bar: true
         components:
-          4e300d52-cce9-5a37-85bd-095f8bf69bf8:
-            uuid: 4e300d52-cce9-5a37-85bd-095f8bf69bf8
-            region: content
-            configuration:
-              id: custom_markup
-              label: 'Custom Markup'
-              label_display: '0'
-              provider: custom_markup_block
-              context_mapping: {  }
-              markup:
-                value: '<h2>Detailed information</h2>'
-                format: content_editor
-            weight: 0
-            additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Detailed items'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: 'd-flex flex-wrap rounded-3 bg-light mt-4 mb-5 px-4 pt-4'
-              region_styles: null
-              region_data: null
-        components:
-          dcdb6b00-583a-577c-b19a-8d973ff7f7bc:
-            uuid: dcdb6b00-583a-577c-b19a-8d973ff7f7bc
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:published_at'
-              label: 'Published on'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: timestamp
-                label: above
-                settings:
-                  date_format: date_only
-                  custom_date_format: ''
-                  timezone: ''
-                  tooltip:
-                    date_format: long
-                    custom_date_format: ''
-                  time_diff:
-                    enabled: false
-                    future_format: '@interval hence'
-                    past_format: '@interval ago'
-                    granularity: 2
-                    refresh: 60
-                third_party_settings: {  }
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          238f6863-b6d9-51a7-aea1-72369535f5fc:
-            uuid: 238f6863-b6d9-51a7-aea1-72369535f5fc
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:changed'
-              label: Changed
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: timestamp
-                label: above
-                settings:
-                  date_format: date_only
-                  custom_date_format: ''
-                  timezone: ''
-                  tooltip:
-                    date_format: long
-                    custom_date_format: ''
-                  time_diff:
-                    enabled: false
-                    future_format: '@interval hence'
-                    past_format: '@interval ago'
-                    granularity: 2
-                    refresh: 60
-                third_party_settings: {  }
-            weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          d8b0338e-0e73-564b-a3da-e9cd53aa1311:
-            uuid: d8b0338e-0e73-564b-a3da-e9cd53aa1311
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_region'
-              label: atio_region
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 2
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          34cce222-bb51-5b37-8ac8-520aa25bf4aa:
-            uuid: 34cce222-bb51-5b37-8ac8-520aa25bf4aa
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_city'
-              label: atio_city
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: string
-                label: above
-                settings:
-                  link_to_entity: false
-                third_party_settings: {  }
-            weight: 3
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          96feee43-4fc3-5146-a412-40bd2332641f:
-            uuid: 96feee43-4fc3-5146-a412-40bd2332641f
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_start_date'
-              label: atio_start_date
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: datetime_default
-                label: above
-                settings:
-                  timezone_override: ''
-                  format_type: html_date
-                third_party_settings: {  }
-            weight: 4
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Innovation areas and types header'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: ''
-              region_styles: null
-              region_data: null
-        components:
-          b3bfe2f2-bd9b-59f1-9a96-665ca0102663:
-            uuid: b3bfe2f2-bd9b-59f1-9a96-665ca0102663
-            region: content
-            configuration:
-              id: custom_markup
-              label: 'Custom Markup'
-              label_display: '0'
-              provider: custom_markup_block
-              context_mapping: {  }
-              markup:
-                value: '<h3>Innovation areas and types</h3>'
-                format: content_editor
-            weight: 0
-            additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Innovation areas and types items'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: 'd-flex flex-wrap rounded-3 bg-light mt-2 mb-5 px-4 pt-4'
-              region_styles: null
-              region_data: null
-        components:
-          83624918-7dbb-565e-812b-4a3a265278e3:
-            uuid: 83624918-7dbb-565e-812b-4a3a265278e3
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_form_of_innovation'
-              label: atio_form_of_innovation
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings: {  }
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          c30a2823-8b19-5db3-a048-d547d892f6d6:
-            uuid: c30a2823-8b19-5db3-a048-d547d892f6d6
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_innovation_type'
-              label: atio_innovation_type
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          baf3f149-7b0d-50e8-825f-fc2c496cec12:
-            uuid: baf3f149-7b0d-50e8-825f-fc2c496cec12
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_innovative_features'
-              label: atio_innovative_features
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 2
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          05e7ac70-6860-5cab-880a-c662f4ee0d7e:
-            uuid: 05e7ac70-6860-5cab-880a-c662f4ee0d7e
+          56e30764-ff23-4c19-b4e8-7dee76539f14:
+            uuid: 56e30764-ff23-4c19-b4e8-7dee76539f14
             region: content
             configuration:
               id: 'field_block:node:atio_innovation:atio_use_cases'
-              label: atio_use_cases
+              label: 'Use cases'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: entity_reference_tags_inline
                 label: above
                 settings:
-                  link: true
+                  link: 1
                 third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
                   field_delimiter:
-                    delimiter: ', '
-            weight: 3
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          3c5347b8-63a9-53e2-ae41-a7e190e9ac43:
-            uuid: 3c5347b8-63a9-53e2-ae41-a7e190e9ac43
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_thematic_area'
-              label: atio_thematic_area
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 4
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Innovation areas and types text'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: mb-5
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: ''
-              region_styles: null
-              region_data: null
-        components:
-          ed356b0c-e698-5475-ba82-46fe8c7def99:
-            uuid: ed356b0c-e698-5475-ba82-46fe8c7def99
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_innovative_narrative'
-              label: atio_innovative_narrative
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
+                    delimiter: ','
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-4
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          7447222e-8386-5659-bff9-8dcb0a55d873:
-            uuid: 7447222e-8386-5659-bff9-8dcb0a55d873
+            additional: {  }
+          e5e7ec7a-5b4f-492b-9276-b44c2306d371:
+            uuid: e5e7ec7a-5b4f-492b-9276-b44c2306d371
             region: content
             configuration:
               id: 'field_block:node:atio_innovation:atio_use_cases_description'
-              label: atio_use_cases_description
+              label: 'Use cases: narrative'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: basic_string
+                type: expand_collapse_formatter
                 label: above
-                settings: {  }
-                third_party_settings: {  }
+                settings:
+                  trim_length: 300
+                  default_state: collapsed
+                  link_text_open: 'Show more'
+                  link_text_close: 'Show less'
+                  link_class_open: ecf-open
+                  link_class_close: ecf-close
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-4
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Readiness and adoption header'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: ''
-              region_styles: null
-              region_data: null
-        components:
-          5d871f76-fbd9-57e0-bd7c-daab7cbd6945:
-            uuid: 5d871f76-fbd9-57e0-bd7c-daab7cbd6945
+            additional: {  }
+          6061aa65-f1ab-483e-876c-c81cbb158a9f:
+            uuid: 6061aa65-f1ab-483e-876c-c81cbb158a9f
             region: content
             configuration:
-              id: custom_markup
-              label: 'Custom Markup'
+              id: 'field_block:node:atio_innovation:atio_thematic_area'
+              label: 'Thematic area'
               label_display: '0'
-              provider: custom_markup_block
-              context_mapping: {  }
-              markup:
-                value: '<h3>Readiness and adoption</h3>'
-                format: content_editor
-            weight: 0
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_tags_inline
+                label: above
+                settings:
+                  link: 1
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  field_delimiter:
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 2
             additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
         layout_settings:
-          label: 'Readiness and adoption items'
+          label: 'Innovative dimensions'
           context_mapping: {  }
           custom_id: null
           custom_classes: ''
@@ -1057,321 +455,362 @@ third_party_settings:
             content:
               region_id: null
               region_class_choose: null
-              region_classes: 'd-flex flex-wrap rounded-3 bg-light mt-2 mb-5 px-4 pt-4'
+              region_classes: ''
               region_styles: null
               region_data: null
+          title_display: true
+          title_variant: subtitle
+          left_bar: true
         components:
-          c9b9699a-b35f-55f4-8002-33b6430c1efc:
-            uuid: c9b9699a-b35f-55f4-8002-33b6430c1efc
+          424519a3-038c-43dc-90e7-cf94bb81eb76:
+            uuid: 424519a3-038c-43dc-90e7-cf94bb81eb76
             region: content
             configuration:
-              id: 'field_block:node:atio_innovation:atio_geo_scale'
-              label: atio_geo_scale
+              id: 'field_block:node:atio_innovation:atio_innovative_features'
+              label: 'Innovative dimensions'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: entity_reference_tags_inline
                 label: above
                 settings:
-                  link: true
+                  link: 1
                 third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
                   field_delimiter:
-                    delimiter: ', '
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          13c7e21d-1753-5a6c-8da3-be36ae2ba184:
-            uuid: 13c7e21d-1753-5a6c-8da3-be36ae2ba184
+            additional: {  }
+          f356e7d0-9580-4d62-9539-abcfa6af1963:
+            uuid: f356e7d0-9580-4d62-9539-abcfa6af1963
             region: content
             configuration:
-              id: 'field_block:node:atio_innovation:atio_languages'
-              label: atio_languages
+              id: 'field_block:node:atio_innovation:atio_innovative_narrative'
+              label: 'Innovative dimensions: narrative'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: expand_collapse_formatter
                 label: above
                 settings:
-                  link: true
+                  trim_length: 300
+                  default_state: collapsed
+                  link_text_open: 'Show more'
+                  link_text_close: 'Show less'
+                  link_class_open: ecf-open
+                  link_class_close: ecf-close
                 third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          357b2ccd-f630-5262-ba78-f03ff7598835:
-            uuid: 357b2ccd-f630-5262-ba78-f03ff7598835
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_prospective_users'
-              label: atio_prospective_users
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 2
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          fd67e62e-2c48-51c4-94b4-f10bb70e222b:
-            uuid: fd67e62e-2c48-51c4-94b4-f10bb70e222b
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_actual_users'
-              label: atio_actual_users
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 3
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          0174ea86-72a2-5b83-af8f-33792492c5cf:
-            uuid: 0174ea86-72a2-5b83-af8f-33792492c5cf
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_countries_adoption'
-              label: atio_countries_adoption
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 4
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
+            additional: {  }
         third_party_settings: {  }
       -
-        layout_id: layout_onecol
+        layout_id: joinup_layout_twocol_50_50
         layout_settings:
-          label: 'Readiness and adoption text'
+          label: 'Readiness and adoption'
           context_mapping: {  }
           custom_id: null
-          custom_classes: mb-5
+          custom_classes: ''
           custom_class_choose: null
           custom_styles: null
           custom_data_attributes: null
           regions:
-            content:
+            top:
               region_id: null
               region_class_choose: null
               region_classes: ''
               region_styles: null
               region_data: null
+            first:
+              region_id: null
+              region_class_choose: null
+              region_classes: ''
+              region_styles: null
+              region_data: null
+            second:
+              region_id: null
+              region_class_choose: null
+              region_classes: ''
+              region_styles: null
+              region_data: null
+            bottom:
+              region_id: null
+              region_class_choose: null
+              region_classes: ''
+              region_styles: null
+              region_data: null
+          title_display: true
+          title_variant: subtitle
+          left_bar: true
         components:
-          8a84a07f-5f2d-518e-b2bd-37f0cbdd94a8:
-            uuid: 8a84a07f-5f2d-518e-b2bd-37f0cbdd94a8
-            region: content
+          92e68ac2-1fbb-4e67-bfa4-93d473152e4b:
+            uuid: 92e68ac2-1fbb-4e67-bfa4-93d473152e4b
+            region: top
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_innovation_stage'
+              label: 'Innovation stage'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 0
+            additional: {  }
+          507191f4-e8cc-42c2-bd35-f72a99e3b1c3:
+            uuid: 507191f4-e8cc-42c2-bd35-f72a99e3b1c3
+            region: first
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_readiness_level'
+              label: 'Readiness level'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: fao_level_bar
+                label: above
+                settings: {  }
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 0
+            additional: {  }
+          9a672008-054f-4491-9177-a3b88df1a22c:
+            uuid: 9a672008-054f-4491-9177-a3b88df1a22c
+            region: second
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_adoption_level'
+              label: 'Adoption level'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: fao_level_bar
+                label: above
+                settings: {  }
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 0
+            additional: {  }
+          e98cc3fb-e3a4-444a-8d8b-fde6f1110405:
+            uuid: e98cc3fb-e3a4-444a-8d8b-fde6f1110405
+            region: first
             configuration:
               id: 'field_block:node:atio_innovation:atio_readiness_description'
-              label: atio_readiness_description
+              label: 'Readiness: narrative'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: basic_string
+                type: expand_collapse_formatter
                 label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-4
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          3bcc2d3e-a476-5b0f-b563-52f04d4dcbb7:
-            uuid: 3bcc2d3e-a476-5b0f-b563-52f04d4dcbb7
-            region: content
+                settings:
+                  trim_length: 150
+                  default_state: collapsed
+                  link_text_open: 'Show more'
+                  link_text_close: 'Show less'
+                  link_class_open: ecf-open
+                  link_class_close: ecf-close
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 1
+            additional: {  }
+          358ea16b-a05c-46a3-94ef-a681e7e40f87:
+            uuid: 358ea16b-a05c-46a3-94ef-a681e7e40f87
+            region: second
             configuration:
               id: 'field_block:node:atio_innovation:atio_adoption_description'
-              label: atio_adoption_description
+              label: 'Adoption: narrative'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: basic_string
+                type: expand_collapse_formatter
                 label: above
-                settings: {  }
-                third_party_settings: {  }
+                settings:
+                  trim_length: 150
+                  default_state: collapsed
+                  link_text_open: 'Show more'
+                  link_text_close: 'Show less'
+                  link_class_open: ecf-open
+                  link_class_close: ecf-close
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-4
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          f8bb9df1-d86c-5735-a673-c614783b42bf:
-            uuid: f8bb9df1-d86c-5735-a673-c614783b42bf
-            region: content
+            additional: {  }
+          14a60b2b-3d62-48f6-9738-1df001dd90e7:
+            uuid: 14a60b2b-3d62-48f6-9738-1df001dd90e7
+            region: bottom
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_prospective_users'
+              label: 'Prospective users'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_tags_inline
+                label: above
+                settings:
+                  link: 1
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  field_delimiter:
+                    delimiter: ','
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 0
+            additional: {  }
+          51eaba77-8394-46e9-b667-cc4100100fb1:
+            uuid: 51eaba77-8394-46e9-b667-cc4100100fb1
+            region: bottom
             configuration:
               id: 'field_block:node:atio_innovation:atio_adoptability_dimensions'
-              label: atio_adoptability_dimensions
+              label: 'Adoptability dimensions'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: basic_string
+                type: expand_collapse_formatter
+                label: above
+                settings:
+                  trim_length: 150
+                  default_state: collapsed
+                  link_text_open: 'Show more'
+                  link_text_close: 'Show less'
+                  link_class_open: ecf-open
+                  link_class_close: ecf-close
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 1
+            additional: {  }
+          e8a31c20-3d29-4eff-908a-5294ed27590f:
+            uuid: e8a31c20-3d29-4eff-908a-5294ed27590f
+            region: bottom
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_grassroots_narrative'
+              label: 'Grassroots innovation: narrative'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: expand_collapse_formatter
+                label: above
+                settings:
+                  trim_length: 150
+                  default_state: collapsed
+                  link_text_open: 'Show more'
+                  link_text_close: 'Show less'
+                  link_class_open: ecf-open
+                  link_class_close: ecf-close
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 3
+            additional: {  }
+          383db598-845a-46d2-8b1d-ea0b9a711d53:
+            uuid: 383db598-845a-46d2-8b1d-ea0b9a711d53
+            region: bottom
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_is_grassroots'
+              label: 'It is a grassroots innovation'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: fao_grassroot_indicator
                 label: above
                 settings: {  }
-                third_party_settings: {  }
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 2
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-4
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
+            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
         layout_settings:
-          label: 'Impact header'
+          label: Impact
           context_mapping: {  }
           custom_id: null
           custom_classes: ''
@@ -1385,156 +824,114 @@ third_party_settings:
               region_classes: ''
               region_styles: null
               region_data: null
+          title_display: true
+          title_variant: subtitle
+          left_bar: true
         components:
-          840f6dfe-b9f3-511e-9608-a9d934677cb4:
-            uuid: 840f6dfe-b9f3-511e-9608-a9d934677cb4
-            region: content
-            configuration:
-              id: custom_markup
-              label: 'Custom Markup'
-              label_display: '0'
-              provider: custom_markup_block
-              context_mapping: {  }
-              markup:
-                value: '<h3>Impact</h3>'
-                format: content_editor
-            weight: 0
-            additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Impact items'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: 'd-flex flex-wrap rounded-3 bg-light mt-2 mb-5 px-4 pt-4'
-              region_styles: null
-              region_data: null
-        components:
-          0980d13f-c57d-51af-940e-3607d5b690fb:
-            uuid: 0980d13f-c57d-51af-940e-3607d5b690fb
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_sdg_targets'
-              label: atio_sdg_targets
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          bd684ab1-795a-519d-8a68-6e8045c65b46:
-            uuid: bd684ab1-795a-519d-8a68-6e8045c65b46
+          f37bf507-947d-472b-9657-b603d518dd86:
+            uuid: f37bf507-947d-472b-9657-b603d518dd86
             region: content
             configuration:
               id: 'field_block:node:atio_innovation:atio_challenges_addressed'
-              label: atio_challenges_addressed
+              label: 'Challenges addressed'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: entity_reference_tags_inline
                 label: above
                 settings:
-                  link: true
+                  link: 1
                 third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
                   field_delimiter:
-                    delimiter: ', '
+                    delimiter: ','
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 0
+            additional: {  }
+          a7b4949c-42e5-41cd-897e-ffaf711255db:
+            uuid: a7b4949c-42e5-41cd-897e-ffaf711255db
+            region: content
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_sdg_targets'
+              label: SDGs
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_sdg_goals
+                label: above
+                settings:
+                  icon_style: icon
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  field_delimiter:
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          27d5a178-9b67-51bb-8ebc-b091a759c083:
-            uuid: 27d5a178-9b67-51bb-8ebc-b091a759c083
+            additional: {  }
+          c870523c-ca5c-43f0-a11b-c79ba0e1ca23:
+            uuid: c870523c-ca5c-43f0-a11b-c79ba0e1ca23
             region: content
             configuration:
               id: 'field_block:node:atio_innovation:atio_long_term_beneficiaries'
-              label: atio_long_term_beneficiaries
+              label: 'Long-term beneficiaries'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: entity_reference_tags_inline
                 label: above
                 settings:
-                  link: true
+                  link: 1
                 third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
                   field_delimiter:
-                    delimiter: ', '
+                    delimiter: ','
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 2
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
+            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
         layout_settings:
-          label: 'Investment and partners header'
+          label: 'Investments and partners'
           context_mapping: {  }
           custom_id: null
           custom_classes: ''
@@ -1548,46 +945,16 @@ third_party_settings:
               region_classes: ''
               region_styles: null
               region_data: null
+          title_display: true
+          title_variant: subtitle
+          left_bar: true
         components:
-          ad05f970-a716-585c-a0d5-aaa336a15a23:
-            uuid: ad05f970-a716-585c-a0d5-aaa336a15a23
-            region: content
-            configuration:
-              id: custom_markup
-              label: 'Custom Markup'
-              label_display: '0'
-              provider: custom_markup_block
-              context_mapping: {  }
-              markup:
-                value: '<h3>Investment and partners</h3>'
-                format: content_editor
-            weight: 0
-            additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Investment and partners items'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: 'd-flex flex-wrap rounded-3 bg-light mt-2 mb-5 px-4 pt-4'
-              region_styles: null
-              region_data: null
-        components:
-          5c8809f3-c1be-5774-baa2-f9896db9ba0a:
-            uuid: 5c8809f3-c1be-5774-baa2-f9896db9ba0a
+          282f33a9-d3c4-4eff-a55a-1161231cd552:
+            uuid: 282f33a9-d3c4-4eff-a55a-1161231cd552
             region: content
             configuration:
               id: 'field_block:node:atio_innovation:atio_investment_type'
-              label: atio_investment_type
+              label: 'Investment type'
               label_display: '0'
               provider: layout_builder
               context_mapping:
@@ -1599,295 +966,88 @@ third_party_settings:
                 settings:
                   link: true
                 third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
                   field_delimiter:
-                    delimiter: ', '
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          44aa686b-4b95-5fc7-bf75-687bbb9ba6de:
-            uuid: 44aa686b-4b95-5fc7-bf75-687bbb9ba6de
+            additional: {  }
+          92f01a36-5ad3-42d6-af0b-52c35dcc9134:
+            uuid: 92f01a36-5ad3-42d6-af0b-52c35dcc9134
+            region: content
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_partners'
+              label: 'Link(s) to partner organization(s)'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_tags_inline
+                label: above
+                settings:
+                  link: 1
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  field_delimiter:
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 1
+            additional: {  }
+          5b753dc2-da75-4c9d-91aa-33dd26a8068a:
+            uuid: 5b753dc2-da75-4c9d-91aa-33dd26a8068a
             region: content
             configuration:
               id: 'field_block:node:atio_innovation:atio_sponsors'
-              label: atio_sponsors
+              label: 'Link(s) to sponsor organization(s)'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: entity_reference_tags_inline
                 label: above
                 settings:
-                  link: true
+                  link: 1
                 third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
                   field_delimiter:
-                    delimiter: ', '
-            weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Grassroots innovation header'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: ''
-              region_styles: null
-              region_data: null
-        components:
-          13ecd37e-1ac9-5f55-851b-f9a3ab73d56e:
-            uuid: 13ecd37e-1ac9-5f55-851b-f9a3ab73d56e
-            region: content
-            configuration:
-              id: custom_markup
-              label: 'Custom Markup'
-              label_display: '0'
-              provider: custom_markup_block
-              context_mapping: {  }
-              markup:
-                value: '<h3>Grassroots innovation</h3>'
-                format: content_editor
-            weight: 0
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 2
             additional: {  }
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Grassroots innovation items'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: 'd-flex flex-wrap rounded-3 bg-light mt-2 mb-5 px-4 pt-4'
-              region_styles: null
-              region_data: null
-        components:
-          f8528126-7e83-5e04-935a-1b85cb18d534:
-            uuid: f8528126-7e83-5e04-935a-1b85cb18d534
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_is_grassroots'
-              label: atio_is_grassroots
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: boolean
-                label: above
-                settings:
-                  format: default
-                  format_custom_false: ''
-                  format_custom_true: ''
-                third_party_settings: {  }
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-          d0d8ef14-d991-56c1-b3e9-8bd765c95c99:
-            uuid: d0d8ef14-d991-56c1-b3e9-8bd765c95c99
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_grassroot_partner'
-              label: atio_grassroot_partner
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  field_delimiter:
-                    delimiter: ', '
-            weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'pe-5 pb-4'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Grassroots innovation text'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: mb-5
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: ''
-              region_styles: null
-              region_data: null
-        components:
-          e587e78d-b3bb-5de4-ab78-96f706034874:
-            uuid: e587e78d-b3bb-5de4-ab78-96f706034874
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_grassroots_narrative'
-              label: atio_grassroots_narrative
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-4
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'AI-enriched description'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: mb-5
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: ''
-              region_styles: null
-              region_data: null
-        components:
-          e22c8d29-7381-5f42-bb5f-cc6918893006:
-            uuid: e22c8d29-7381-5f42-bb5f-cc6918893006
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_ai_enriched_description'
-              label: atio_ai_enriched_description
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: text_default
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-4
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
         third_party_settings: {  }
       -
         layout_id: layout_onecol
@@ -1895,59 +1055,6 @@ third_party_settings:
           label: Provenance
           context_mapping: {  }
           custom_id: null
-          custom_classes: mb-5
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: ''
-              region_styles: null
-              region_data: null
-        components:
-          60ca7584-73e6-54a1-939a-054d2392ed37:
-            uuid: 60ca7584-73e6-54a1-939a-054d2392ed37
-            region: content
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_bib_citation'
-              label: atio_bib_citation
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: basic_string
-                label: above
-                settings: {  }
-                third_party_settings: {  }
-            weight: 0
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: mb-4
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-        third_party_settings: {  }
-      -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Source claims header'
-          context_mapping: {  }
-          custom_id: null
           custom_classes: ''
           custom_class_choose: null
           custom_styles: null
@@ -1959,20 +1066,89 @@ third_party_settings:
               region_classes: ''
               region_styles: null
               region_data: null
+          title_display: true
+          title_variant: subtitle
+          left_bar: true
         components:
-          1211dd3b-8942-5a89-9860-8f6b63f791cd:
-            uuid: 1211dd3b-8942-5a89-9860-8f6b63f791cd
+          8475f97a-a8e5-4ff3-bad9-6e791614cf34:
+            uuid: 8475f97a-a8e5-4ff3-bad9-6e791614cf34
             region: content
             configuration:
-              id: custom_markup
-              label: 'Custom Markup'
+              id: 'field_block:node:atio_innovation:og_audience'
+              label: 'Data Source'
               label_display: '0'
-              provider: custom_markup_block
-              context_mapping: {  }
-              markup:
-                value: '<h2>Source claims</h2>'
-                format: content_editor
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: 'Data Source'
+                    rewrite_label: 1
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 0
+            additional: {  }
+          691035a0-245d-4003-bb28-4c62594c14d3:
+            uuid: 691035a0-245d-4003-bb28-4c62594c14d3
+            region: content
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_bib_citation'
+              label: 'Bibliographic citation of publication'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: basic_string
+                label: above
+                settings: {  }
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 1
+            additional: {  }
+          e7c00a06-571e-40d1-8467-503fa1c7299c:
+            uuid: e7c00a06-571e-40d1-8467-503fa1c7299c
+            region: content
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_derived_from'
+              label: 'Derived from'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_revisions_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  field_delimiter:
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 2
             additional: {  }
         third_party_settings: {  }
       -
@@ -1981,7 +1157,7 @@ third_party_settings:
           label: 'Source claims'
           context_mapping: {  }
           custom_id: null
-          custom_classes: mb-5
+          custom_classes: ''
           custom_class_choose: null
           custom_styles: null
           custom_data_attributes: null
@@ -1989,28 +1165,44 @@ third_party_settings:
             content:
               region_id: null
               region_class_choose: null
-              region_classes: 'p-4 rounded-3 bg-light'
+              region_classes: ''
               region_styles: null
               region_data: null
+          title_display: true
+          title_variant: highlight
+          left_bar: false
         components:
-          7f9d0dea-76ad-567f-9692-bf4b455bb7b5:
-            uuid: 7f9d0dea-76ad-567f-9692-bf4b455bb7b5
+          977560fc-4cd0-4403-b574-4992448fad62:
+            uuid: 977560fc-4cd0-4403-b574-4992448fad62
             region: content
             configuration:
               id: 'field_block:node:atio_innovation:atio_derived_from'
-              label: atio_derived_from
+              label: 'Derived from'
               label_display: '0'
               provider: layout_builder
               context_mapping:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_revisions_entity_view
+                type: fao_accordion
                 label: hidden
                 settings:
                   view_mode: claims
-                  link: ''
-                third_party_settings: {  }
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  field_delimiter:
+                    delimiter: ''
+                  field_formatter_range:
+                    order: 0
+                    limit: 0
+                    offset: 0
+                  joinup_slick:
+                    preset: ''
+                    field_label: true
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 0
             additional: {  }
         third_party_settings: {  }

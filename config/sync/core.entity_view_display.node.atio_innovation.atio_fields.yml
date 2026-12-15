@@ -46,6 +46,7 @@ dependencies:
   module:
     - custom_markup_block
     - datetime
+    - fao_design_system
     - field_delimiter
     - joinup_layout
     - layout_builder
@@ -214,10 +215,9 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: fao_level_bar
                 label: above
-                settings:
-                  link: true
+                settings: {  }
                 third_party_settings: {  }
             weight: 2
             additional:
@@ -249,10 +249,9 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_label
+                type: fao_level_bar
                 label: above
-                settings:
-                  link: true
+                settings: {  }
                 third_party_settings: {  }
             weight: 3
             additional:

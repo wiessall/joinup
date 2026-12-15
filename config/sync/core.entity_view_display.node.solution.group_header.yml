@@ -25,7 +25,10 @@ dependencies:
     - node.type.solution
   module:
     - entity_form_field_label
-    - smart_trim
+    - fao_design_system
+    - field_delimiter
+    - field_formatter_range
+    - joinup_slick
     - template_suggestion
     - user
 id: node.solution.group_header
@@ -33,31 +36,24 @@ targetEntityType: node
 bundle: solution
 mode: group_header
 content:
-  description:
-    type: smart_trim
+  domain:
+    type: entity_reference_tag_pills
     label: hidden
     settings:
-      trim_length: 250
-      trim_type: chars
-      trim_suffix: ...
-      wrap_output: false
-      wrap_class: trimmed
-      more:
-        display_link: false
-        target_blank: false
-        link_trim_only: false
-        class: more-link
-        text: More
-        aria_label: 'Read more about [node:title]'
-      summary_handler: full
-      trim_options:
-        text: true
-        trim_zero: false
-        replace_tokens: false
+      link: '1'
     third_party_settings:
       entity_form_field_label:
         new_label: ''
         rewrite_label: 0
+      field_delimiter:
+        delimiter: ''
+      field_formatter_range:
+        order: 0
+        limit: 3
+        offset: 0
+      joinup_slick:
+        preset: ''
+        field_label: true
       template_suggestion:
         template_suggestion: ''
     weight: 0
@@ -65,8 +61,8 @@ content:
 hidden:
   collections: true
   contact: true
+  description: true
   distributions: true
-  domain: true
   download_total: true
   eif_perspective: true
   featured: true

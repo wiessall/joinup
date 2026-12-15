@@ -1,0 +1,14 @@
+{#
+/**
+ * @file
+ * Section title inside a Bootstrap row (col-12 so it spans the columns).
+ */
+#}
+{% if settings.title_display and settings.label %}
+  <div class="col-12">
+    {% embed 'fao_design_system:block-title' with {
+      variant: settings.title_variant|default('default'),
+      title: settings.label,
+    } only %}{% endembed %}
+  </div>
+{% endif %}

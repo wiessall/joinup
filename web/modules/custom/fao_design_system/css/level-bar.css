@@ -1,0 +1,37 @@
+.fao-level-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.fao-level-bar__track {
+  position: relative;
+  display: block;
+  height: 5px;
+  margin-top: 1rem;
+  margin-right: 1.25rem;
+  overflow: visible;
+  background: var(--bs-gray-200, #e9ecef);
+}
+
+.fao-level-bar__fill {
+  position: relative;
+  display: block;
+  height: 5px;
+  background: var(--theme-color-primary, var(--bs-primary, #0d6efd));
+}
+
+.fao-level-bar__value {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translate(0.35rem, -50%);
+  font-size: 0.90rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.fao-level-bar__label {
+  font-size: 1rem;
+  line-height: 1.2;
+}

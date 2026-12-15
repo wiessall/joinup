@@ -10,7 +10,7 @@
 {%
   set title_classes = [
     label_display == 'visually_hidden' ? 'visually-hidden',
-    label_display == 'inline' ? 'mb-0',
+    label_display == 'inline' ? 'mb-1',
   ]
 %}
 {% set inline = label_display == 'inline' %}
@@ -28,8 +28,8 @@
     {% endfor %}
   {% endif %}
 {% else %}
-  <div{{ attributes.addClass(inline ? ['d-flex', 'flex-wrap', 'align-items-baseline', 'gx-1']) }}>
-    <div{{ title_attributes.addClass(title_classes) }}>{{ label }}</div>
+  <div{{ attributes.addClass('pe-4 pb-3') }}>
+    <div{{ title_attributes.addClass(title_classes, 'title-category ') }}>{{ label }}</div>
     {% if multiple and not inline %}
       <div>
     {% endif %}

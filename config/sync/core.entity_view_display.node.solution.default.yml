@@ -36,77 +36,13 @@ third_party_settings:
     allow_custom: false
     sections:
       -
-        layout_id: layout_onecol
-        layout_settings:
-          label: 'Detailed header'
-          context_mapping: {  }
-          custom_id: null
-          custom_classes: ''
-          custom_class_choose: null
-          custom_styles: null
-          custom_data_attributes: null
-          regions:
-            content:
-              region_id: null
-              region_class_choose: null
-              region_classes: card-body
-              region_styles: null
-              region_data: null
-        components:
-          ed54e5cd-03ff-4e48-a956-b4b2288105e3:
-            uuid: ed54e5cd-03ff-4e48-a956-b4b2288105e3
-            region: content
-            configuration:
-              id: 'field_block:node:solution:description'
-              label: 'Detailed information'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: expand_collapse_formatter
-                label: hidden
-                settings:
-                  trim_length: 600
-                  default_state: collapsed
-                  link_text_open: 'Show more'
-                  link_text_close: 'Show less'
-                  link_class_open: ecf-open
-                  link_class_close: ecf-close
-                third_party_settings:
-                  entity_form_field_label:
-                    new_label: ''
-                    rewrite_label: 0
-                  template_suggestion:
-                    template_suggestion: description__see__more
-            weight: 1
-            additional:
-              component_attributes:
-                block_attributes:
-                  id: ''
-                  class: 'card card-body no-border'
-                  style: ''
-                  data: ''
-                block_title_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-                block_content_attributes:
-                  id: ''
-                  class: ''
-                  style: ''
-                  data: ''
-        third_party_settings: {  }
-      -
         layout_id: layout_threecol_section
         layout_settings:
           label: ''
           context_mapping: {  }
-          column_widths: 33-34-33
+          column_widths: 50-25-25
           custom_id: null
-          custom_classes: ''
+          custom_classes: card-body
           custom_class_choose: null
           custom_styles: null
           custom_data_attributes: null
@@ -114,19 +50,19 @@ third_party_settings:
             first:
               region_id: null
               region_class_choose: null
-              region_classes: ''
+              region_classes: 'card border-0'
               region_styles: null
               region_data: null
             second:
               region_id: null
               region_class_choose: null
-              region_classes: ''
+              region_classes: 'card border-0'
               region_styles: null
               region_data: null
             third:
               region_id: null
               region_class_choose: null
-              region_classes: ''
+              region_classes: 'card border-0'
               region_styles: null
               region_data: null
         components:
@@ -142,21 +78,49 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_tags_inline
+                type: entity_reference_label
                 label: above
                 settings:
-                  link: 1
+                  link: true
                 third_party_settings:
                   entity_form_field_label:
                     new_label: ''
                     rewrite_label: 0
                   template_suggestion:
                     template_suggestion: ''
-            weight: 2
+            weight: 0
+            additional: {  }
+          2a109a41-c772-449e-9da3-0c04d4280a73:
+            uuid: 2a109a41-c772-449e-9da3-0c04d4280a73
+            region: second
+            configuration:
+              id: 'field_block:node:solution:webpage'
+              label: 'Website URL'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: link
+                label: above
+                settings:
+                  trim_length: 80
+                  url_only: false
+                  url_plain: false
+                  rel: '0'
+                  target: _blank
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 0
             additional: {  }
           15e572e7-d328-460e-ba53-8b2dabeb8f4c:
             uuid: 15e572e7-d328-460e-ba53-8b2dabeb8f4c
-            region: first
+            region: third
             configuration:
               id: 'field_block:node:solution:contact'
               label: 'Contact information'
@@ -166,10 +130,10 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_tags_inline
+                type: entity_reference_label
                 label: above
                 settings:
-                  link: 1
+                  link: true
                 third_party_settings:
                   entity_form_field_label:
                     new_label: ''
@@ -185,11 +149,82 @@ third_party_settings:
                     field_label: true
                   template_suggestion:
                     template_suggestion: ''
-            weight: 3
+            weight: 0
             additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: ''
+          context_mapping: {  }
+          column_widths: 75-25
+          custom_id: null
+          custom_classes: ''
+          custom_class_choose: null
+          custom_styles: null
+          custom_data_attributes: null
+          regions:
+            first:
+              region_id: null
+              region_class_choose: null
+              region_classes: ''
+              region_styles: null
+              region_data: null
+            second:
+              region_id: null
+              region_class_choose: null
+              region_classes: 'card card-body bg-white-fao'
+              region_styles: null
+              region_data: null
+        components:
+          ed54e5cd-03ff-4e48-a956-b4b2288105e3:
+            uuid: ed54e5cd-03ff-4e48-a956-b4b2288105e3
+            region: first
+            configuration:
+              id: 'field_block:node:solution:description'
+              label: 'Detailed information'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: expand_collapse_formatter
+                label: above
+                settings:
+                  trim_length: 600
+                  default_state: collapsed
+                  link_text_open: 'Show more'
+                  link_text_close: 'Show less'
+                  link_class_open: ecf-open
+                  link_class_close: ecf-close
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: 'Full Description'
+                    rewrite_label: 1
+                  template_suggestion:
+                    template_suggestion: description__see__more
+            weight: 0
+            additional:
+              component_attributes:
+                block_attributes:
+                  id: ''
+                  class: ''
+                  style: ''
+                  data: ''
+                block_title_attributes:
+                  id: ''
+                  class: ''
+                  style: ''
+                  data: ''
+                block_content_attributes:
+                  id: ''
+                  class: ''
+                  style: ''
+                  data: ''
           bef99800-6deb-4a1d-a1f4-5aac2e8aca44:
             uuid: bef99800-6deb-4a1d-a1f4-5aac2e8aca44
-            region: third
+            region: second
             configuration:
               id: 'field_block:node:solution:published_at'
               label: 'Published on'
@@ -217,7 +252,7 @@ third_party_settings:
                 third_party_settings:
                   template_suggestion:
                     template_suggestion: ''
-            weight: 1
+            weight: 2
             additional:
               component_attributes:
                 block_attributes:
@@ -237,7 +272,7 @@ third_party_settings:
                   data: ''
           41881273-cc84-4535-8844-9fc03ea28d96:
             uuid: 41881273-cc84-4535-8844-9fc03ea28d96
-            region: third
+            region: second
             configuration:
               id: 'field_block:node:solution:changed'
               label: 'Last Update'
@@ -269,6 +304,46 @@ third_party_settings:
                     rewrite_label: 1
                   template_suggestion:
                     template_suggestion: solution_last_update_date
+            weight: 3
+            additional:
+              component_attributes:
+                block_attributes:
+                  id: ''
+                  class: 'pe-5 pb-4'
+                  style: ''
+                  data: ''
+                block_title_attributes:
+                  id: ''
+                  class: ''
+                  style: ''
+                  data: ''
+                block_content_attributes:
+                  id: ''
+                  class: ''
+                  style: ''
+                  data: ''
+          1fbda8f8-1538-4ab7-980f-61b7a5d76e33:
+            uuid: 1fbda8f8-1538-4ab7-980f-61b7a5d76e33
+            region: second
+            configuration:
+              id: 'field_block:node:solution:field_country_origin'
+              label: 'Country (origin)'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 0
             additional:
               component_attributes:
@@ -299,10 +374,10 @@ third_party_settings:
                 entity: layout_builder.entity
                 view_mode: view_mode
               formatter:
-                type: entity_reference_tags_inline
+                type: entity_reference_label
                 label: above
                 settings:
-                  link: 0
+                  link: false
                 third_party_settings:
                   entity_form_field_label:
                     new_label: ''
@@ -336,30 +411,6 @@ third_party_settings:
                   class: ''
                   style: ''
                   data: ''
-          1fbda8f8-1538-4ab7-980f-61b7a5d76e33:
-            uuid: 1fbda8f8-1538-4ab7-980f-61b7a5d76e33
-            region: second
-            configuration:
-              id: 'field_block:node:solution:field_country_origin'
-              label: 'Country (origin)'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_tags_inline
-                label: above
-                settings:
-                  link: 1
-                third_party_settings:
-                  entity_form_field_label:
-                    new_label: ''
-                    rewrite_label: 0
-                  template_suggestion:
-                    template_suggestion: ''
-            weight: 0
-            additional: {  }
         third_party_settings: {  }
       -
         layout_id: layout_onecol
