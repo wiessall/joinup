@@ -2,8 +2,9 @@
 
 Browser of ATIO's innovation families registry and its six facet vocabularies
 (Form, Method, Ideological approach, Output property, Use case, Application
-area). Read-only: the registry is imported into the portal by migrations, and
-the browser shows what the portal holds.
+area). Read-only: the facet vocabularies are imported into the portal by
+migrations (`atio_facets`); the families and records are ATIO's release files,
+served as they are.
 
 The views and what they show follow the ATIO team's prototype of the registry
 browser (27 November 2026). The code is the portal's own, written from a
@@ -46,28 +47,27 @@ families of the registry, so its numbers are higher (1,331 at level 1).
 
 ## Where the data comes from
 
-| Data | Source in the portal | Filled by |
-|---|---|---|
-| Terms | The six facet vocabularies of `atio_facets` | migration `atio_facet_terms` (vocabulary register) |
-| Families | Vocabulary `atio_family`, one term per family | migration `atio_families` (`data/innovation_families.csv`) |
-| Records and their facet values | Table `atio_family_record` | migration `atio_family_records` (`data/innovation_facet_assignments.csv`) |
-
-A family is a taxonomy term, so it has a page, can be referenced from an
-innovation and can be indexed like any other term. Its fields:
-
-| Field | Content |
+| Data | Source |
 |---|---|
-| Name, `atio_notation`, `atio_definition`, `atio_release` | As in the registry file |
-| Parent | The broader families (a family can have several) |
-| `atio_facet_form_type`, `atio_facet_method`, `atio_facet_approach`, `atio_facet_output_property`, `atio_facet_use_case`, `atio_facet_application_area` | The terms of the facet vocabularies that define the family; a combined family has two terms in one facet |
-| `atio_registry_data` | The other columns the browser shows (status, counts, provenance and so on) as one JSON object. Not shown on the term page |
+| Terms | The six facet vocabularies of `atio_facets`, filled by the migration `atio_facet_terms` (vocabulary register) |
+| Families | `data/innovation_families.csv`, read on request |
+| Records and their facet values | `data/innovation_facet_assignments.csv`, read on request |
+
+The families and records are not stored in the portal: no entities, no
+tables, no URIs. The controller reads the columns the browser uses and fails
+with an error when a release file lacks one of them. The answers are cached
+until the cache tag `atio_family_browser` is invalidated.
+
+Families are deliberately not taxonomy terms. A family has up to eight broader
+families, and core's `loadTree()` lists a term once per path from the root:
+for the 12,079 families of release 1.1 that is 1,208,891 entries, and the
+vocabulary overview page runs out of memory at 1 GB. Whether families become
+entities (with pages, references from innovations and URIs in the graph) is
+open; it needs stable family identifiers across releases and facet values on
+the portal's innovations first.
 
 The notation of a family follows the notations of its terms. When ATIO
-renumbers a term, the family comes in the next release under a new notation
-and is a new term; the old one is removed by `--delete` (see below).
-
-The records are ATIO's knowledge base, not content of the portal, and stay in
-a plain table with the column names of ATIO's file.
+renumbers a term, the family comes in the next release under a new notation.
 
 Which records belong to a family, and the example records of a term, are
 worked out in the page from the facet values of the records
@@ -79,20 +79,19 @@ values, the records can come from them instead of the table.
 ATIO curates and checks the release; the portal only loads it.
 
 1. Replace the two files in `data/` and the vocabulary register in
-   `atio_facets/data/`.
+   `atio_facets/data/`, in the same commit, so that terms and families always
+   come from the same release.
 2. Set the release number and date, and the name of the register file, in
    `migrate_plus.migration_group.atio_facets` and
    `migrate_plus.migration.atio_facet_terms`.
 3. After deployment:
 
        drush migrate:import atio_facet_terms --update
-       drush migrate:import atio_families,atio_family_records --update --delete
        drush cache:tags atio_family_browser
 
-`--delete` removes the families and records that are no longer in the files.
-The families take about ten minutes for 12,000 rows. The migrations can also
-be run from the administration pages when `migrate_tools` is installed; it is
-not part of the portal at present.
+Do not run the term migration with `--delete`: once innovations refer to
+facet terms, deleting a term would empty those references. Mark removed terms
+as retired in the register instead.
 
 ## How it works
 
@@ -102,8 +101,9 @@ not part of the portal at present.
   of the data and starts the application. No framework, no build step.
   `css/host.css` lets the host use the full window width.
 - **Data** (`src/Controller/BrowserController.php`). Fixed endpoints without
-  parameters, as in `sti_graph_explorer`. Terms and families are read from
-  the vocabularies; the records are returned as columns and rows.
+  parameters, as in `sti_graph_explorer`. Terms are read from the
+  vocabularies, families and records from the files in `data/`; the records
+  are returned as columns and rows.
 - **Application** (`js/app/`), one file per part:
 
   | File | Part |
@@ -140,6 +140,7 @@ Facet letters in the data: `f` Form, `m` Method, `p` Ideological approach,
 
     node tests/js/core.test.js
     node tests/js/registry-data.test.js
+    vendor/bin/phpunit -c web/core web/modules/custom/sti/atio_family_browser
 
 ## Open points
 
@@ -152,8 +153,7 @@ Facet letters in the data: `f` Form, `m` Method, `p` Ideological approach,
   forms, which the register does not.
 - The views are tested by hand; only the logic in `core.js` and
   `registry-data.js` has automated tests.
-- The innovations of the portal are not listed under a family yet, and
-  there is no field on the innovation that refers to a family.
-- The page of a family term shows its fields only; it does not list broader
-  and narrower families or link to the browser.
-- No `rdf_sync` mapping and no search index for the vocabulary.
+- The innovations of the portal are not listed under a family yet. That
+  needs the facet fields of `atio_innovation` filled; then membership can be
+  computed from the portal's own records instead of the release file.
+- Families have no page of their own in the portal and are not in the graph.
