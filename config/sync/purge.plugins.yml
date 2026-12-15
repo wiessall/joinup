@@ -3,3 +3,10 @@ purgers:
     instance_id: 86156ac356
     plugin_id: dropsolid_purge
     order_index: 2
+queuers:
+  -
+    plugin_id: drush_purge_queue_add
+    status: true
+  -
+    plugin_id: coretags
+    status: false

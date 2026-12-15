@@ -12,7 +12,7 @@ use Drupal\Core\Http\Exception\CacheableNotFoundHttpException;
 use Drupal\Core\Routing\LocalRedirectResponse;
 use Drupal\Core\Url;
 use Drupal\paragraphs\ParagraphInterface;
-use Drupal\rdf_sync\RdfSyncMapper;
+use Drupal\rdf_sync\RdfSyncMapperInterface;
 use Drupal\sti_rdf\Event\UriResolveEvent;
 use Drupal\sti_rdf\StiUri;
 use Symfony\Component\DependencyInjection\ContainerInterface;
@@ -30,7 +30,7 @@ use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 final class IdResolverController implements ContainerInjectionInterface {
 
   public function __construct(
-    private readonly RdfSyncMapper $mapper,
+    private readonly RdfSyncMapperInterface $mapper,
     private readonly EventDispatcherInterface $eventDispatcher,
   ) {}
 

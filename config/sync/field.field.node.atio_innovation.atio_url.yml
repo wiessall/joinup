@@ -1,0 +1,26 @@
+uuid: 27b51f25-99dd-4dc3-9681-4c8bcd774be5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.atio_url
+    - node.type.atio_innovation
+  module:
+    - link
+  enforced:
+    module:
+      - atio
+id: node.atio_innovation.atio_url
+field_name: atio_url
+entity_type: node
+bundle: atio_innovation
+label: 'Innovation website'
+description: "The innovation's own web page. Imported from production; later inherited from the source records."
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

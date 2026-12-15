@@ -1,0 +1,433 @@
+uuid: 5fbea3b6-907b-4c4e-8a40-7758815fcbd5
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio
+id: atio_prod_innovations
+class: null
+field_plugin_method: null
+cck_plugin_method: null
+migration_tags:
+  - production
+  - atio
+migration_group: null
+label: 'Production innovations -> atio_innovation'
+source:
+  plugin: url
+  data_fetcher_plugin: file
+  data_parser_plugin: json
+  urls:
+    - ../migration_files/atio_innovations_ready.json
+  item_selector: records
+  constants:
+    DEFAULT_FORMAT: basic_html
+  fields:
+    -
+      name: nid
+      selector: nid
+    -
+      name: uuid
+      selector: uuid
+    -
+      name: title
+      selector: title
+    -
+      name: status
+      selector: status
+    -
+      name: created
+      selector: created
+    -
+      name: changed
+      selector: changed
+    -
+      name: body_value
+      selector: fields/body/0/value
+    -
+      name: body_summary
+      selector: fields/body/0/summary
+    -
+      name: url
+      selector: fields/field_url_s/0/uri
+    -
+      name: start_date
+      selector: fields/field_start_date/0
+    -
+      name: adoptability_dimensions
+      selector: fields/field_adoptability_dimensions/0
+    -
+      name: adoption_description
+      selector: fields/field_adoption_description/0
+    -
+      name: bib_citation
+      selector: fields/field_bib_citation_of_pub/0
+    -
+      name: city
+      selector: fields/field_city/0
+    -
+      name: grassroots_narrative
+      selector: fields/field_grassroots_innovation_narr/0
+    -
+      name: identifying_feature
+      selector: fields/field_identifying_feature/0
+    -
+      name: innovative_narrative
+      selector: fields/field_innovative_elements_narrat/0
+    -
+      name: readiness_description
+      selector: fields/field_readiness_description/0
+    -
+      name: use_cases_description
+      selector: fields/field_use_cases_description/0
+    -
+      name: is_grassroots
+      selector: fields/field_if_grassroots/0
+    -
+      name: allow_ai_update
+      selector: fields/field_allow_ai_update/0
+    -
+      name: allow_ai_if_empty
+      selector: fields/field_allow_ai_update_if_empty/0
+    -
+      name: allow_overwrite_by_origin
+      selector: fields/field_allow_overwriting_by_origi/0
+    -
+      name: allow_overwrite_if_empty
+      selector: fields/field_allow_overwr_if_empty/0
+    -
+      name: start_year
+      selector: fields/field_start_year/0
+    -
+      name: ai_enriched_description
+      selector: fields/field_ai_enriched_description/0/value
+    -
+      name: curation_notes
+      selector: fields/field_curation_notes/0/value
+    -
+      name: shorter_description
+      selector: fields/field_shorter_description/0/value
+    -
+      name: field_actual_users
+      selector: fields/field_actual_users
+    -
+      name: field_long_term_beneficiaries
+      selector: fields/field_long_term_beneficiaries
+    -
+      name: field_prospective_users
+      selector: fields/field_prospective_users
+    -
+      name: field_adoption_level
+      selector: fields/field_adoption_level
+    -
+      name: field_challenges_addressed
+      selector: fields/field_challenges_addressed
+    -
+      name: field_form_of_innovation
+      selector: fields/field_form_of_innovation
+    -
+      name: field_geo_scale
+      selector: fields/field_geo_scale
+    -
+      name: field_innovation_stage
+      selector: fields/field_innovation_stage
+    -
+      name: field_innovation_type
+      selector: fields/field_innovation_type
+    -
+      name: field_innovative_features
+      selector: fields/field_innovative_features
+    -
+      name: field_investment_type
+      selector: fields/field_investment_type
+    -
+      name: field_languages
+      selector: fields/field_languages
+    -
+      name: field_readiness_level
+      selector: fields/field_readiness_level
+    -
+      name: field_impact_sdgs
+      selector: fields/field_impact_sdgs
+    -
+      name: field_thematic_area
+      selector: fields/field_thematic_area
+    -
+      name: field_use_cases
+      selector: fields/field_use_cases
+    -
+      name: field_use_case_image
+      selector: fields/field_use_case_image
+    -
+      name: derived_from
+      selector: resolved/derived_from
+    -
+      name: country_origin
+      selector: resolved/country_origin
+    -
+      name: countries_adoption
+      selector: resolved/countries_adoption
+    -
+      name: region
+      selector: resolved/region
+    -
+      name: owner
+      selector: resolved/owner
+    -
+      name: partners
+      selector: resolved/partners
+    -
+      name: sponsors
+      selector: resolved/sponsors
+    -
+      name: grassroot_partner
+      selector: resolved/grassroot_partner
+    -
+      name: collection
+      selector: resolved/collection
+    -
+      name: record_status
+      selector: resolved/record_status
+    -
+      name: state
+      selector: resolved/state
+    -
+      name: revision_log
+      selector: resolved/revision_log
+  ids:
+    nid:
+      type: integer
+process:
+  type:
+    plugin: default_value
+    default_value: atio_innovation
+  langcode:
+    plugin: default_value
+    default_value: en
+  uid:
+    plugin: default_value
+    default_value: 1
+  uuid: uuid
+  title:
+    plugin: substr
+    source: title
+    length: 255
+  status: status
+  created: created
+  changed: changed
+  revision_log: revision_log
+  field_state: state
+  og_audience:
+    plugin: skip_on_empty
+    method: row
+    source: collection
+    message: 'No collection for this production data source'
+  body/value: body_value
+  body/summary: body_summary
+  body/format: constants/DEFAULT_FORMAT
+  atio_url/uri: url
+  atio_start_date:
+    -
+      plugin: skip_on_empty
+      method: process
+      source: start_date
+    -
+      plugin: str_replace
+      regex: true
+      search: '/^(\d{4}-\d{2}-\d{2})$/'
+      replace: '$1T12:00:00'
+  atio_adoptability_dimensions: adoptability_dimensions
+  atio_adoption_description: adoption_description
+  atio_bib_citation: bib_citation
+  atio_city: city
+  atio_grassroots_narrative: grassroots_narrative
+  atio_identifying_feature: identifying_feature
+  atio_innovative_narrative: innovative_narrative
+  atio_readiness_description: readiness_description
+  atio_use_cases_description: use_cases_description
+  atio_is_grassroots: is_grassroots
+  atio_allow_ai_update: allow_ai_update
+  atio_allow_ai_if_empty: allow_ai_if_empty
+  atio_allow_overwrite_by_origin: allow_overwrite_by_origin
+  atio_allow_overwrite_if_empty: allow_overwrite_if_empty
+  atio_start_year: start_year
+  atio_ai_enriched_description/value: ai_enriched_description
+  atio_ai_enriched_description/format: constants/DEFAULT_FORMAT
+  atio_curation_notes/value: curation_notes
+  atio_curation_notes/format: constants/DEFAULT_FORMAT
+  atio_shorter_description/value: shorter_description
+  atio_shorter_description/format: constants/DEFAULT_FORMAT
+  atio_record_status:
+    plugin: entity_lookup
+    source: record_status
+    entity_type: taxonomy_term
+    bundle_key: vid
+    bundle: sti_record_status
+    value_key: name
+    ignore_case: true
+  atio_derived_from: derived_from
+  atio_country_origin: country_origin
+  atio_countries_adoption: countries_adoption
+  atio_region: region
+  atio_owner: owner
+  atio_partners: partners
+  atio_sponsors: sponsors
+  atio_grassroot_partner: grassroot_partner
+  atio_actual_users:
+    -
+      plugin: get
+      source: field_actual_users
+    -
+      plugin: migration_lookup
+      migration: atio_actor_types_terms
+      no_stub: true
+  atio_long_term_beneficiaries:
+    -
+      plugin: get
+      source: field_long_term_beneficiaries
+    -
+      plugin: migration_lookup
+      migration: atio_actor_types_terms
+      no_stub: true
+  atio_prospective_users:
+    -
+      plugin: get
+      source: field_prospective_users
+    -
+      plugin: migration_lookup
+      migration: atio_actor_types_terms
+      no_stub: true
+  atio_adoption_level:
+    -
+      plugin: get
+      source: field_adoption_level
+    -
+      plugin: migration_lookup
+      migration: atio_adoption_levels_terms
+      no_stub: true
+  atio_challenges_addressed:
+    -
+      plugin: get
+      source: field_challenges_addressed
+    -
+      plugin: migration_lookup
+      migration: atio_challenges_terms
+      no_stub: true
+  atio_form_of_innovation:
+    -
+      plugin: get
+      source: field_form_of_innovation
+    -
+      plugin: migration_lookup
+      migration: atio_innovation_forms_terms
+      no_stub: true
+  atio_geo_scale:
+    -
+      plugin: get
+      source: field_geo_scale
+    -
+      plugin: migration_lookup
+      migration: geographic_scope_terms
+      no_stub: true
+  atio_innovation_stage:
+    -
+      plugin: get
+      source: field_innovation_stage
+    -
+      plugin: migration_lookup
+      migration: atio_innovation_stages_terms
+      no_stub: true
+  atio_innovation_type:
+    -
+      plugin: get
+      source: field_innovation_type
+    -
+      plugin: migration_lookup
+      migration: atio_innovation_types_terms
+      no_stub: true
+  atio_innovative_features:
+    -
+      plugin: get
+      source: field_innovative_features
+    -
+      plugin: migration_lookup
+      migration: atio_innovative_features_terms
+      no_stub: true
+  atio_investment_type:
+    -
+      plugin: get
+      source: field_investment_type
+    -
+      plugin: migration_lookup
+      migration: atio_investment_types_terms
+      no_stub: true
+  atio_languages:
+    -
+      plugin: get
+      source: field_languages
+    -
+      plugin: migration_lookup
+      migration: languages_terms
+      no_stub: true
+  atio_readiness_level:
+    -
+      plugin: get
+      source: field_readiness_level
+    -
+      plugin: migration_lookup
+      migration: atio_readiness_levels_terms
+      no_stub: true
+  atio_sdg_targets:
+    -
+      plugin: get
+      source: field_impact_sdgs
+    -
+      plugin: migration_lookup
+      migration: sdg_targets_terms
+      no_stub: true
+  atio_thematic_area:
+    -
+      plugin: get
+      source: field_thematic_area
+    -
+      plugin: migration_lookup
+      migration: atio_themes_terms
+      no_stub: true
+  atio_use_cases:
+    -
+      plugin: get
+      source: field_use_cases
+    -
+      plugin: migration_lookup
+      migration: atio_use_cases_terms
+      no_stub: true
+  atio_use_case_image:
+    -
+      plugin: get
+      source: field_use_case_image
+    -
+      plugin: migration_lookup
+      migration: atio_use_cases_terms
+      no_stub: true
+destination:
+  plugin: 'entity:node'
+  default_bundle: atio_innovation
+idMap: {  }
+migration_dependencies:
+  required: {  }
+  optional:
+    - atio_actor_types_terms
+    - atio_adoption_levels_terms
+    - atio_challenges_terms
+    - atio_innovation_forms_terms
+    - atio_innovation_stages_terms
+    - atio_innovation_types_terms
+    - atio_innovative_features_terms
+    - atio_investment_types_terms
+    - atio_readiness_levels_terms
+    - atio_themes_terms
+    - atio_use_cases_terms
+    - geographic_scope_terms
+    - languages_terms
+    - sdg_targets_terms

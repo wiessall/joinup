@@ -5,10 +5,15 @@ dependencies:
   config:
     - field.storage.node.atio_region
     - node.type.atio_innovation
-    - taxonomy.vocabulary.geographic_regions
+    - taxonomy.vocabulary.fao_spatial
+  module:
+    - tmgmt_content
   enforced:
     module:
       - atio
+third_party_settings:
+  tmgmt_content:
+    excluded: false
 id: node.atio_innovation.atio_region
 field_name: atio_region
 entity_type: node
@@ -23,10 +28,10 @@ settings:
   handler: 'default:taxonomy_term'
   handler_settings:
     target_bundles:
-      geographic_regions: geographic_regions
+      fao_spatial: fao_spatial
     sort:
       field: name
       direction: ASC
     auto_create: false
-    auto_create_bundle: ''
+    auto_create_bundle: fao_spatial
 field_type: entity_reference

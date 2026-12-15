@@ -11,6 +11,7 @@ dependencies:
     - field.storage.node.atio_adoption_level
     - field.storage.node.atio_challenges_addressed
     - field.storage.node.atio_country_origin
+    - field.storage.node.atio_derived_from
     - field.storage.node.atio_form_of_innovation
     - field.storage.node.atio_innovation_stage
     - field.storage.node.atio_innovation_type
@@ -171,6 +172,14 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.atio_country_origin
+  atio_derived_from:
+    label: 'Derived from'
+    datasource_id: 'entity:node'
+    property_path: atio_derived_from
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.atio_derived_from
   atio_form_of_innovation:
     label: 'Form of innovation'
     datasource_id: 'entity:node'
