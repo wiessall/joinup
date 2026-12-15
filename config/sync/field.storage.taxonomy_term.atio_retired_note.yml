@@ -1,0 +1,22 @@
+uuid: e18b699d-f089-411a-9ada-cd463f3a5968
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+  enforced:
+    module:
+      - atio_facets
+id: taxonomy_term.atio_retired_note
+field_name: atio_retired_note
+entity_type: taxonomy_term
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

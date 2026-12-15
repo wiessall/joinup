@@ -1,0 +1,26 @@
+uuid: b22d04ee-f0d4-4709-b5dd-3e76051cc1d8
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: NgrWTtPx3WYY47ckYPR2jalHGCgYYe98M52BI-AuWM4
+id: taxonomy_term.atio_source_status
+field_name: atio_source_status
+entity_type: taxonomy_term
+type: string
+settings:
+  max_length: 255
+  is_ascii: false
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,11 @@
+langcode: en
+status: true
+dependencies:
+  enforced:
+    module:
+      - atio_facets
+name: 'ATIO facet: Application area'
+vid: atio_facet_application_area
+description: 'The commodity or product area the innovation applies to. Imported from ATIO’s vocabulary register; do not edit terms by hand.'
+weight: 0
+new_revision: false

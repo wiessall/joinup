@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_label_full
+    - taxonomy.vocabulary.atio_facet_output_property
+  enforced:
+    module:
+      - atio_facets
+id: taxonomy_term.atio_facet_output_property.atio_label_full
+field_name: atio_label_full
+entity_type: taxonomy_term
+bundle: atio_facet_output_property
+label: 'Full label'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

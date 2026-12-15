@@ -1,0 +1,24 @@
+uuid: 29ed204b-6758-4f6c-b6de-ba12027bf2e2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_former_labels
+    - taxonomy.vocabulary.atio_facet_use_case
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: z8VFj7NAgnHPoPhgGqhk3lTr5MxFsQLCWIzFDmgLamw
+id: taxonomy_term.atio_facet_use_case.atio_former_labels
+field_name: atio_former_labels
+entity_type: taxonomy_term
+bundle: atio_facet_use_case
+label: 'Former labels'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

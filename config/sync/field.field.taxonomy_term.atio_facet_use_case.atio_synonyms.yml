@@ -1,0 +1,24 @@
+uuid: 79ad0f80-b00a-460e-abe8-7ca4e32c6be5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_synonyms
+    - taxonomy.vocabulary.atio_facet_use_case
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: Bw5qD8EyzJnhDf88wdk640_dVOGof13FHOdpA3bMd5Q
+id: taxonomy_term.atio_facet_use_case.atio_synonyms
+field_name: atio_synonyms
+entity_type: taxonomy_term
+bundle: atio_facet_use_case
+label: Synonyms
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

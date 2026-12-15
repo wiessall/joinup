@@ -1,0 +1,9 @@
+# A facet term by its notation, for links from outside (the family browser):
+# /collection/atio/taxonomy/term/M1.4 leads to the page of that term.
+atio_facets.term_by_notation:
+  path: '/collection/atio/taxonomy/term/{notation}'
+  defaults:
+    _controller: '\Drupal\atio_facets\Controller\TermController::byNotation'
+  requirements:
+    _permission: 'access content'
+    notation: '[A-Za-z][A-Za-z0-9.]*'

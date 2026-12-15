@@ -1,0 +1,19 @@
+# css/browser.css is not listed: js/browser.js loads it inside the browser's
+# shadow root, so it never touches the portal theme.
+browser:
+  css:
+    component:
+      css/host.css: {}
+  js:
+    js/registry-data.js: {}
+    js/app/core.js: {}
+    js/app/detail.js: {}
+    js/app/registry.js: {}
+    js/app/explore.js: {}
+    js/app/map.js: {}
+    js/app/dialogs.js: {}
+    js/app/app.js: {}
+    js/browser.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings

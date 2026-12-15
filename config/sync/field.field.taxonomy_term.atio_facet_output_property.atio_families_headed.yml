@@ -1,0 +1,28 @@
+uuid: 06fb1b2f-6af7-49a5-8a1e-29602a422ec5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_families_headed
+    - taxonomy.vocabulary.atio_facet_output_property
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: n_ncD51LfAEimSRGE0bDhywgR7PsZXtTvN_wJxRT3AI
+id: taxonomy_term.atio_facet_output_property.atio_families_headed
+field_name: atio_families_headed
+entity_type: taxonomy_term
+bundle: atio_facet_output_property
+label: 'Families headed'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: null
+  max: null
+  prefix: ''
+  suffix: ''
+field_type: integer

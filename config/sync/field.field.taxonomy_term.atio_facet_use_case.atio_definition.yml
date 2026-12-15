@@ -1,0 +1,24 @@
+uuid: 5e8c23c0-2925-46df-b710-32fade24a5a6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_definition
+    - taxonomy.vocabulary.atio_facet_use_case
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: 4nA8KzJXl9HXF8mx6koAb65Jq151VQ4lHrua8Ny72to
+id: taxonomy_term.atio_facet_use_case.atio_definition
+field_name: atio_definition
+entity_type: taxonomy_term
+bundle: atio_facet_use_case
+label: Definition
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

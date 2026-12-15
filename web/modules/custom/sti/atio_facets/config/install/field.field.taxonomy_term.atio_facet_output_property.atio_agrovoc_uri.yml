@@ -1,0 +1,21 @@
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_agrovoc_uri
+    - taxonomy.vocabulary.atio_facet_output_property
+  enforced:
+    module:
+      - atio_facets
+id: taxonomy_term.atio_facet_output_property.atio_agrovoc_uri
+field_name: atio_agrovoc_uri
+entity_type: taxonomy_term
+bundle: atio_facet_output_property
+label: 'AGROVOC concept'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: uri

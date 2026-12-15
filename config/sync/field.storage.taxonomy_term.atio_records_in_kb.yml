@@ -1,0 +1,25 @@
+uuid: 38d1f3d8-d312-4704-88b4-06b26a9bcb99
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: CKcSG1Y-7WF1-M2oBZF6IxlQAOmkQllXDA5W-yxHAqs
+id: taxonomy_term.atio_records_in_kb
+field_name: atio_records_in_kb
+entity_type: taxonomy_term
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,24 @@
+uuid: 45ee8ad5-7dae-45c0-b3d2-bb7da5566a12
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.taxonomy_term.atio_source_status
+    - taxonomy.vocabulary.atio_facet_use_case
+  enforced:
+    module:
+      - atio_facets
+_core:
+  default_config_hash: xwfN6WU8H7ZLj4R4pu7Jt1WvDFiuOkmz8ydFMAg-uCo
+id: taxonomy_term.atio_facet_use_case.atio_source_status
+field_name: atio_source_status
+entity_type: taxonomy_term
+bundle: atio_facet_use_case
+label: 'Status in ATIO’s register'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string
