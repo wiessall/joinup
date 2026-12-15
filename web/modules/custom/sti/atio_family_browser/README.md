@@ -50,8 +50,8 @@ families of the registry, so its numbers are higher (1,331 at level 1).
 | Data | Source |
 |---|---|
 | Terms | The six facet vocabularies of `atio_facets`, filled by the migration `atio_facet_terms` (vocabulary register) |
-| Families | `data/innovation_families.csv`, read on request |
-| Records and their facet values | `data/innovation_facet_assignments.csv`, read on request |
+| Families | `innovation_families.csv`, read on request |
+| Records and their facet values | `innovation_facet_assignments.csv`, read on request |
 
 The families and records are not stored in the portal: no entities, no
 tables, no URIs. The controller reads the columns the browser uses and fails
@@ -72,21 +72,32 @@ renumbers a term, the family comes in the next release under a new notation.
 Which records belong to a family, and the example records of a term, are
 worked out in the page from the facet values of the records
 (`js/registry-data.js`). When the innovations of the portal carry facet
-values, the records can come from them instead of the table.
+values, the records can come from them instead of the file.
 
 ## A new release
 
-ATIO curates and checks the release; the portal only loads it.
+ATIO's script rebuilds the families from the facet values of the knowledge
+base and checks them against the specification; the portal only serves the
+result.
 
-1. Replace the two files in `data/` and the vocabulary register in
-   `atio_facets/data/`, in the same commit, so that terms and families always
-   come from the same release.
-2. Set the release number and date, and the name of the register file, in
-   `migrate_plus.migration_group.atio_facets` and
-   `migrate_plus.migration.atio_facet_terms`.
-3. After deployment:
+On a server the two files are read from the folder set in `settings.php`, so
+that a rebuild needs no deployment:
+
+    $settings['atio_family_browser_data_directory'] = 'private://atio_registry';
+
+Without that setting the module's `data/` folder is read (local work, tests).
+
+1. Copy `innovation_families.csv` and `innovation_facet_assignments.csv` into
+   that folder.
+2. If the facet vocabularies changed too: replace the register in
+   `atio_facets/data/`, set the release number and date and the name of the
+   register file in `migrate_plus.migration_group.atio_facets` and
+   `migrate_plus.migration.atio_facet_terms`, deploy, then
 
        drush migrate:import atio_facet_terms --update
+
+3. Then, in every case:
+
        drush cache:tags atio_family_browser
 
 Do not run the term migration with `--delete`: once innovations refer to
@@ -102,7 +113,7 @@ as retired in the register instead.
   `css/host.css` lets the host use the full window width.
 - **Data** (`src/Controller/BrowserController.php`). Fixed endpoints without
   parameters, as in `sti_graph_explorer`. Terms are read from the
-  vocabularies, families and records from the files in `data/`; the records
+  vocabularies, families and records from the release files; the records
   are returned as columns and rows.
 - **Application** (`js/app/`), one file per part:
 

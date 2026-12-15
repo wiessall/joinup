@@ -134,9 +134,12 @@ final class BrowserController extends ControllerBase {
    * {@inheritdoc}
    */
   public static function create(ContainerInterface $container): self {
+    // Families are rebuilt after every bulk import, so on a server the files
+    // live outside the code: $settings['atio_family_browser_data_directory'].
     return new self(
       $container->get('asset.query_string'),
-      $container->getParameter('app.root') . '/' . $container->get('extension.list.module')->getPath('atio_family_browser') . '/data',
+      $container->get('settings')->get('atio_family_browser_data_directory')
+        ?? $container->getParameter('app.root') . '/' . $container->get('extension.list.module')->getPath('atio_family_browser') . '/data',
     );
   }
 
