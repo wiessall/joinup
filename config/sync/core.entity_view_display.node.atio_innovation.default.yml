@@ -1270,11 +1270,13 @@ hidden:
   atio_start_date: true
   atio_start_year: true
   atio_thematic_area: true
+  atio_url: true
   atio_use_case_image: true
   atio_use_cases: true
   atio_use_cases_description: true
   atio_view_switch: true
   body: true
+  field_state: true
   langcode: true
   links: true
   og_audience: true

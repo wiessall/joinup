@@ -37,4 +37,3 @@ settings:
     auto_create: false
     auto_create_bundle: atio_challenges
 field_type: entity_reference
-
