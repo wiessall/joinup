@@ -7,6 +7,7 @@ dependencies:
   module:
     - joinup_core
     - joinup_group
+    - node
     - og
   theme:
     - fao_lean
@@ -39,3 +40,10 @@ visibility:
     negate: true
     routes:
       - entity.node.edit_form
+  'entity_bundle:node':
+    id: 'entity_bundle:node'
+    negate: false
+    context_mapping:
+      node: '@joinup_release.release_route_context:release'
+    bundles:
+      collection: collection

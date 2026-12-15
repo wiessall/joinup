@@ -1,3 +1,9 @@
+twocol_50_50:
+  version: VERSION
+  css:
+    theme:
+      layouts/twocol-50-50/twocol_50_50.css: {}
+
 twocol_60_40:
   version: VERSION
   css:

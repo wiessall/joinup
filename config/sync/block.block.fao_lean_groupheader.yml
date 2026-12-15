@@ -4,6 +4,7 @@ status: true
 dependencies:
   module:
     - joinup_group
+    - og
   theme:
     - fao_lean
 _core:
@@ -21,4 +22,12 @@ settings:
   provider: joinup_group
   context_mapping:
     og: '@og.context:og'
-visibility: {  }
+visibility:
+  og_group_type:
+    id: og_group_type
+    negate: false
+    context_mapping:
+      og: '@node.node_route_context:node'
+    group_types:
+      node-collection: node-collection
+      node-solution: node-solution

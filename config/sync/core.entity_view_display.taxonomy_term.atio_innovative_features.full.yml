@@ -1,0 +1,73 @@
+uuid: a0637e1a-b1a3-4d6a-a97d-a0382d3a4cff
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.taxonomy_term.full
+    - taxonomy.vocabulary.atio_innovative_features
+    - views.view.taxonomy_term
+  module:
+    - layout_builder
+    - layout_discovery
+    - views
+third_party_settings:
+  layout_builder:
+    enabled: true
+    allow_custom: false
+    sections:
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Top
+        components: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_twocol_section
+        layout_settings:
+          label: 'Term details and content'
+          column_widths: 33-67
+        components:
+          e2602700-cee2-4d87-b0bd-b3da2ce5882a:
+            uuid: e2602700-cee2-4d87-b0bd-b3da2ce5882a
+            region: first
+            configuration:
+              id: 'field_block:taxonomy_term:atio_innovative_features:description'
+              label_display: '0'
+              context_mapping:
+                entity: layout_builder.entity
+              formatter:
+                type: text_default
+                label: hidden
+                settings: {  }
+                third_party_settings: {  }
+            weight: 0
+            additional: {  }
+          3d7a402f-858a-4609-a36c-d5943ca41697:
+            uuid: 3d7a402f-858a-4609-a36c-d5943ca41697
+            region: second
+            configuration:
+              id: 'views_block:taxonomy_term-block_1'
+              label: 'Taxonomy term content'
+              label_display: '0'
+              provider: views
+              context_mapping: {  }
+            weight: 0
+            additional: {  }
+        third_party_settings: {  }
+      -
+        layout_id: layout_onecol
+        layout_settings:
+          label: Bottom
+        components: {  }
+        third_party_settings: {  }
+id: taxonomy_term.atio_innovative_features.full
+targetEntityType: taxonomy_term
+bundle: atio_innovative_features
+mode: full
+content: {  }
+hidden:
+  description: true
+  langcode: true
+  search_api_excerpt: true
+  term_uri: true
+  uuid: true

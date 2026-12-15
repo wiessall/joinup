@@ -35,7 +35,7 @@ class EntityReferenceTagsInlineFormatter extends EntityReferenceLabelFormatter {
     foreach (array_keys($elements) as $delta) {
       $items[$delta]->_attributes = array_merge(
         (array) ($items[$delta]->_attributes ?? []),
-        ['class' => ['d-inline', 'small', 'tags-inline', 'text-decoration-none']]
+        ['class' => ['d-inline', 'tags-inline', 'text-decoration-none']]
       );
     }
 

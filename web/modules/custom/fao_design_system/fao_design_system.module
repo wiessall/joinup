@@ -15,3 +15,120 @@ function fao_design_system_element_info_alter(array &$info): void {
     array_unshift($info['component']['#pre_render'], [ComponentVariant::class, 'preRender']);
   }
 }
+
+/**
+ * Implements hook_preprocess_HOOK() for block.
+ *
+ * The grassroot formatter cannot see the Layout Builder block title. Copy
+ * that title next to the leaf, and do not also print it as the block heading.
+ */
+function fao_design_system_preprocess_block(array &$variables): void {
+  $config = $variables['configuration'] ?? [];
+  if (($config['formatter']['type'] ?? NULL) !== 'fao_grassroot_indicator') {
+    return;
+  }
+  $label = trim((string) ($config['label'] ?? ''));
+  if ($label !== '' && isset($variables['content']) && is_array($variables['content'])) {
+    _fao_design_system_grassroot_label($variables['content'], $label);
+  }
+  $variables['label'] = '';
+}
+
+/**
+ * Sets the Layout Builder title on grassroot indicator elements.
+ */
+function _fao_design_system_grassroot_label(array &$build, string $label): void {
+  if (!empty($build['#grassroot_indicator'])) {
+    $build['#context']['label'] = $label;
+    return;
+  }
+  foreach ($build as $key => &$child) {
+    if ($key === '#context' || !is_array($child) || (is_string($key) && str_starts_with($key, '#'))) {
+      continue;
+    }
+    _fao_design_system_grassroot_label($child, $label);
+  }
+}
+
+/**
+ * Layouts whose administrative label is printed with block-title.
+ */
+function _fao_design_system_section_title_layouts(): array {
+  return [
+    'layout_onecol',
+    'layout_twocol_section',
+    'layout_threecol_section',
+    'layout_fourcol_section',
+    'joinup_layout_twocol_50_50',
+  ];
+}
+
+/**
+ * Implements hook_form_FORM_ID_alter().
+ *
+ * The configure-section route is an admin route, so this cannot live in a
+ * front-end theme.
+ */
+function fao_design_system_form_layout_builder_configure_section_alter(array &$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $form_object = $form_state->getFormObject();
+  if (!$form_object instanceof \Drupal\layout_builder\Form\ConfigureSectionForm) {
+    return;
+  }
+  if (!in_array($form_object->getCurrentLayout()->getPluginId(), _fao_design_system_section_title_layouts(), TRUE)) {
+    return;
+  }
+
+  $settings = $form_object->getCurrentSection()->getLayoutSettings();
+  $form['layout_settings']['label']['#title'] = t('Section title');
+  $form['layout_settings']['label']['#description'] = t('Also used as the name of this section in the layout editor.');
+  $form['layout_settings']['title_display'] = [
+    '#type' => 'checkbox',
+    '#title' => t('Display title'),
+    '#default_value' => !empty($settings['title_display']),
+  ];
+  $form['layout_settings']['title_variant'] = [
+    '#type' => 'select',
+    '#title' => t('Title style'),
+    '#options' => [
+      'default' => t('Default'),
+      'highlight' => t('Highlight'),
+      'subtitle' => t('Subtitle'),
+      'subtitle-small' => t('Subtitle small'),
+    ],
+    '#default_value' => $settings['title_variant'] ?? 'default',
+    '#states' => [
+      'visible' => [
+        ':input[name="layout_settings[title_display]"]' => ['checked' => TRUE],
+      ],
+    ],
+  ];
+  $form['layout_settings']['left_bar'] = [
+    '#type' => 'checkbox',
+    '#title' => t('Left bar'),
+    '#description' => t('Gray bar on the left, same as the definition list.'),
+    '#default_value' => !empty($settings['left_bar']),
+  ];
+  $form['#submit'][] = 'fao_design_system_layout_section_title_submit';
+}
+
+/**
+ * Stores the title style. Core only persists the administrative label.
+ */
+function fao_design_system_layout_section_title_submit(array &$form, \Drupal\Core\Form\FormStateInterface $form_state): void {
+  $form_object = $form_state->getFormObject();
+  if (!$form_object instanceof \Drupal\layout_builder\Form\ConfigureSectionForm) {
+    return;
+  }
+  $layout = $form_object->getCurrentLayout();
+  if (!in_array($layout->getPluginId(), _fao_design_system_section_title_layouts(), TRUE)) {
+    return;
+  }
+
+  $configuration = $layout->getConfiguration();
+  $configuration['title_display'] = (bool) $form_state->getValue(['layout_settings', 'title_display']);
+  $configuration['title_variant'] = $form_state->getValue(['layout_settings', 'title_variant']) ?? 'default';
+  $configuration['left_bar'] = (bool) $form_state->getValue(['layout_settings', 'left_bar']);
+  $layout->setConfiguration($configuration);
+  $form_object->getCurrentSection()->setLayoutSettings($configuration);
+  \Drupal::service('layout_builder.tempstore_repository')->set($form_object->getSectionStorage());
+}
