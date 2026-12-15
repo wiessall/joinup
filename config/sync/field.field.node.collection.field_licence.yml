@@ -5,8 +5,7 @@ dependencies:
   config:
     - field.storage.node.field_licence
     - node.type.collection
-    - taxonomy.vocabulary.atio_challenges
-    - taxonomy.vocabulary.atio_themes
+    - taxonomy.vocabulary.licences
   module:
     - rdf_sync
     - tmgmt_content
@@ -31,11 +30,11 @@ settings:
   handler: 'default:taxonomy_term'
   handler_settings:
     target_bundles:
-      atio_challenges: atio_challenges
-      atio_themes: atio_themes
+      licences: licences
     sort:
       field: name
       direction: asc
     auto_create: false
     auto_create_bundle: atio_challenges
 field_type: entity_reference
+
