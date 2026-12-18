@@ -12,6 +12,7 @@ dependencies:
     - field.field.node.owner.field_quality_assessment
     - field.field.node.owner.field_record_status
     - field.field.node.owner.field_state
+    - field.field.node.owner.field_variant
     - field.field.node.owner.related_content
     - field.field.node.owner.webpage
     - node.type.owner
@@ -98,6 +99,7 @@ hidden:
   field_ai_proposal: true
   field_quality_assessment: true
   field_record_status: true
+  field_variant: true
   langcode: true
   links: true
   private_message_link: true

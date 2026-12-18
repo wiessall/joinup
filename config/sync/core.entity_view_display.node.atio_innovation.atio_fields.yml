@@ -1975,6 +1975,12 @@ hidden:
   atio_country_origin: true
   atio_curation_notes: true
   atio_derived_from: true
+  atio_facet_application_area: true
+  atio_facet_approach: true
+  atio_facet_form_type: true
+  atio_facet_method: true
+  atio_facet_output_property: true
+  atio_facet_use_case: true
   atio_fields_view: true
   atio_form_of_innovation: true
   atio_geo_scale: true
