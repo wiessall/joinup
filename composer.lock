@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "70e77a4c46c5e63a2cdfbed616629945",
+    "content-hash": "8e08a910c4b710c77b4437ca3c2cf8c8",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -3034,6 +3034,144 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/changed_fields"
             }
+        },
+        {
+            "name": "drupal/charts",
+            "version": "5.2.4",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/charts.git",
+                "reference": "5.2.4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/charts-5.2.4.zip",
+                "reference": "5.2.4",
+                "shasum": "ca1652b3183576292b5fd5092a9e9e0754b59195"
+            },
+            "require": {
+                "drupal/core": "^10.3 || ^11 || ^12"
+            },
+            "require-dev": {
+                "drupal/charts_api_example": "*",
+                "drupal/charts_billboard": "*",
+                "drupal/charts_chartjs": "*",
+                "drupal/charts_google": "*",
+                "drupal/charts_highcharts": "*"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "5.2.4",
+                    "datestamp": "1789402685",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Daniel Cothran (andileco)",
+                    "homepage": "https://www.drupal.org/u/andileco",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Nia Kathoni (nikathone)",
+                    "homepage": "https://www.drupal.org/u/nikathone",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Nate Lampton (quicksketch)",
+                    "homepage": "https://www.drupal.org/u/quicksketch",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "brmassa",
+                    "homepage": "https://www.drupal.org/u/brmassa",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Rafal W (kenorb)",
+                    "homepage": "https://www.drupal.org/u/kenorb",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Pierre Vriens (pierrevriens)",
+                    "homepage": "https://www.drupal.org/u/pierrevriens",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Majali (rashad612)",
+                    "homepage": "https://www.drupal.org/u/rashad612",
+                    "role": "Maintainer"
+                }
+            ],
+            "description": "A charting API for Drupal that provides chart elements and integration with Views",
+            "homepage": "https://drupal.org/project/charts",
+            "support": {
+                "source": "https://git.drupalcode.org/project/charts",
+                "issues": "https://www.drupal.org/project/issues/charts?version=all_5.1.*",
+                "docs": "https://www.drupal.org/docs/contributed-modules/charts"
+            },
+            "published-time": "2026-09-14T16:17:44+00:00"
+        },
+        {
+            "name": "drupal/charts_plotly",
+            "version": "1.0.4",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/charts_plotly.git",
+                "reference": "1.0.4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/charts_plotly-1.0.4.zip",
+                "reference": "1.0.4",
+                "shasum": "e305bc67b6d7dfd0544b8b55075772601e3e3ab2"
+            },
+            "require": {
+                "drupal/charts": "^5.2.1",
+                "drupal/core": "^10.3 || ^11 || ^12",
+                "npm-asset/plotly.js-dist-min": "^3.2.0",
+                "oomphinc/composer-installers-extender": "^2"
+            },
+            "require-dev": {
+                "drupal/charts": "*",
+                "drupal/charts_api_example": "*"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.4",
+                    "datestamp": "1782145268",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "andileco",
+                    "homepage": "https://www.drupal.org/user/2054544"
+                }
+            ],
+            "description": "Charts module integration with Plotly.js.",
+            "homepage": "https://drupal.org/project/charts_plotly",
+            "support": {
+                "source": "https://git.drupalcode.org/project/charts_plotly",
+                "issues": "https://www.drupal.org/project/issues/charts_plotly"
+            },
+            "published-time": "2026-06-22T16:20:47+00:00"
         },
         {
             "name": "drupal/chosen",
@@ -6663,6 +6801,51 @@
             }
         },
         {
+            "name": "drupal/layout_builder_tabs",
+            "version": "1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/layout_builder_tabs.git",
+                "reference": "1.0.1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/layout_builder_tabs-1.0.1.zip",
+                "reference": "1.0.1",
+                "shasum": "a8ef9cd3e30b8d783098550d16694ca382d45e1e"
+            },
+            "require": {
+                "drupal/core": "^8 || ^9 || ^10 || ^11"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.1",
+                    "datestamp": "1713024091",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "mandclu",
+                    "homepage": "https://www.drupal.org/user/52136"
+                }
+            ],
+            "description": "Provides a layout to show blocks as a tabs set",
+            "homepage": "https://www.drupal.org/project/layout_builder_tabs",
+            "support": {
+                "source": "https://git.drupalcode.org/project/layout_builder_tabs"
+            },
+            "published-time": "2024-04-13T16:01:17+00:00"
+        },
+        {
             "name": "drupal/layout_custom_section_classes",
             "version": "1.0.6",
             "source": {
@@ -6908,6 +7091,88 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/mailsystem"
             }
+        },
+        {
+            "name": "drupal/maplibre",
+            "version": "1.0.1",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/maplibre.git",
+                "reference": "1.0.1"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/maplibre-1.0.1.zip",
+                "reference": "1.0.1",
+                "shasum": "f0faf80881a64db86b99f59ca151ea7599e3bd21"
+            },
+            "require": {
+                "drupal/core": "^11.2 || ^12"
+            },
+            "conflict": {
+                "drupal/overpass_api": "<1.0.0-rc1"
+            },
+            "require-dev": {
+                "drupal/csp": "^2.3",
+                "drupal/geofield": "^10.3",
+                "drupal/key": "^1.19",
+                "drupal/overpass_api": "^1.0@rc"
+            },
+            "suggest": {
+                "drupal/geofield": "Stores geometry on entities, which content sources and the Map Views style read.",
+                "drupal/key": "Required by the MapLibre Print submodule, for the print renderer's key.",
+                "drupal/overpass_api": "Required, at 1.0.0-rc1 or later, by the MapLibre Overpass submodule, for OpenStreetMap sources.",
+                "drupal/views_geojson": "Exposes content on this site as GeoJSON, which a source loads in the browser."
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.1",
+                    "datestamp": "1797095951",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Tyler Brown Cifu Shuster (tbcs)",
+                    "homepage": "https://www.drupal.org/u/tbcs",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "Jason P. Salter (jpsalter)",
+                    "homepage": "https://www.drupal.org/u/jpsalter",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "FivePaths, LLC",
+                    "homepage": "https://www.fivepaths.com",
+                    "role": "Supporting organization"
+                }
+            ],
+            "description": "Draws GeoJSON sources, cached and refreshed on cron, on MapLibre GL maps with a site-wide basemap, a legend and a table of features.",
+            "homepage": "https://www.drupal.org/project/maplibre",
+            "keywords": [
+                "Drupal",
+                "arcgis",
+                "geojson",
+                "map",
+                "maplibre",
+                "ogc",
+                "openstreetmap",
+                "wfs"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/maplibre",
+                "issues": "https://www.drupal.org/project/issues/maplibre"
+            },
+            "published-time": "2026-12-12T17:18:51+00:00"
         },
         {
             "name": "drupal/markdown_easy",
@@ -15797,6 +16062,19 @@
             "dist": {
                 "type": "tar",
                 "url": "https://registry.npmjs.org/@kurkle/color/-/color-0.3.4.tgz"
+            },
+            "type": "npm-asset",
+            "license": [
+                "MIT"
+            ]
+        },
+        {
+            "name": "npm-asset/plotly.js-dist-min",
+            "version": "3.7.0",
+            "dist": {
+                "type": "tar",
+                "url": "https://registry.npmjs.org/plotly.js-dist-min/-/plotly.js-dist-min-3.7.0.tgz",
+                "shasum": "89311fbc5dbb865832a947b9232443339372dbf4"
             },
             "type": "npm-asset",
             "license": [

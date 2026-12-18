@@ -1,0 +1,4 @@
+_core:
+  default_config_hash: cwHcGVwJ9sYJ5CgqAYUuujo-G10owwh2dwC_AngH-IE
+style_url: ''
+tiles_url: 'https://server.arcgisonline.com/arcgis/rest/services/world_imagery/mapserver/tile/{x}/{y}/{z}'

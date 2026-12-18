@@ -5,7 +5,9 @@
  * (same as threecol-section). Bootstrap grid nearest match: 58/42.
  */
 #}
-{% if content %}
+{% if is_empty %}
+  {% set discarded = content|render %}
+{% elseif content %}
   <div{{ attributes.addClass('joinup-layout', 'joinup-layout--twocol-60-40', 'row', 'g-3') }}>
     {% if content.top %}
       <div {{ region_attributes.top.addClass('layout__region', 'layout__region--top', 'col-12') }}>

@@ -1,0 +1,9 @@
+uuid: 3fc3d447-5420-41ed-8ccf-da6028e6eafb
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sPn-6BuOjCr7d2JnVwtH87ikWYJquAZ7HjmT9F4nZMY
+id: site
+label: 'Site map'
+layers: {  }

@@ -25,6 +25,7 @@ dependencies:
     - node.type.solution
     - responsive_image.styles.tile
   module:
+    - entity_form_field_label
     - svg_image_responsive
     - template_suggestion
     - text
@@ -35,19 +36,25 @@ bundle: solution
 mode: view_mode_tile
 content:
   description:
-    type: text_default
-    label: above
-    settings: {  }
-    third_party_settings: {  }
-    weight: 2
+    type: text_trimmed
+    label: hidden
+    settings:
+      trim_length: 150
+    third_party_settings:
+      entity_form_field_label:
+        new_label: ''
+        rewrite_label: 0
+      template_suggestion:
+        template_suggestion: ''
+    weight: 1
     region: content
   domain:
     type: entity_reference_label
-    label: above
+    label: hidden
     settings:
       link: true
     third_party_settings: {  }
-    weight: 3
+    weight: 2
     region: content
   logo:
     type: responsive_image
@@ -65,6 +72,11 @@ content:
       template_suggestion:
         template_suggestion: bare
     weight: 0
+    region: content
+  read_more:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
     region: content
 hidden:
   collections: true
@@ -94,7 +106,6 @@ hidden:
   pinned_in: true
   private_message_link: true
   published_at: true
-  read_more: true
   related_solution: true
   related_solutions: true
   releases_overview: true

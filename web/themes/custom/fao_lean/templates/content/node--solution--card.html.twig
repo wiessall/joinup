@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Owner in the card view mode -> FAO card SDC.
+ *
+ * Data comes from fao_lean_preprocess_node(), which reads Manage display > Card.
+ */
+#}
+{{ include('fao_design_system:card', {
+  attributes: attributes,
+  title: label,
+  url: url,
+  category: card.category,
+  contextual: [title_prefix, title_suffix],
+  media: card.media,
+  text: card.text,
+  card_extra: content|without('description'),
+}, false) }}

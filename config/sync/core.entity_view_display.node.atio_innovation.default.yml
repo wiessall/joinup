@@ -20,6 +20,12 @@ dependencies:
     - field.field.node.atio_innovation.atio_country_origin
     - field.field.node.atio_innovation.atio_curation_notes
     - field.field.node.atio_innovation.atio_derived_from
+    - field.field.node.atio_innovation.atio_facet_application_area
+    - field.field.node.atio_innovation.atio_facet_approach
+    - field.field.node.atio_innovation.atio_facet_form_type
+    - field.field.node.atio_innovation.atio_facet_method
+    - field.field.node.atio_innovation.atio_facet_output_property
+    - field.field.node.atio_innovation.atio_facet_use_case
     - field.field.node.atio_innovation.atio_form_of_innovation
     - field.field.node.atio_innovation.atio_geo_scale
     - field.field.node.atio_innovation.atio_grassroot_partner
@@ -48,10 +54,12 @@ dependencies:
     - field.field.node.atio_innovation.atio_start_date
     - field.field.node.atio_innovation.atio_start_year
     - field.field.node.atio_innovation.atio_thematic_area
+    - field.field.node.atio_innovation.atio_url
     - field.field.node.atio_innovation.atio_use_case_image
     - field.field.node.atio_innovation.atio_use_cases
     - field.field.node.atio_innovation.atio_use_cases_description
     - field.field.node.atio_innovation.body
+    - field.field.node.atio_innovation.field_state
     - field.field.node.atio_innovation.og_audience
     - node.type.atio_innovation
   module:
@@ -142,7 +150,7 @@ third_party_settings:
                 view_mode: view_mode
               formatter:
                 type: text_default
-                label: above
+                label: hidden
                 settings: {  }
                 third_party_settings:
                   entity_form_field_label:
@@ -183,31 +191,7 @@ third_party_settings:
                     field_label: true
                   template_suggestion:
                     template_suggestion: ''
-            weight: 2
-            additional: {  }
-          20e4ab8e-3f38-4323-a241-6425ae4726dc:
-            uuid: 20e4ab8e-3f38-4323-a241-6425ae4726dc
-            region: second
-            configuration:
-              id: 'field_block:node:atio_innovation:atio_form_of_innovation'
-              label: 'Form of innovation'
-              label_display: '0'
-              provider: layout_builder
-              context_mapping:
-                entity: layout_builder.entity
-                view_mode: view_mode
-              formatter:
-                type: entity_reference_label
-                label: above
-                settings:
-                  link: true
-                third_party_settings:
-                  entity_form_field_label:
-                    new_label: ''
-                    rewrite_label: 0
-                  template_suggestion:
-                    template_suggestion: ''
-            weight: 0
+            weight: 5
             additional: {  }
           aa761241-db5c-40ef-b414-34251a1f08e6:
             uuid: aa761241-db5c-40ef-b414-34251a1f08e6
@@ -231,7 +215,7 @@ third_party_settings:
                     rewrite_label: 0
                   template_suggestion:
                     template_suggestion: ''
-            weight: 1
+            weight: 4
             additional: {  }
           a221b7ab-48d9-42bf-befe-d7aca8f84a45:
             uuid: a221b7ab-48d9-42bf-befe-d7aca8f84a45
@@ -254,7 +238,55 @@ third_party_settings:
                     rewrite_label: 0
                   template_suggestion:
                     template_suggestion: ''
+            weight: 6
+            additional: {  }
+          fd5a631c-7b4b-42d6-b1e3-bf73adfaf5d4:
+            uuid: fd5a631c-7b4b-42d6-b1e3-bf73adfaf5d4
+            region: second
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_innovation_stage'
+              label: 'Innovation stage'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_tags_inline
+                label: above
+                settings:
+                  link: 1
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
             weight: 3
+            additional: {  }
+          20e4ab8e-3f38-4323-a241-6425ae4726dc:
+            uuid: 20e4ab8e-3f38-4323-a241-6425ae4726dc
+            region: second
+            configuration:
+              id: 'field_block:node:atio_innovation:atio_form_of_innovation'
+              label: 'Form of innovation'
+              label_display: '0'
+              provider: layout_builder
+              context_mapping:
+                entity: layout_builder.entity
+                view_mode: view_mode
+              formatter:
+                type: entity_reference_label
+                label: above
+                settings:
+                  link: true
+                third_party_settings:
+                  entity_form_field_label:
+                    new_label: ''
+                    rewrite_label: 0
+                  template_suggestion:
+                    template_suggestion: ''
+            weight: 2
             additional: {  }
         third_party_settings: {  }
       -
@@ -391,7 +423,7 @@ third_party_settings:
                 view_mode: view_mode
               formatter:
                 type: expand_collapse_formatter
-                label: above
+                label: hidden
                 settings:
                   trim_length: 300
                   default_state: collapsed
@@ -508,7 +540,7 @@ third_party_settings:
                 view_mode: view_mode
               formatter:
                 type: expand_collapse_formatter
-                label: above
+                label: hidden
                 settings:
                   trim_length: 300
                   default_state: collapsed
@@ -647,7 +679,7 @@ third_party_settings:
                 view_mode: view_mode
               formatter:
                 type: expand_collapse_formatter
-                label: above
+                label: hidden
                 settings:
                   trim_length: 150
                   default_state: collapsed
@@ -676,7 +708,7 @@ third_party_settings:
                 view_mode: view_mode
               formatter:
                 type: expand_collapse_formatter
-                label: above
+                label: hidden
                 settings:
                   trim_length: 150
                   default_state: collapsed
@@ -1241,6 +1273,12 @@ hidden:
   atio_country_origin: true
   atio_curation_notes: true
   atio_derived_from: true
+  atio_facet_application_area: true
+  atio_facet_approach: true
+  atio_facet_form_type: true
+  atio_facet_method: true
+  atio_facet_output_property: true
+  atio_facet_use_case: true
   atio_fields_view: true
   atio_form_of_innovation: true
   atio_geo_scale: true
