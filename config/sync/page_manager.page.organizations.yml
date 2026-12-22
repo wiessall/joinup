@@ -1,0 +1,12 @@
+uuid: 12a14d85-0716-4f95-99da-03f0b4fa5efc
+langcode: en
+status: true
+dependencies: {  }
+id: organizations
+label: Organizations
+description: ''
+use_admin_theme: false
+path: /organizations
+access_logic: and
+access_conditions: {  }
+parameters: {  }

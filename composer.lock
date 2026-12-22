@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8e08a910c4b710c77b4437ca3c2cf8c8",
+    "content-hash": "06364c7131ff7e0731330cb2e14f25b7",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -2249,6 +2249,63 @@
                 "source": "https://git.drupalcode.org/project/addtocal",
                 "issues": "https://www.drupal.org/project/issues/addtocal"
             }
+        },
+        {
+            "name": "drupal/ajax_loader",
+            "version": "2.1.7",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/ajax_loader.git",
+                "reference": "2.1.7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/ajax_loader-2.1.7.zip",
+                "reference": "2.1.7",
+                "shasum": "d0ee2ba7246fc72ec4defe10b16aadb9c64ffcb7"
+            },
+            "require": {
+                "drupal/core": "^10.3 || ^11 || ^12"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.1.7",
+                    "datestamp": "1795708037",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "mvogel",
+                    "homepage": "https://www.drupal.org/user/3319139"
+                },
+                {
+                    "name": "robin.ingelbrecht",
+                    "homepage": "https://www.drupal.org/user/2339074"
+                },
+                {
+                    "name": "svendecabooter",
+                    "homepage": "https://www.drupal.org/user/35369"
+                }
+            ],
+            "description": "Provides alternative ajax loaders/throbbers.",
+            "homepage": "https://www.drupal.org/project/ajax_loader",
+            "keywords": [
+                "Developer tools",
+                "Minimally maintained"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/ajax_loader"
+            },
+            "published-time": "2026-11-26T15:46:56+00:00"
         },
         {
             "name": "drupal/allowed_formats",
@@ -5431,6 +5488,64 @@
                 "source": "https://git.drupalcode.org/project/facets_date_range",
                 "issues": "https://drupal.org/project/issues/facets_date_range"
             }
+        },
+        {
+            "name": "drupal/facets_taxonomy_multilevel",
+            "version": "1.0.4",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/facets_taxonomy_multilevel.git",
+                "reference": "1.0.4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/facets_taxonomy_multilevel-1.0.4.zip",
+                "reference": "1.0.4",
+                "shasum": "7e9ff9a1cdd43db9301c512ece153c4397ef58da"
+            },
+            "require": {
+                "drupal/core": "^9 || ^10 || ^11",
+                "drupal/facets": "^2.0 || ^3.0"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.4",
+                    "datestamp": "1727771934",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "Shubham Saurav Prasad",
+                    "homepage": "https://www.drupal.org/u/shubhamsprasad",
+                    "email": "shubhamsprasad@yahoo.com",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Sudipta Kumar Pal",
+                    "homepage": "https://www.drupal.org/u/skpal",
+                    "email": "offi.sudipta@gmail.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Adding new processors Term Depth and Term Dependent for multilevel taxonomy facet.",
+            "homepage": "https://www.drupal.org/project/facets_taxonomy_multilevel",
+            "keywords": [
+                "Actively maintained",
+                "Site search"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/facets_taxonomy_multilevel"
+            },
+            "published-time": "2024-10-01T08:38:48+00:00"
         },
         {
             "name": "drupal/field_delimiter",
@@ -12063,6 +12178,76 @@
             }
         },
         {
+            "name": "drupal/views_ajax_history",
+            "version": "1.9.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/views_ajax_history.git",
+                "reference": "8.x-1.9"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/views_ajax_history-8.x-1.9.zip",
+                "reference": "8.x-1.9",
+                "shasum": "7d1a1e34a8a545df63bd4817b110ba11b12e184c"
+            },
+            "require": {
+                "drupal/core": "^10.1 || ^11 || ^12"
+            },
+            "require-dev": {
+                "drupal/facets": "^2.0 || ^3.0",
+                "drupal/search_api": "^1.29"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "8.x-1.9",
+                    "datestamp": "1794466583",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "amateescu",
+                    "homepage": "https://www.drupal.org/user/729614"
+                },
+                {
+                    "name": "i-trokhanenko",
+                    "homepage": "https://www.drupal.org/user/3546872"
+                },
+                {
+                    "name": "joelpittet",
+                    "homepage": "https://www.drupal.org/user/160302"
+                },
+                {
+                    "name": "kalman.hosszu",
+                    "homepage": "https://www.drupal.org/user/267481"
+                },
+                {
+                    "name": "nod_",
+                    "homepage": "https://www.drupal.org/user/598310"
+                },
+                {
+                    "name": "scott_euser",
+                    "homepage": "https://www.drupal.org/user/3267594"
+                }
+            ],
+            "description": "Add bookmarking abilities to AJAX Views.",
+            "homepage": "https://www.drupal.org/project/views_ajax_history",
+            "support": {
+                "source": "https://git.drupalcode.org/project/views_ajax_history",
+                "issues": "https://www.drupal.org/project/issues/views_ajax_history"
+            },
+            "published-time": "2026-11-12T06:56:03+00:00"
+        },
+        {
             "name": "drupal/views_block_area",
             "version": "2.0.0-rc1",
             "source": {
@@ -12261,6 +12446,87 @@
             "support": {
                 "source": "https://git.drupalcode.org/project/views_data_export"
             }
+        },
+        {
+            "name": "drupal/views_filters_summary",
+            "version": "3.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/views_filters_summary.git",
+                "reference": "3.5.0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/views_filters_summary-3.5.0.zip",
+                "reference": "3.5.0",
+                "shasum": "9637168797693eb0e7de62e10c8b847781c45b19"
+            },
+            "require": {
+                "drupal/core": "^10 || ^11 || ^12"
+            },
+            "require-dev": {
+                "drupal/address": "*",
+                "drupal/better_exposed_filters": "*",
+                "drupal/commerce": "*",
+                "drupal/configurable_views_filter_block": "*",
+                "drupal/entity_browser": "*",
+                "drupal/entity_reference_exposed_filters": "*",
+                "drupal/verf": "*",
+                "drupal/views_core_entity_reference": "*",
+                "drupal/views_selective_filters": "^2.0"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "3.5.0",
+                    "datestamp": "1795531255",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "alexshor",
+                    "homepage": "https://www.drupal.org/user/281770"
+                },
+                {
+                    "name": "asherry",
+                    "homepage": "https://www.drupal.org/user/941916"
+                },
+                {
+                    "name": "droath",
+                    "homepage": "https://www.drupal.org/user/718562"
+                },
+                {
+                    "name": "irinaz",
+                    "homepage": "https://www.drupal.org/user/225592"
+                },
+                {
+                    "name": "joelsteidl",
+                    "homepage": "https://www.drupal.org/user/658038"
+                },
+                {
+                    "name": "mably",
+                    "homepage": "https://www.drupal.org/user/3375160"
+                }
+            ],
+            "description": "Plugin to display summary of selected exposed filters in header or footer area of a view.",
+            "homepage": "https://www.drupal.org/project/views_filters_summary",
+            "keywords": [
+                "Actively maintained",
+                "Content display"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/views_filters_summary",
+                "issues": "https://www.drupal.org/project/issues/views_filters_summary"
+            },
+            "published-time": "2026-11-24T14:40:34+00:00"
         },
         {
             "name": "drupal/views_multiple_permissions",

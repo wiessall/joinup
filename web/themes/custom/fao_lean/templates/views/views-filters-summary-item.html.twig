@@ -1,0 +1,14 @@
+{#
+  One selected facet. The anchor must keep data-vfs-action="remove"
+  and data-remove-selector from item.link.
+#}
+<span class="value-container">
+  <strong class="value">
+    {{ item.value }}
+    {% if item.link and options.show_remove_link %}
+      <a href="#"{{ create_attribute(item.link['#attributes']) }}>
+        <i class="bi bi-x" aria-hidden="true"></i>
+      </a>
+    {% endif %}
+  </strong>
+</span>

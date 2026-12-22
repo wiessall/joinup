@@ -13,6 +13,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Component\Utility\NestedArray;
 use Drupal\Core\Render\Element;
 use Drupal\Core\Template\Attribute;
 use Drupal\Core\Url;
@@ -79,35 +80,6 @@ function fao_lean_preprocess_page(array &$variables): void {
   $variables['#cache']['tags'][] = 'config:system.site';
 }
 
-/**
- * Renders the organizations facet reset link with the button component.
- */
-function fao_lean_preprocess_facets_summary_item_list(array &$variables): void {
-  if (($variables['facet_summary_id'] ?? '') !== 'organizations_summary') {
-    return;
-  }
-  if ($variables['attributes'] instanceof Attribute) {
-    $variables['attributes']->addClass('list-unstyled');
-  }
-  foreach ($variables['items'] as &$item) {
-    $attributes = $item['attributes'] ?? NULL;
-    if (!$attributes instanceof Attribute || !$attributes->hasClass('facet-summary-item--clear')) {
-      continue;
-    }
-    $link = $item['value'];
-    $url = $link['#url'] ?? NULL;
-    $item['value'] = [
-      '#type' => 'component',
-      '#component' => 'fao_design_system:button',
-      '#props' => [
-        'label' => (string) ($link['#title'] ?? 'Reset'),
-        'url' => $url instanceof Url ? $url->toString() : (string) $url,
-        'variant' => 'outline_secondary',
-        'size' => 'sm',
-      ],
-    ];
-  }
-}
 
 /**
  * Implements hook_preprocess_HOOK() for node templates.
@@ -134,12 +106,22 @@ function fao_lean_preprocess_node(array &$variables): void {
   /** @var \Drupal\node\NodeInterface $node */
   $node = $variables['node'];
   $content = $variables['content'];
+  $rendered_fields = _fao_lean_rendered_fields($content);
+  $media_names = ['collection_banner', 'logo', 'field_image', 'field_logo', 'field_media'];
+  $text_names = ['atio_shorter_description', 'abstract', 'description', 'field_description', 'body'];
 
   $variables['card'] = [
     'category' => (string) ($node->type->entity?->label() ?? ''),
     'meta' => (string) \Drupal::service('date.formatter')->format($node->getChangedTime(), 'custom', 'j M Y'),
-    'media' => _fao_lean_first_rendered($content, ['collection_banner', 'logo', 'field_image', 'field_logo', 'field_media']),
-    'text' => _fao_lean_first_rendered($content, ['atio_shorter_description', 'abstract', 'description', 'field_description', 'body']),
+    'media' => _fao_lean_first_rendered($rendered_fields, $media_names),
+    'text' => _fao_lean_first_rendered($rendered_fields, $text_names),
+    'extra' => array_diff_key(
+      $rendered_fields,
+      array_flip(array_merge(
+        array_intersect(array_keys($rendered_fields), $media_names),
+        array_intersect(array_keys($rendered_fields), $text_names),
+      )),
+    ),
   ];
 }
 
@@ -168,6 +150,19 @@ function _fao_lean_first_rendered(array $content, array $names): array {
     }
   }
   return [];
+}
+
+/**
+ * Returns all non-empty fields rendered by the entity view display.
+ */
+function _fao_lean_rendered_fields(array $content): array {
+  $fields = [];
+  foreach (Element::children($content) as $name) {
+    if (!Element::isEmpty($content[$name])) {
+      $fields[$name] = $content[$name];
+    }
+  }
+  return $fields;
 }
 
 /**
@@ -300,6 +295,24 @@ function fao_lean_preprocess_block(array &$variables): void {
 /**
  * Implements hook_preprocess_HOOK() for a single local task (tab).
  */
+/**
+ * Implements hook_preprocess_HOOK() for views-view.html.twig.
+ *
+ * The ATIO smart search template prints the exposed form by hand, so the
+ * form element itself is never rendered and its #attached (BEF auto-submit)
+ * never reaches the page. Changing a facet then does not submit the search.
+ */
+function fao_lean_preprocess_views_view(array &$variables): void {
+  $view = $variables['view'] ?? NULL;
+  if (!$view || $view->id() !== 'atio_smart_search' || $view->current_display !== 'page_1') {
+    return;
+  }
+  $attached = $variables['exposed']['#attached'] ?? [];
+  if ($attached) {
+    $variables['#attached'] = NestedArray::mergeDeep($variables['#attached'] ?? [], $attached);
+  }
+}
+
 function fao_lean_preprocess_menu_local_task(array &$variables): void {
   $variables['link']['#options']['attributes']['class'][] = 'nav-link';
   if (!empty($variables['is_active'])) {

@@ -1,0 +1,26 @@
+{#
+  Search form element for the ATIO smart search exposed form.
+#}
+{%
+  set classes = [
+    'js-form-item',
+    'form-item',
+    'form-type-' ~ type|clean_class,
+    'form-item-' ~ name|clean_class,
+    'js-form-item-' ~ name|clean_class,
+    'mb-3',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {% if label_display in ['before', 'after', 'invisible'] %}
+    {{ label }}
+  {% endif %}
+  <div class="input-main-search input-group">
+    {{ children }}
+    <div class="input-group-append">
+      <button type="submit" class="btn btn-primary btn-icon-lg" aria-label="{{ 'Search'|t }}">
+        <i class="bi bi-search" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+uuid: 4c43e7ef-8017-4a1d-b94f-bda9c79d7044
+langcode: en
+status: true
+dependencies:
+  config:
+    - page_manager.page.organizations
+    - views.view.organizations
+  module:
+    - layout_builder
+    - views
+id: organizations-layout_builder-0
+label: 'Layout Builder'
+weight: 0
+variant: layout_builder
+variant_settings:
+  id: layout_builder
+  label: null
+  weight: 0
+  uuid: 6becc2f2-9c34-432a-b972-5da11f79211c
+  sections:
+    -
+      layout_id: layout_twocol_section
+      layout_settings:
+        label: ''
+        context_mapping: {  }
+        column_widths: 33-67
+        custom_id: null
+        custom_classes: ''
+        custom_class_choose: null
+        custom_styles: null
+        custom_data_attributes: null
+        regions:
+          first:
+            region_id: null
+            region_class_choose: null
+            region_classes: ''
+            region_styles: null
+            region_data: null
+          second:
+            region_id: null
+            region_class_choose: null
+            region_classes: ''
+            region_styles: null
+            region_data: null
+        title_display: false
+        title_variant: default
+        left_bar: false
+      components:
+        0fd7104f-92a2-4d30-afb8-f46e7b9dca4f:
+          uuid: 0fd7104f-92a2-4d30-afb8-f46e7b9dca4f
+          region: second
+          configuration:
+            id: 'views_block:organizations-block_1'
+            label: ''
+            label_display: '0'
+            provider: views
+            context_mapping: {  }
+            views_label: ''
+            items_per_page: null
+          weight: 0
+          additional: {  }
+      third_party_settings: {  }
+page: organizations
+selection_criteria: {  }
+selection_logic: and
+static_context: {  }

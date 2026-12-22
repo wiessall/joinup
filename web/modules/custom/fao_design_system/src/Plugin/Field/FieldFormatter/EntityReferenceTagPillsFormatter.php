@@ -30,6 +30,16 @@ class EntityReferenceTagPillsFormatter extends EntityReferenceLabelFormatter {
       return [];
     }
 
+    // Range runs in field preprocess, which only sees this formatter's single
+    // collapsed item. Apply it here, while each reference is still its own item.
+    $range = $this->getThirdPartySettings('field_formatter_range');
+    if ($range !== [] && function_exists('field_formatter_range_apply_settings')) {
+      field_formatter_range_apply_settings($range, $elements);
+    }
+    if ($elements === []) {
+      return [];
+    }
+
     // Collect all pills into a single item so the field template doesn't
     // wrap each value in its own div, and tag that item as a tags-list so
     // the FAO DS pill styles apply without an extra wrapper element.

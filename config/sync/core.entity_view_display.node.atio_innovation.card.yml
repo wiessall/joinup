@@ -21,6 +21,12 @@ dependencies:
     - field.field.node.atio_innovation.atio_country_origin
     - field.field.node.atio_innovation.atio_curation_notes
     - field.field.node.atio_innovation.atio_derived_from
+    - field.field.node.atio_innovation.atio_facet_application_area
+    - field.field.node.atio_innovation.atio_facet_approach
+    - field.field.node.atio_innovation.atio_facet_form_type
+    - field.field.node.atio_innovation.atio_facet_method
+    - field.field.node.atio_innovation.atio_facet_output_property
+    - field.field.node.atio_innovation.atio_facet_use_case
     - field.field.node.atio_innovation.atio_form_of_innovation
     - field.field.node.atio_innovation.atio_geo_scale
     - field.field.node.atio_innovation.atio_grassroot_partner
@@ -49,15 +55,20 @@ dependencies:
     - field.field.node.atio_innovation.atio_start_date
     - field.field.node.atio_innovation.atio_start_year
     - field.field.node.atio_innovation.atio_thematic_area
+    - field.field.node.atio_innovation.atio_url
     - field.field.node.atio_innovation.atio_use_case_image
     - field.field.node.atio_innovation.atio_use_cases
     - field.field.node.atio_innovation.atio_use_cases_description
     - field.field.node.atio_innovation.body
+    - field.field.node.atio_innovation.field_state
     - field.field.node.atio_innovation.og_audience
     - node.type.atio_innovation
   module:
     - entity_form_field_label
     - fao_design_system
+    - field_delimiter
+    - field_formatter_range
+    - joinup_slick
     - layout_builder
     - smart_trim
     - template_suggestion
@@ -79,15 +90,51 @@ content:
     label: hidden
     settings: {  }
     third_party_settings: {  }
-    weight: 1
+    weight: 0
+    region: content
+  atio_innovation_type:
+    type: entity_reference_tag_pills
+    label: above
+    settings:
+      link: '1'
+    third_party_settings:
+      entity_form_field_label:
+        new_label: ''
+        rewrite_label: 0
+      field_delimiter:
+        delimiter: ''
+      field_formatter_range:
+        order: 0
+        limit: 3
+        offset: 0
+      joinup_slick:
+        preset: ''
+        field_label: true
+      template_suggestion:
+        template_suggestion: ''
+    weight: 3
     region: content
   atio_owner:
     type: entity_reference_tags_inline
     label: hidden
     settings:
-      link: true
-    third_party_settings: {  }
-    weight: 2
+      link: 0
+    third_party_settings:
+      entity_form_field_label:
+        new_label: ''
+        rewrite_label: 0
+      field_delimiter:
+        delimiter: ''
+      field_formatter_range:
+        order: 0
+        limit: 1
+        offset: 0
+      joinup_slick:
+        preset: ''
+        field_label: true
+      template_suggestion:
+        template_suggestion: ''
+    weight: 1
     region: content
   atio_sdg_targets:
     type: entity_reference_sdg_goals
@@ -95,7 +142,7 @@ content:
     settings:
       icon_style: small
     third_party_settings: {  }
-    weight: 4
+    weight: 5
     region: content
   atio_shorter_description:
     type: smart_trim
@@ -124,15 +171,29 @@ content:
         rewrite_label: 0
       template_suggestion:
         template_suggestion: ''
-    weight: 0
+    weight: 2
     region: content
   atio_use_cases:
-    type: entity_reference_tag_pills
-    label: hidden
+    type: entity_reference_tags_inline
+    label: inline
     settings:
-      link: true
-    third_party_settings: {  }
-    weight: 3
+      link: '1'
+    third_party_settings:
+      entity_form_field_label:
+        new_label: ''
+        rewrite_label: 0
+      field_delimiter:
+        delimiter: ','
+      field_formatter_range:
+        order: 0
+        limit: 3
+        offset: 0
+      joinup_slick:
+        preset: ''
+        field_label: true
+      template_suggestion:
+        template_suggestion: ''
+    weight: 4
     region: content
   og_audience:
     type: entity_reference_label
@@ -145,7 +206,7 @@ content:
         rewrite_label: 1
       template_suggestion:
         template_suggestion: ''
-    weight: 5
+    weight: 6
     region: content
 hidden:
   atio_actual_users: true
@@ -177,7 +238,6 @@ hidden:
   atio_grassroots_narrative: true
   atio_identifying_feature: true
   atio_innovation_stage: true
-  atio_innovation_type: true
   atio_innovative_features: true
   atio_innovative_narrative: true
   atio_investment_type: true
