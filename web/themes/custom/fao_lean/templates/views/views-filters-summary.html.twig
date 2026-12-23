@@ -1,0 +1,20 @@
+{#
+  ATIO facets summary. Reset must keep data-vfs-action and data-filter-ids.
+#}
+{% set classes = [
+  'views-filters-summary',
+  options.use_ajax ? 'views-filters-summary--use-ajax',
+] %}
+
+{% apply spaceless %}
+  <div{{ attributes.addClass(classes) }} data-exposed-form-id={{ exposed_form_id }}>
+    {% include 'views-filters-summary-items.html.twig' with {
+      summary: summary,
+      options: options,
+    } %}
+
+    {% if summary and options.show_reset_link and options.reset_link.title %}
+      <a class="button js-form-submit form-submit btn btn-outline-primary" href="#" data-vfs-action="reset" data-filter-ids="{{ options.reset_link.filter_ids|join(',') }}">{{ options.reset_link.title }}</a>
+    {% endif %}
+  </div>
+{% endapply %}

@@ -17,6 +17,7 @@ global:
       css/layout/layout.css: {}
     theme:
       vendor/fao-ds/fao-theme.min.css: { minified: true }      # FAO Design System 3.6.5, remote @imports removed
+      css/components/ajax-overlay.css: {}
   js:
     # Needed for Bootstrap dropdowns/collapse in the main menu and FAO DS
     # components. No jQuery.
@@ -33,3 +34,8 @@ claim-facets:
   css:
     component:
       css/components/claim-facets.css: {}
+
+atio-smart-search:
+  css:
+    component:
+      css/components/atio-smart-search.css: {}

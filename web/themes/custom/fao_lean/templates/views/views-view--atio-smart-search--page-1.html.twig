@@ -1,0 +1,115 @@
+{#
+  ATIO Smart Search: claim-style facet sidebar and results column.
+#}
+{%
+  set classes = [
+    'view',
+    'view-' ~ id|clean_class,
+    'view-id-' ~ id,
+    'view-display-id-' ~ display_id,
+    dom_id ? 'js-view-dom-id-' ~ dom_id,
+    'atio-smart-search',
+  ]
+%}
+
+{{ attach_library('fao_lean/atio-smart-search') }}
+
+<div{{ attributes.addClass(classes) }}>
+  {{ title_prefix }}
+  {{ title_suffix }}
+
+  {% if exposed %}
+    {% set exposed_attributes = create_attribute(exposed['#attributes']) %}
+    {% set exposed_attributes = exposed_attributes.setAttribute('action', exposed['#action']) %}
+    {% set exposed_attributes = exposed_attributes.setAttribute('method', exposed['#method']) %}
+    {% set exposed_attributes = exposed_attributes.setAttribute('id', exposed['#id']) %}
+    {% set exposed_attributes = exposed_attributes.addClass('atio-smart-search__exposed-form') %}
+    <form{{ exposed_attributes }}>
+  {% endif %}
+
+  <div class="atio-smart-search__layout">
+    {% if exposed %}
+      <aside class="atio-smart-search__sidebar">
+        <div class="atio-smart-search__desktop-filters">
+          <div
+            class="offcanvas offcanvas-end offcanvas-lg"
+            tabindex="-1"
+            id="atio-filter-offcanvas"
+            aria-labelledby="atio-filter-offcanvas-label">
+            <div class="offcanvas-header d-lg-none">
+              <h5 class="offcanvas-title" id="atio-filter-offcanvas-label">{{ 'Filter by'|t }}</h5>
+              <button
+                type="button"
+                class="btn btn-primary btn-icon btn-round"
+                data-bs-dismiss="offcanvas"
+                aria-label="{{ 'Close'|t }}">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <div class="offcanvas-body pe-md-5 pe-lg-0">
+              <div class="view-filters">
+                {{ exposed.search_api_fulltext }}
+                <div class="atio-smart-search__facet-fields">
+                  <h5 class="atio-smart-search__filters-title sub-title d-none d-lg-block">{{ 'Filter by'|t }}</h5>
+                  {% for key, element in exposed %}
+                    {% if key|slice(0, 1) != '#' and key != 'search_api_fulltext' %}
+                      {{ element }}
+                    {% endif %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    {% endif %}
+
+    <div class="atio-smart-search__results">
+      {% if exposed and (rows or has_filters_applied) %}
+        <div class="d-lg-none mb-3 sticky-top z-index-999 bg-white">
+          <button
+            class="btn btn-secondary w-100"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#atio-filter-offcanvas"
+            aria-controls="atio-filter-offcanvas">
+            <i class="bi bi-funnel me-2"></i>
+            {{ 'Filter by'|t }}
+          </button>
+        </div>
+      {% endif %}
+
+      {% if header %}
+        <div class="atio-smart-search__summary">
+          {{ header }}
+        </div>
+      {% endif %}
+
+      {% if attachment_before %}
+        <div class="attachment attachment-before">
+          {{ attachment_before }}
+        </div>
+      {% endif %}
+
+      {% if rows %}
+        <div class="row">
+          {{ rows }}
+        </div>
+      {% elseif empty %}
+        <div class="view-empty">
+          {{ empty }}
+        </div>
+      {% endif %}
+
+      {{ pager }}
+      {{ attachment_after }}
+      {{ footer }}
+      {{ more }}
+      {{ feed_icons }}
+    </div>
+  </div>
+
+  {% if exposed %}
+    </form>
+  {% endif %}
+</div>

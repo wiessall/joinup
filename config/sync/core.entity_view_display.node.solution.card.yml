@@ -46,15 +46,15 @@ content:
     settings:
       trim_length: 250
       trim_type: chars
-      trim_suffix: ''
+      trim_suffix: ...
       wrap_output: false
       wrap_class: trimmed
       more:
-        display_link: false
+        display_link: true
         target_blank: false
         link_trim_only: false
         class: more-link
-        text: More
+        text: 'Read More'
         aria_label: 'Read more about [node:title]'
       summary_handler: full
       trim_options:
@@ -75,11 +75,6 @@ content:
     settings: {  }
     third_party_settings: {  }
     weight: 1
-    region: content
-  links:
-    settings: {  }
-    third_party_settings: {  }
-    weight: 4
     region: content
   logo:
     type: image
@@ -124,6 +119,7 @@ hidden:
   keywords: true
   langcode: true
   language: true
+  links: true
   members: true
   node_solution_listing_content_inline_facets: true
   node_solution_listing_content_top: true

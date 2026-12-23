@@ -132,6 +132,30 @@ final class FaoLeanLayoutPreprocessTest extends UnitTestCase {
   }
 
   /**
+   * Keeps every non-empty field selected by the Card display available.
+   */
+  public function testCardFieldsFollowTheRenderedDisplay(): void {
+    $content = [
+      'description' => [
+        0 => ['#markup' => 'Description'],
+      ],
+      'field_country_origin' => [
+        0 => ['#markup' => 'Italy'],
+      ],
+      'field_organization_type' => [
+        0 => ['#markup' => 'Public body'],
+      ],
+      'hidden_field' => [],
+    ];
+
+    self::assertSame([
+      'description' => $content['description'],
+      'field_country_origin' => $content['field_country_origin'],
+      'field_organization_type' => $content['field_organization_type'],
+    ], _fao_lean_rendered_fields($content));
+  }
+
+  /**
    * Checks layout plugins outside the left-bar list still get processed.
    */
   public function testLayoutWithoutLeftBarCustomizationStillGetsChecked(): void {

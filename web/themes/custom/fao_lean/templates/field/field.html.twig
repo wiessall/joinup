@@ -13,7 +13,7 @@
     label_display == 'inline' ? 'mb-1',
   ]
 %}
-{% set inline = label_display == 'inline' %}
+{% set inline = label_display == 'inline pe-1' %}
 
 {% if label_hidden %}
   {% if multiple %}
@@ -28,8 +28,8 @@
     {% endfor %}
   {% endif %}
 {% else %}
-  <div{{ attributes.addClass('pe-4 pb-3') }}>
-    <div{{ title_attributes.addClass(title_classes, 'title-category ') }}>{{ label }}</div>
+  <div{{ attributes.addClass('pe-4 pt-2 pb-2') }}>
+    <div{{ title_attributes.addClass(title_classes, 'title-category mb-1') }}>{{ label }}</div>
     {% if multiple and not inline %}
       <div>
     {% endif %}
