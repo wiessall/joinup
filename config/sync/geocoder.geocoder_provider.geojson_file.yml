@@ -1,0 +1,10 @@
+uuid: 159d3402-d2df-4213-8407-7aa6f66e1d60
+langcode: en
+status: true
+dependencies:
+  module:
+    - geocoder_geofield
+id: geojson_file
+label: 'GeoJson File'
+plugin: geojsonfile
+configuration: {  }

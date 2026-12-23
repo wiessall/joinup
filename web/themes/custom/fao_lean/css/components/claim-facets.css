@@ -10,6 +10,23 @@
   background-color: transparent;
 }
 
+.claim-facets-grouped .chosen-container-single .chosen-single,
+.claim-facets-grouped .chosen-container-active .chosen-single {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.claim-facets-grouped .chosen-container-single .chosen-single span {
+  margin-right: 0;
+}
+
+.claim-facets-grouped .chosen-container-single .chosen-single div {
+  display: none;
+}
+
 .claim-facets-grouped
   .chosen-container-multi
   .chosen-choices
@@ -20,4 +37,10 @@
   white-space: normal;
   opacity: 0.65;
   overflow-wrap: anywhere;
+}
+
+.claim-facets-grouped .chosen-container .chosen-drop {
+  left: 0;
+  margin-top: 0;
+  width: 100%;
 }

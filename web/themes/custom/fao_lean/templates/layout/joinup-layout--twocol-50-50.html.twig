@@ -4,7 +4,9 @@
  * Two-column 50/50 layout with the FAO design-system gutter.
  */
 #}
-{% if content %}
+{% if is_empty %}
+  {% set discarded = content|render %}
+{% elseif content %}
   <div{{ attributes.addClass('joinup-layout', 'joinup-layout--twocol-50-50', 'row', 'g-3') }}>
     {% include '@fao_lean/templates/layout/section-title.html.twig' %}
     {% if content.top %}

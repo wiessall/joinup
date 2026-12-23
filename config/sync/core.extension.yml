@@ -22,6 +22,8 @@ module:
   cached_computed_field: 0
   calendar_view: 0
   changed_fields: 0
+  charts: 0
+  charts_plotly: 0
   chosen: 0
   chosen_field: 0
   chosen_lib: 0
@@ -170,6 +172,7 @@ module:
   language: 0
   layout_builder: 0
   layout_builder_component_attributes: 0
+  layout_builder_tabs: 0
   layout_custom_section_classes: 0
   layout_discovery: 0
   layout_paragraphs: 0
@@ -177,6 +180,7 @@ module:
   linkit: 0
   locale: 0
   mailsystem: 0
+  maplibre: 0
   markdown_easy: 0
   media: 0
   media_library: 0

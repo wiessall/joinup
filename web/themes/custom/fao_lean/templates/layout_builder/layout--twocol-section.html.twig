@@ -21,7 +21,9 @@
   {% set second_col = 'col-md-3' %}
 {% endif %}
 
-{% if content %}
+{% if is_empty %}
+  {% set discarded = content|render %}
+{% elseif content %}
   <div{{ attributes.addClass('row', 'g-3') }}>
     {% include '@fao_lean/templates/layout/section-title.html.twig' %}
 

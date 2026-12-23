@@ -1,0 +1,12 @@
+uuid: f9dc1d75-9ea6-408e-a6ca-cb6a017acab6
+langcode: en
+status: true
+dependencies: {  }
+id: atio_knowledge_base
+label: 'ATIO Knowledge Base'
+description: ''
+use_admin_theme: false
+path: /atio-knowledge-base
+access_logic: and
+access_conditions: {  }
+parameters: {  }
